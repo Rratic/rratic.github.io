@@ -66,7 +66,7 @@ $R$ 是 PID，对 $M \cong R^{\oplus m}$ 的子模 $N$，
 
 设 $N \neq \set 0$，我们来寻找 $a_1y_1$.
 
-对任意 $R$-模同态 $\phi: M \to R$，有 $\phi(N)$ 是 $R$-子模，也就是 $R$ 的理想。考虑 $S = \set{\phi(N)}$，则 $S$ 包含一个极大理想[^maximal] $(a_1)$，设 $\phi_1(y) = a_1$，则由极大性 $a_1 \mid \phi(y)$.
+对任意 $R$-模同态 $\phi: M \to R$，有 $\phi(N)$ 是 $R$-子模，也就是 $R$ 的理想。考虑 $S = \set{\phi(N)}$，则 $S$ 有一个包含意义下极大[^maximal]的 $(a_1)$，设 $\phi_1(y) = a_1$，则由极大性 $a_1 \mid \phi(y)$.
 
 固定一个 $M \cong R^{\oplus m}$，给出 $\pi_i: M \to R$，考虑 $\pi_i(y) = a_1b_i$，故 $y = (a_1b_1, \cdots, a_1b_m)$，由 $\phi_1(y) = a_1$，有 $\phi_1(y_1 \coloneqq (b_1, \cdots, b_m)) = 0$，我们断言：
 
