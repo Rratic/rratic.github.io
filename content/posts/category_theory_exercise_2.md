@@ -4,6 +4,7 @@ date = 2026-07-05
 
 [extra]
 math = true
+tikzcd = true
 
 [taxonomies]
 categories = ["知识"]
@@ -13,6 +14,8 @@ tags = ["数学", "范畴论"]
 做一些 Mac Lane 书上 Ⅲ. Universals and Limits 的习题（从 2. The Yoneda Lemma 开始，前面的在[一些泛性质使用的习题选做](@/posts/category_theory_exercise_1.md)）。
 
 <!-- more -->
+
+---
 
 我们回顾 Yoneda Lemma 是指：
 
@@ -30,16 +33,56 @@ $$
 如图可知我们能找到唯一的原像。
 
 $$
-\begin{CD}
-   D(r, r) @>\alpha_r>> K(r) \cr
-   @VD(r, f)VV @VK(f)VV \cr
-   D(r, d) @>\alpha_d>> K(d)
-\end{CD}
+\begin{tikzcd}
+D(r, r) \arrow[r, "\alpha_r"] \arrow[d, "D(r, f)"'] &
+K(r) \arrow[d, "K(f)"] \\\\
+D(r, d) \arrow[r, "\alpha_d"] & K(d)
+\end{tikzcd}
 $$
 
 代入 $K = D(s, -)$，它给出推论 $\mathrm{Nat}(D(r, -), D(s, -)) \cong D(s, r)$，进而有：
 
 $$D(r, -) \cong D(s, -) \iff r \cong s$$
+
+---
+
+回顾极限/投射极限/逆向极限与余/归纳/正向极限。比较好的理解方式是展开画出来。如对 $J = \set{0 \to 1 \to 2 \to \cdots}$ 及 $F: J \to \mathbf{Set}$ 将箭头映到嵌入映射，其余极限是 $\bigcup_i F_i$（连带着嵌入映射）。
+
+$$
+\begin{tikzcd}
+& F_0 \arrow[r] \arrow[d, hook, "u_0"] \arrow[ddl, "\tau_0"' near end]
+& F_1 \arrow[r] \arrow[d, hook, "u_1"] \arrow[ddl, "\tau_1"' near end]
+& F_2 \arrow[r] \arrow[d, hook, "u_2"] \arrow[ddl, "\tau_2"' near end]
+& \cdots \\\\
+& \bigcup_i F_i \arrow[r, equal] \arrow[dl, dashed, "t"]
+& \bigcup_i F_i \arrow[r, equal] \arrow[dl, dashed, "t"]
+& \bigcup_i F_i \arrow[r, equal] \arrow[dl, dashed, "t"]
+& \cdots \\\\
+Y \arrow[r, equal] & Y \arrow[r, equal] & Y \arrow[r, equal] & \cdots
+\end{tikzcd}
+$$
+
+这里唯一箭头的构造来自于，对 $x \in \bigcup_i F_i$，其必然属于某个 $F_k$，于是让 $t(x) = \tau_k(x)$ 即可，且这是唯一的。
+
+---
+
+对 $J = \set{1 \leftarrow 2 \leftarrow \cdots}$，元素 $F_k = \Z/p^k\Z$，$n \leftarrow m$ 对应到典范的映射 $a \bmod p^m \mapsto a \bmod p^n$，其极限是 $p$-进整数环 $\Z_p$（定义为相容序列 $(x_1, \dots)$，其中 $x_{k+1} \equiv x_k \pmod{p^k}$）。
+
+$$
+\begin{tikzcd}
+Y \arrow[r, equal] \arrow[dr, dashed, "t"] \arrow[ddr, "\tau_1"' near end] &
+Y \arrow[r, equal] \arrow[dr, dashed, "t"] \arrow[ddr, "\tau_2"' near end] &
+Y \arrow[r, equal] \arrow[dr, dashed, "t"] \arrow[ddr, "\tau_3"' near end] &
+\cdots \\\\
+& \Z_p \arrow[r, equal] \arrow[d, two heads, "u_1"]
+& \Z_p \arrow[r, equal] \arrow[d, two heads, "u_2"]
+& \Z_p \arrow[r, equal] \arrow[d, two heads, "u_3"]
+& \cdots \\\\
+& F_1 & F_2 \arrow[l] & F_3 \arrow[l] & \arrow[l] \cdots
+\end{tikzcd}
+$$
+
+其中 $t(y) = (\tau_1(y), \dots)$ 为相容序列。
 
 {% <question title="Ⅲ 2.3 (Kan; the coyoneda lemma)"> %}
 For $K: \mathcal{D} \to \mathbf{Set}$, $(\ast \downarrow K)$ is the category of elements $x \in Kd$, $Q: (\ast \downarrow K) \to \mathcal{D}$ is the projection $x \in Kd \mapsto d$ and for each $a \in \mathcal{D}, a: (\ast \downarrow K) \to \mathcal{D}$ is the diagonal functor sending everything to the constant value $a$. Establish a natural isomorphism
@@ -52,11 +95,16 @@ $$\mathrm{Nat}(K, D(a, -)) \cong \mathrm{Nat}(a, Q)$$
 观察如下两个交换图，考虑 $\alpha$ 被映到 $\beta_{(d, x)}(a) = \overline{\alpha_d(x)}(a)$，这里上划线表示任取一个元素。逆是 $\alpha_d = \set{\beta_{(d, x)} | x \in K(d)}$.
 
 $$
-\begin{CD}
-   K(a) @>\alpha_a>> D(a, a) @. a @>\beta_{(a, x)}>> a \cr
-   @VK(f)VV         @VD(a, f)VV @VVV      @VfVV \cr
-   K(b) @>\alpha_b>> D(a, b) @. a @>\beta_{(b, y)}>> b
-\end{CD}
+\begin{tikzcd}
+K(a) \arrow[r, "\alpha_a"] \arrow[d, "K(f)"'] &
+D(a, a) \arrow[d, "D(a, f)"] \\\\
+K(b) \arrow[r, "\alpha_b"] & D(a, b)
+\end{tikzcd} \quad
+\begin{tikzcd}
+a \arrow[r, "\beta_{(a, x)}"] \arrow[d] &
+a \arrow[d, "f"] \\\\
+a \arrow[r, "\beta_{(b, y)}"] & b
+\end{tikzcd}
 $$
 
 {% <question title="Ⅲ 3.3"> %}
@@ -102,11 +150,11 @@ If $C$ has finite products and equalizers, show that the kernel pair of $f: a \t
 首先验证以下图表确实交换：
 
 $$
-\begin{CD}
-   c @>p_1e>> a \cr
-   @Vp_2eVV @VfVV \cr
-   a @>f>> b
-\end{CD}
+\begin{tikzcd}
+c \arrow[r, "p_1e"] \arrow[d, "p_2e"'] &
+a \arrow[d, "f"] \\\\
+a \arrow[r, "f"] & b
+\end{tikzcd}
 $$
 
 我们知道有唯一 $e: c \to a \times a$ 使图表交换。若另外有 $g_1, g_2: d \to a$ 使图表交换，则存在唯一 $e': d \to a \times a$ 使图表交换。现在对 $a \times a \rightrightarrows b$ 使用 equalizer 的泛性质知成立。

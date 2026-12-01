@@ -75,7 +75,7 @@ $$\mathrm{Hom}_{\mathcal C}(-, x): \mathcal C^{\mathrm{op}} \to \mathbf{Set}$$
 
 $$X \cong \operatorname*{colimit}_{[n] \in \Delta \downarrow X} \Delta^n$$
 
-这里[余极限](@/posts/category_theory_exercise_2.md)体现的是粘合。回忆 $J = \set{0 \to 1 \to 2 \to \cdots}$ 及 $F_1 \subseteq F_2 \subseteq \cdots$ 时 $\operatorname{colimit} F = \bigcup_i F_i$ 体现的“取整体”意。$\Delta \downarrow X$ 的对象是 $([n] \in \Delta, \alpha: \Delta^n \to X)$，后者依 Yoneda 引理对应到 $X_n$ 的元素。读者可自行验证等式成立。
+这里[余极限](@/posts/category_theory_exercise_2.md)体现的是粘合、取整体之意。$\Delta \downarrow X$ 的对象是 $([n] \in \Delta, \alpha: \Delta^n \to X)$，后者依 Yoneda 引理对应到 $X_n$ 的元素。读者可自行验证等式成立。
 
 ### 单纯范畴
 {% <theorem title="引理"> %}
