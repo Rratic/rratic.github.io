@@ -63,7 +63,9 @@ tags = ["数学", "几何学"]
 一般位置 5 点决定唯一的圆锥曲线。
 {% </theorem> %}
 
-先证唯一性：只需考虑圆的情形。确定圆上四点 $A_1, A_2, A_3, A_4, Q$，考虑对一动点 $P$ 对应的 $(PA_1, PA_2; PA_3, PA_4)$ 的值。通过延长后交一直线于 $B_1, B_2, B_3, B_4$ 使用 $\triangle B_iPB_j$ 的面积计算得它是 $\frac{\sin \angle A_1PA_3 \sin \angle A_2PA_4}{\sin \angle A_1PA_4 \sin \angle A_2PA_3}$，不随 $P$ 位置改变。
+先证唯一性：只需考虑圆的情形。确定圆上四点 $A_1, A_2, A_3, A_4, Q$，考虑对一动点 $P$ 对应的 $(PA_1, PA_2; PA_3, PA_4)$ 的值。通过延长后交一直线于 $B_1, B_2, B_3, B_4$ 使用 $\triangle B_iPB_j$ 的面积计算得它是以下不随 $P$ 位置改变的值：
+
+$$\frac{\sin \angle A_1PA_3 \sin \angle A_2PA_4}{\sin \angle A_1PA_4 \sin \angle A_2PA_3}$$
 
 若过这五点有另外的圆锥曲线 $\Gamma$，由于交比是射影不变量，$P$ 在 $\Gamma$ 上移动时对应的交比于在圆上移动时的交比相同，这是不可能的。
 
@@ -91,7 +93,9 @@ $$Ax_0x + B(x_0y+y_0x) + Cy_0y + D(x_0z+z_0x) + E(y_0z+z_0y) + Fz_0z = 0$$
 反演几何的一个典型用例是 Steiner 圆族定理。考虑内含的两球间旋转对称地切了一圈球，然后作球极投影。
 
 {% <definition title="反演变换"> %}
-中心在 $O$ 半径为 $r$ 的反演变换将 $P$ 映到射线 $OP$ 上的点 $\sigma(P)$，满足 $|OP| \cdot |O\sigma(P)| = r^2$.
+中心在 $O$ 半径为 $r$ 的反演变换 $\sigma$ 将点 $P$ 映到射线 $OP$ 上的某点，该点满足：
+
+$$|OP| \cdot |O\sigma(P)| = r^2$$
 {% </definition> %}
 
 反演变换把复交比变成其复共轭。这可以说明复交比为实数等价于共圆（包括“无穷大圆”，即直线）。
@@ -122,7 +126,7 @@ $$Ax_0x + B(x_0y+y_0x) + Cy_0y + D(x_0z+z_0x) + E(y_0z+z_0y) + Fz_0z = 0$$
 
 ---
 
-先作 $z \mapsto w + \frac{A}{\bar{z}-\bar{w}}$ 再作 $z \mapsto t + \frac{B}{\bar{z}-\bar{t}}$ 得到：
+先作 $z \mapsto w + \frac A {\bar z - \bar w}$ 再作 $z \mapsto t + \frac B {\bar z - \bar t}$ 得到：
 
 $$\frac{[(B - |t|^2) + t\bar{w}]z + (A - |w|^2)t - (B - |t|^2)w}{(\bar{w} - \bar{t})z + [(A - |w|^2) + \bar{t}w]}$$
 
@@ -133,21 +137,41 @@ $$\frac{[(B - |t|^2) + t\bar{w}]z + (A - |w|^2)t - (B - |t|^2)w}{(\bar{w} - \bar
 
 所有上半平面到自身的分式线性变换是：
 
-$$\frac{az+b}{cz+d} \quad (a, b, c, d \in \R, ad - bc \neq 0)$$
+$$\frac{az + b}{cz + d} \quad (a, b, c, d \in \R, ad - bc \neq 0)$$
 
 共形圆盘模型适合把某个点移到中心来作证明。
 
 所有单位圆盘到自身的分式线性变换是：
 
-$$e^{i\theta}\frac{z-a}{1-\bar{a}z}$$
+$$e^{\mathrm i\theta}\frac{z - a}{1 - \bar az}$$
 
 所有上半平面到单位圆盘的分式线性变换是：
 
-$$e^{\mathrm{i}\theta} \frac{z - a}{z - \bar{a}}$$
+$$e^{\mathrm i\theta} \frac{z - a}{z - \bar a}$$
 
-双曲三角公式的证明均可参考：
+{% <note title="双曲三角公式的推导"> %}
+不妨将 $A, B, C$ 移动到 $z = \rho e^{\mathrm iC}, r, 0$，就有：
 
-![三角公式推导](/images/complex/2026_01_07.jpg)
+$$
+a = \ln \frac{1 + r}{1 - r} \\\\
+b = \ln \frac{1 + \rho}{1 - \rho} \\\\
+c = \ln \frac{1 + \delta}{1 - \delta} \quad \left(\delta = \frac{|z - r|}{|rz - 1|}\right)
+$$
+
+故 $r = \tanh(a/2), \rho = \tanh(b/2), \delta = \tanh(c/2)$，代入：
+
+$$\frac{\delta^2}{1 - \delta^2} = \frac{r^2 + \rho^2 - 2r\rho\cos C}{(1 - r^2)(1 - \rho^2)}$$
+
+化简整理可得：
+
+$$\cos C = \frac{\cosh a \cosh b - \cosh c}{\sinh a \sinh b} \tag{1}$$
+
+$$\frac{\sin^2 C}{\sinh^2 c} = \frac{1 - \cosh^2 a - \cosh^2 b - \cosh^2 c + 2\cosh a \cosh b \cosh c}{\sinh^2 a \sinh^2 b \sinh^2 c}$$
+
+$$\frac{\sinh a}{\sin A} = \frac{\sinh b}{\sin B} = \frac{\sinh c}{\sin C} \tag{2}$$
+
+$$\cosh c = \frac{\cos A \cos B + \cos C}{\sin A \sin B} \tag{3}$$
+{% </note> %}
 
 射影 Lorentz 模型包含 $(F, d_F)$，其中：
 - $F = \set{x \in \R^{1,2} | \lVert x \rVert^2 = 1, x_0 > 0}$
@@ -192,4 +216,4 @@ $$f(a) = \frac{(f_1(a), f_2(a), f_3(a))}{\sqrt{f_1^2(a) + f_2^2(a) + f_3^2(a)}}$
 
 ---
 
-[^coinci]: 发现 `symmetric` 一词包含 `metric`，不知道是不是巧合。
+[^coinci]: 发现“symmetric”一词包含“metric”，不知道是不是巧合。

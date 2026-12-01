@@ -5,6 +5,7 @@ updated = 2026-11-02
 
 [extra]
 math = true
+tikzcd = true
 
 [taxonomies]
 categories = ["知识"]
@@ -86,7 +87,22 @@ $$G^c = \set{1} \iff (\bar G)^{c-1} = \set{1} \iff Z_{c-1}(\bar G) = \bar G \iff
 
 对左侧等价，讨论即可。对右侧等价，考虑 $Z_i(\bar G) = \overline{Z_{i-1}(G)}$，用类似这样的讨论：
 
-![图表](/images/algebra/nilpotent_group.png)
+$$
+\begin{tikzcd}
+G \arrow[r, phantom, "\supseteq"] \arrow[d, "\pi_1"] \arrow[dd, bend right=60, "\pi_2"'] &
+Z_1(G) \arrow[r, hook] &
+Z_2(G) \arrow[r, hook] \arrow[d, "\pi_1"] &
+Z_3(G) \arrow[d, "\pi_1"] \\\\
+G/Z_1(G) \arrow[r, equal] &
+\bar G \arrow[r, phantom, "\supseteq"] \arrow[d, "\bar{\pi}_1"] &
+Z_1(\bar G) \arrow[r, hook] &
+Z_2(\bar G) \arrow[d, "\bar{\pi}_1"] \\\\
+G/Z_2(G) \arrow[r, equal] &
+\bar G/Z_1(\bar G) \arrow[r, equal] &
+\overline{\overline G} \arrow[r, phantom, "\supseteq"] &
+Z(\bar G/Z_1(\bar G))
+\end{tikzcd}
+$$
 
 ### 结构
 {% <theorem> %}
