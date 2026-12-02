@@ -1,10 +1,10 @@
 +++
 title = "【草稿】《分析哲学概论》笔记"
-date = 2026-11-07
+date = 2026-12-02
 
 [extra]
 math = true
-mermaid = true
+tikzcd = true
 
 [taxonomies]
 categories = ["知识", "课程"]
@@ -72,16 +72,15 @@ Frege 的意义理论中，一个符号有两层语义因素：
 
 所以可以画关系为：
 
-{% <mermaid> %}
-graph LR;
-    A["单称词项（singular term）"]
-    B["涵义（sense）"]
-    C["指称物（reference）"]
-
-    A -->|"表达（expresses）"| B
-    B -->|"决定（determines）"| C
-    A -->|"指涉（denotes）"| C
-{% </mermaid> %}
+$$
+\begin{tikzcd}
+\substack{\text{单称词项} \\\\ \text{singular term}}
+\arrow[r, "\text{表达}", "\text{expresses}"']
+\arrow[rd, bend right, sloped, "\text{指涉}", "\text{denotes}"'] &
+\substack{\text{涵义} \\\\ \text{sense}} \arrow[d, "\text{决定 determines}"] \\\\
+& \substack{\text{指称物} \\\\ \text{reference}}
+\end{tikzcd}
+$$
 
 其中 Frege 本人对指涉的用词是指称（refer），这有直接从单称词项到指称物的嫌疑，因此现代更标准化的使用方式是**指涉**（denotes）。然而这一用词有倾向外延主义语义学之嫌，因此也有用中性的代表（stand for）、标示/指称（designate）。
 
@@ -130,7 +129,22 @@ Frege 关于**专名**（proper name）术语的使用是：
 - 涵义的组合性：句子的思想由各部分的涵义（及句子的组合方式）决定
 - 句法的组合性：句子的结构由各部分的句法性质（及句子的组合方式）决定
 
-![组合性原则](/images/misc/2026_10_26.png)
+$$
+\begin{tikzcd}
+\substack{\text{Compositionality} \\\\ \text{of syntax}} &
+\substack{\text{Singular} \\\\ \text{term}} \arrow[r, phantom, "+"] \arrow[d, "\text{expresses}"] &
+\text{Predicate} \arrow[r, phantom, "\to"] \arrow[d, "\text{expresses}"] &
+\text{Sentence} \arrow[d, "\text{expresses}"] \\\\
+\substack{\text{Compositionality} \\\\ \text{of sense}} &
+\substack{\text{Sense of} \\\\ \text{singular term}} \arrow[r, phantom, "+"] \arrow[d, "\text{determines}"] &
+\substack{\text{Sense of} \\\\ \text{predicate}} \arrow[r, phantom, "\to"] \arrow[d, "\text{determines}"] &
+\text{Proposition} \arrow[d, "\text{determines}"] \\\\
+\substack{\text{Compositionality} \\\\ \text{of reference}} &
+\text{Object} \arrow[r, phantom, "+"] &
+\text{Extension} \arrow[r, phantom, "\to"] &
+\text{Truth-value} \\\\
+\end{tikzcd}
+$$
 
 ### 反思
 关于早期、后期 Frege 的区分，惯常、直接的涵义与指称的区分略去。
@@ -337,12 +351,70 @@ Kripke 自己的理论是其历史的、因果的指称理论。
 - 有关的是实际交流链条而不是说话者认为的得到指称对象的方式
 - 并非所有因果链条都能确立指称
 
-初始命名通常有两种方式：实指（ostension）是直接指着对象说；允许通过描述固定指称。而后，名字在传播时，接收者必须有一种意图：以后使用时，指称的是和之前同一个对象。这里把“意图指向同一个对象”作为一个基础给定，不构成循环论证。
+初始命名通常有两种方式：**实指**（ostension）是直接指着对象说；允许通过描述固定指称。而后，名字在传播时，接收者必须有一种意图：以后使用时，指称的是和之前同一个对象。这里把“意图指向同一个对象”作为一个基础给定，不构成循环论证。
 
 Kripke 承认他的理论只是一个草图，留待后来的哲学家去完善和修补（如指称对象发生偏移、虚构名字、名字消亡等）。
 
 ### 专名的直接指称论的应用
-同一性陈述
+关于同一性陈述，Kripke 认为，两个严格指示词之间的同一性陈述，如果为真，就是必然真的（不要求其对象在所有可能世界存在）。如“Hesperus is Phosphorus”这个陈述是后验的，而又是必然真的。这不仅适用于日常专名，也可能适用于“热是分子运动”之类的理论同一性陈述。
+
+我们确实可以设想：某人拥有与我们在定性上不可区分的观测证据，但晚上看见的天体与早晨看见的天体不是同一个。然而，这说明“晚上在那个位置看见的天体是早晨在那个位置看见的天体”是偶然真的，而不说明“Hesperus is Phosphorus”是偶然真的。
+
+---
+
+**自然类**（natural kinds）大致是按事物自身的性质而不是人的分类兴趣划分的种类，如不同的化学元素、某些生物种类；**自然类词**（natural-kind terms）是用来指称这些种类的词，如“金”、“老虎”、“猫”。以金与黄铁矿为例：即使黄铁矿具有我们原先用来辨认金的外观特征，它也不因此成为金；而某块金即使没有典型的外观，也不因此不再是金。按 Kripke 的处理，“金的原子序数是 79”表达的不是关于金的偶然发现，而是通过经验发现的本质属性，因此是后验而必然的。类似的例子还有“猫是动物”、“水是 H₂O”、“光是光子流”、“闪电是放电现象”等。[^natural-kind]这里说的是，如果这些陈述确实揭示了相关自然类或现象的本质，就不是只在现实世界中恰好如此。
+
+Kripke 关于自然类词的主要想法依次为：
+1. 自然类词与专名比通常认为的更相似，它们不只是若干描述性条件的缩写
+2. 固定指称时使用的性质不等于词的意义；正如专名一样，我们可以先天地用某种描述固定指称，但对象具有该描述的性质仍可能是偶然的
+3. 人们先通过原初样本的一些典型特征辨认新样本，但这些特征不必先天地适用于该类，某物也可能满足这些特征却不属于该类
+4. 科学研究通过更基本的结构特征寻找种类的本性或本质；发现更好的辨认方式，不会改变原词的意义
+5. 原初样本会随着新发现而扩充，种类名称也会像专名一样沿交流链条传播，因此从未见过金的人也可以成功使用“金”
+
+于是，科学中的理论同一性陈述往往涉及两个严格指示词，因此是后验、必然的。
+
+---
+
+在心灵哲学中，先来考虑 Descartes 的心身二元论（mind-body dualism）。Descartes 使用了一系列怀疑论情景。一、似乎没有绝对可靠的标记能够区分清醒与做梦，因此眼前的身体及其活动都可能只是梦中的表象；二、邪恶的精灵（the evil demon scenario）：一个极其强大、狡诈的欺骗者可能使关于外部世界、感官乃至身体存在的信念全部出错。
+
+Descartes 支持心身有别的论证大致有三种：
+1. 怀疑论证（the argument from doubt）：不能怀疑心灵的存在，却可以怀疑身体的存在[^argument-from-doubt]
+2. 可设想性论证（the conceivability argument）：能够设想心灵脱离身体而存在[^conceivability-argument]
+3. 可分性论证（the divisibility argument）：身体可以分割而心灵不可分割
+
+与之相反，心脑同一论（the mind/brain identity theory）主张，心灵状态或过程就是大脑状态或过程，而不只是与它们相关。严格说，这不必是把“心灵”这个整体直接等同于“大脑”这个器官。Kripke 区分了几种同一性主张：
+- 人或心灵与其身体的同一性，如 Descartes 与 Descartes 的身体
+- 殊例与殊例的同一性（token-token identity），如 Jones 在 6 点的这次疼痛就是他当时的这次 C 纤维激发
+- 类型与类型的同一性（type-type identity），如疼痛这种心理状态就是 C 纤维激发这种物理状态
+
+对于第一种，令“Descartes”严格指示某个人，“B”严格指示其身体。若两者确实同一，则它们的同一性是必然的，不能一方面承认 Descartes 可以脱离 B 而存在，另一方面又坚持两者同一。因此，反对笛卡尔式结论的人必须反驳其关于可能性的前提，这是非平凡的。
+
+对于第二种，令“A”命名某次特定的疼痛感觉，“B”命名相应的特定脑状态。若 A 与 B 同一，那么它们也不能只是偶然同时出现。同一论者需要说明，为什么我们仿佛可以设想 A 不伴随 B、B 不伴随 A，而不能直接接受这些直觉后又坚持两者同一。故，为使论断精确，需要落实到 token 层面。
+
+对于第三种，“疼痛”严格指示这种感觉，“C 纤维激发”也被假定为严格指示相应的物理状态类型，于是“疼痛是 C 纤维激发”如果为真，就必须必然为真。但我们似乎可以设想具有相应纤维及激发过程、却没有意识或疼痛的存在者。故，同一论者需要解释，这里的偶然性印象为何只是错觉。
+
+一个挽救策略是类比“热是分子运动”：我们也曾以为热可以不是分子运动，但后来发现了其必然同一性。然而 Kripke 认为，这个类比不成立。热与热感觉之间的联系可以是偶然的；固定“热”的指称时，我们借助的是它引起某种感觉的性质，这不等于热本身。
+
+对于热来说，热源可以被推开，故我们可以区分热源、热的物理过程与自己的热感觉。疼痛则无法“被推开”，其现象性的属性，即感觉起来是什么样，正是把握疼痛本身的根本性质。有人会用幻肢痛（phantom pain）来反驳，解释是幻肢痛中对疼痛的身体定位有错，但疼痛确实发生了。
+
+{% <quote by="Kripke <em>Naming and Necessity</em>"> %}
+I regard the mind-body problem as wide open and extremely confusing.
+{% </quote> %}
+
+### Kripke 专名理论的一些问题
+这些困难大体都可追溯至围绕指称对象而展开的具有形而上学性质的现象。
+
+困难有：
+- 虚构对象与空名问题
+- 指称对象的转移
+- 初始命名仪式与险些发生的“调包”情形
+- 移指现象与范畴错误现象
+- 复杂的因果链条与错误识别问题
+
+### 反思
+一个较完整的图景需要同时考虑：说话者/使用者的意图、关于对象的心理档案（profile/dossier）、实际的指称对象、语言共同体及使用惯例、语境。
+
+回到 Frege 之谜，Kripke 主义者会认为，即使“晨星是昏星”必然为真，我们仍可能需要经验才能知道它为真……未必必须存在 Frege 式涵义。之后有 Nathan Salmon、Aidan Gray 等人的发展。
 
 ---
 
@@ -352,3 +424,6 @@ Kripke 承认他的理论只是一个草图，留待后来的哲学家去完善�
 [^winged-horse]: 在 Russell 看来“The winged horse is winged”假。直觉上可能认为其真，解释为把它放在虚构语境中。
 [^vague]: 不能像查字典排除歧义一样用技术手段澄清。
 [^kripke-arg-2]: 我对此反驳：描述可能还包含这个属性：“名字叫‘Feymann’”，这里‘Feymann’是一个字符串，不会产生循环的问题。回应是，可以构造反事实情境去反驳这一点，而且这个观点恰恰证明了描述理论的失败。
+[^natural-kind]: 我不认同这些例子。实际上哪些分类真正对应自然类本身仍是形而上学与科学的问题。
+[^argument-from-doubt]: 这是认识论层面的问题，需要辩护。
+[^conceivability-argument]: 这里明显需要辩护。
