@@ -1,7 +1,7 @@
 +++
 title = "单复变（一）：基本概念；复平面"
 date = 2025-08-28
-updated = 2026-10-27
+updated = 2026-12-04
 
 [extra]
 math = true
@@ -52,7 +52,7 @@ $$\mathrm{d}f = \mathrm{d}u + \mathrm{i}\cdot\mathrm{d}v = \frac{\partial f}{\pa
 
 现在，我们可以定义：若函数 $f$ 在区域 $D$ 内每一点都是复可导的，则称其在 $D$ 上是**全纯**的（holomorphic）。用定义即知全纯函数在 $f'(z_0) \neq 0$ 处是保角的，也就是说 $\gamma_1(t)$ 与 $\gamma_2(t)$ 的夹角等于 $f(\gamma_1(t))$ 与 $f(\gamma_2(t))$ 的夹角。
 
-若 $f$ 在区域 $D$ 内每一点 $z_0$，都可在它的邻域上展开为 $z-z_0$ 的幂级数，则称它在 $D$ 上是**解析**的（analytic）。如果进一步在 $D$ 上是单的，则称它是**单叶解析**的（univalent）；如果是满的且逆 $f^{-1}$ 也是解析的，称为**拟共形映射**（quasi-conformal mapping）。单的拟共形映射称为**解析同胚/共形映射**。
+若 $f$ 在区域 $D$ 内每一点 $z_0$，都可在它的邻域上展开为 $z-z_0$ 的幂级数，则称它在 $D$ 上是**解析**的（analytic）。如果进一步在 $D$ 上是单的，则称它是**单叶解析**的（univalent）；如果是满的且处处 $f'(z) \neq 0$，则称为**保角映射**。单的保角映射称为**解析同胚/共形映射**[^conformal]，如果进一步要求逆映射全纯（对于单复变自动满足），则称为**双全纯映射**（biholomorphic map）。
 
 解析函数的定义可以推广到非开集 $K$ 上，此时邻域改为：在 $\Complex$ 中的邻域与该集合的交（即使用子空间拓扑）。使用之后的[刚性定理](@/posts/complex_analysis_2.md)可以看到这等价于 $f$ 在 $K$ 的一个邻域上解析。
 
@@ -205,4 +205,5 @@ $$
 ---
 
 [^jordan-curve]: 等价性来自于 Jordan 曲线定理。
+[^conformal]: 实际上“保角映射”与“共形映射”是 conformal mapping 的不同译法，它们的定义取决于材料上下文的约定。
 [^riemann-surface]: 这实际上是一个（分歧）[复叠](@/posts/geometry_2_final.md)。
