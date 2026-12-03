@@ -1,6 +1,6 @@
 +++
 title = "机器学习（四）：神经网络"
-draft = true
+date = 2026-12-03
 
 [extra]
 math = true
@@ -120,7 +120,7 @@ $$\delta^l = [\sigma'(x^l) \odot (A^{l+1})^\top] [\sigma'(x^{l+1}) \odot (A^{l+2
 
 2012 Hinton 提出用 ReLU 及其变体作激活函数（之前都是 Sigmoid）。相较饱和函数，可以防止 $|z| > O(1)$ 时 $\sigma'(z) \approx 0$.
 
-我们使用记号 $\mathbf x^{l+1} = \sigma(W^l \mathbf x^l + b^l)$，考虑的初始化框架是 $W_{i, j}^l \in N(0, t_w^2), b_j^l = 0$，并让初始输入 $\mathbf x \sim n(0, I_d)$. 为了防止梯度消失，我们希望让 $t_w$ 的选取使得 $\mathbb E[|x_i^l|^2] = 1$.
+我们使用记号 $\mathbf x^{l+1} = \sigma(W^l \mathbf x^l + b^l)$，考虑的初始化框架是 $W_{i, j}^l \in N(0, t_w^2), b_j^l = 0$，并让初始输入 $\mathbf x \sim N(0, I_d)$. 为了防止梯度消失，我们希望让 $t_w$ 的选取使得 $\mathbb E[|x_i^l|^2] = 1$.
 
 考虑 ReLU，使用正齐次性，假设 $\mathbb E[|x_i^l|^2] = 1$，我们有下式。故取 $t_w^2 = 2 / m_l$，称为 Kaiming-He 初始化。
 
@@ -128,4 +128,63 @@ $$\mathbb E[|x_i^{l+1}|^2] = m^l t_w^2 \mathbb E_{\zeta \sim N(0, 1)} [\sigma^2(
 
 对于 tanh 等，可能取 $t_w^2 = 1 / m_l$，为 LeCun 初始化。
 
-残差连接（residue/skip connections）
+残差连接（residue/skip connections）即：将之前某层的结果直接叠加到后面层中。如果在相邻层中考虑，即使用 $x + f(x)$，梯度会加一。
+
+Batch Normalization 与 Layer Normalization 略去。Batch Normalization 是最有效的缓解梯度消失的方法。
+
+梯度裁剪（gradient clipping）可以缓解 heavy tail 噪声，其做法是（用 $g_t$ 表示随机梯度）：
+
+$$\mathrm{slip}_\gamma(g) = \min \left(1, \frac{\gamma}{\lVert g \rVert}\right) g$$
+
+### 自适应学习率
+不同层的梯度有不同的尺度，这使得单一的全局学习率不有效。朴素的想法是维护每层的学习率，但这很难实现。于是有自适应学习率。
+
+Adagrad 以如下方式作更新（$\varepsilon \sim 10^{-7}$ 是为了防止除 $0$，初始化时可能让 $G_0 = 0$）：
+
+$$
+G_{t+1} = G_t + g_t^2 \\\\
+x_{t+1} = x_t - \eta \frac{g_t}{\sqrt{G_{t+1} + \varepsilon}}
+$$
+
+一个解决尺度不同的方法是只用符号。rProp 的方法是：
+
+$$x_{t+1} = x_t - \eta \mathrm{sign}(\nabla f(x_t))$$
+
+为了让它稳定，引入 Momentum 得到 Sign Momentum 是：
+
+$$
+m_{t+1} = \beta m_t + (1 - \beta) g_t \\\\
+x_{t+1} = x_t - \mathrm{sign}(m_{t+1})
+$$
+
+一个折中 rProp 与 Adagrad 的方法是 RMSProp，为：
+
+$$
+v_{t+1} = \beta v_t + (1 - \beta) g_t^2 \\\\
+x_{t+1} = x_t - \eta \frac{g_t}{\sqrt{v_{t+1} + \varepsilon}}
+$$
+
+将 Momentum 引入 RMSProp 得到的是 Adam 优化器，为：
+
+$$
+m_{t+1} = \beta_1 m_t + (1 - \beta_1) g_t \\\\
+v_{t+1} = \beta_2 v_t + (1 - \beta_2) g_t^2 \\\\
+m_{t+1} = \frac{m_{t+1}}{1 - \beta_1^t} \\\\
+v_{t+1} = \frac{v_{t+1}}{1 - \beta_2^t} \\\\
+x_{t+1} = x_t - \eta \frac{m_{t+1}}{\sqrt{v_{t+1} + \varepsilon}}
+$$
+
+### 正则化
+对于原生 SGD 来说，Weight Decay 数学等价于 $\ell_2$ 正则化：
+
+$$\nabla\left(\hat{\mathcal R}(\theta) + \frac \lambda 2 \lVert\theta\rVert^2\right) = \nabla \hat{\mathcal R}(\theta) + \lambda \theta$$
+
+对 Adam 来说，它加上 $\ell_2$ 正则化不等价于 weight decay，为此，Decoupled weight decay (AdamW) 在自适应更新之外作用收缩：
+
+$$\theta_{t+1} = (1 - \eta\lambda) \theta_t - \eta \frac{\hat m_t}{\sqrt{\hat v_t + \varepsilon}}$$
+
+这现在是各种 LLM 的默认优化器。
+
+Dropout 与 Mean-Field Approximation 略去。数据增强（Data Argumentation）是说，通过添加略作修改的副本（如旋转、放缩、增加噪声、模糊等）来增加数据量。
+
+著名的 Flat Minima Hypothesis 认为，SGD 收敛到平坦的局部最小值、平坦的局部最小值收敛更好。
