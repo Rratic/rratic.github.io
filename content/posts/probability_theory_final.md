@@ -135,3 +135,46 @@ $$\lim_{T \to \infty} \frac 1 {2\pi} \int_{-T}^T \frac{e^{-\mathrm ita} - e^{-\m
 故而 $f_X \equiv f_Y$ 推出 $X, Y$ 同分布。特征函数满足：$f(0) = 1$，$\lVert f(t) \rVert \leq 1$；一致连续；半正定。Bochner-Khinchin 定理指出 $f: \R \to \Complex$ 连续且满足前述性质（不要求一致连续）时，它是某个随机变量的特征函数。
 
 对分布函数 $F_1, F_2, \cdots$，若存在单调不降、右连续的 $F$，使得在每一点 $\lim_{n \to \infty} F_n(x) = F(x)$，则称 $F_n$ **弱收敛**于 $F$，记作 $F_n \xrightarrow{w} F$；由此定义分布的弱收敛。我们有连续性定理：$F_n$ 弱收敛于 $F$ 当且仅当特征函数 $f$ 逐点收敛于 $f$.
+
+### 正态分布的讨论
+
+## 极限定理
+若对任意 $\varepsilon > 0$，有 $\lim_{n \to \infty} P(|X_n - X| > \varepsilon) = 0$，则称 $X_n$ 依概率收敛于 $X$，记作 $X_n \xrightarrow{P} X$. 易见，对于 $\lim_{n \to \infty} a_n = a$，有 $X_n + a_n \xrightarrow{P} X + a$ 与 $X, a = 1$ 时 $a_nX_n \xrightarrow{P} 1$.
+
+当存在数列使得 $a_n + b_nS_n \xrightarrow{P} 0$ 时，称 $X_1, \dots$ 满足大数定律。
+
+{% <theorem title="Chebyshev 大数定律"> %}
+若 $X_1, \dots$ 两两不相关，方差小于 $C$，则 $(S_n - \mathbb ES_n) / n \xrightarrow{P} 0$.
+{% </theorem> %}
+
+$$
+\begin{split} P((S_n - \mathbb ES_n) / n > \varepsilon)
+&= P(|S_n - \mathbb ES_n| > n\varepsilon) \\\\
+&\leq \frac{\mathrm{Var}(S_n)}{(n\varepsilon)^2} \\\\
+&\leq \frac C {n\varepsilon^2}
+\end{split}
+$$
+
+条件可以放宽到 $\mathrm{Var}(S_n) = o(n^2)$，此时得到 Markov 大数定律。
+
+{% <theorem title="弱大数定律"> %}
+设 $X_i \stackrel {\text{iid}} \sim X$，$\lim_{x \to \infty} xP(|X| > x) = 0$，则：
+
+$$\frac 1 n S_n - \mathbb E(X \cdot \mathbf 1_{\\{|X| \leq n\\}}) \xrightarrow{P} 0$$
+{% </theorem> %}
+
+记 $T_n = X_1 \cdot \mathbf 1_{\\{|X_1| \leq n\\}} + \cdots + X_n \cdot \mathbf 1_{\\{|X_n| \leq n\\}}$，则：
+
+$$P(S_n \neq T_n) \leq P\left(\bigcup_{i=1}^n \\{|X_i| > n\\}\right) \leq nP(|X| > n) = o(1)$$
+
+$$
+\begin{split} \mathrm{Var}(T_n)
+&= n\mathrm{Var}(X \cdot \mathbf 1_{\\{|X| \leq n\\}}) \\\\
+&\leq n\mathbb E(X \cdot \mathbf 1_{\\{|X| \leq n\\}})^2 \\\\
+&= n\mathbb E(X^2 \cdot \mathbf 1_{\\{|X| \leq n\\}}) \\\\
+&\leq n\int_0^n 2xP(|X| > x) \mathrm dx \\\\
+&= o(n)
+\end{split}
+$$
+
+$$P\left(\left|\frac 1 n S_n - \mu_n\right| > \varepsilon\right) \leq P\left(\left|\frac 1 n T_n - \mu_n\right| > \varepsilon\right) + P(S_n \neq T_n) = o(1)$$
