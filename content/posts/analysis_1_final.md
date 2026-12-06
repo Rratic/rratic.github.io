@@ -563,16 +563,6 @@ $$\left|\frac{F(x_n) - F(y_n)}{x_n + y_n}\right| \leq \left|\frac{F(x_n)}{x_n}\r
 ### 讲义阅读
 来自于品的数学分析一讲义。该讲义内容相当丰富。
 
-{% <theorem title="逐项求导定理"> %}
-$I = [a, b]$ 是闭区间，$\\{f _k\\} _{k\geq 0}$ 是一列 $C^1(I)$ 的函数，设 $\sum _{k=0}^\infty f _k$ 在 $I$ 上逐点收敛于 $f$，如果 $\sum _{k=0}^\infty f _k'(x)$ 在 $I$ 上一致收敛，则 $f$ 可导并且 $f'(x) = \sum _{k=0}^\infty f _k'(x)$.
-{% </theorem> %}
-
-令 $S_N(x) = \sum_{k=0}^N f_k(x)$，$g(x) = \sum_{k=0}^\infty f_k'(x)$. 导数级数一致收敛，故 $g$ 连续；对任意固定 $c\in I$，由逐项积分得到：
-
-$$f(x) - f(c) = \lim_{N\to\infty} \int_c^x S_N'(t)\mathrm dt = \int_c^x g(t) \mathrm dt$$
-
-再由微积分基本定理，$f' = g$.
-
 {% <theorem title="Émile Borel 引理"> %}
 对任意给定数列 $\\{a_n\\}_{n\geq 0}$，存在光滑函数 $f$ 使得 $f^{(n)}(0) = a_n$.
 {% </theorem> %}
