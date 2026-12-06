@@ -1,7 +1,7 @@
 +++
 title = "数学分析Ⅲ期中复习笔记"
 date = 2026-11-09
-updated = 2026-11-13
+updated = 2026-12-07
 
 [extra]
 math = true
@@ -17,7 +17,7 @@ tags = ["数学", "分析学"]
 
 ## 多元函数积分学
 ### 重积分
-对 $\R^n$ 的非空有界集 $E$，称（面平行于坐标面的）长方体集 $\mathcal A_E = \\{A_k\\}$ 是其恰当覆盖，如果 $\mathring A_i \cap \mathring A_j = \emptyset$ 且是覆盖。
+对 $\R^n$ 的非空有界集 $E$，称（面平行于坐标面的）有限长方体族 $\mathcal A_E = \\{A_k\\}_{k=1}^N$ 是其恰当覆盖，如果它覆盖 $E$，且不同长方体满足 $\mathring A_i \cap \mathring A_j = \emptyset$.
 
 令 $m(\mathcal A_E)$ 是 $\mathcal A_E$ 中完全含于 $E$ 的长方体体积之和，$M(\mathcal A_E)$ 是与 $E$ 有交的长方体体积之和；
 
@@ -27,12 +27,12 @@ $$m(E) = \sup m(\mathcal A_E) \\\\ M(E) = \inf M(\mathcal A_E)$$
 有界集合 $E$ 在 $m(E) = M(E)$ 时称它可求体积，此时这个值定义为它的体积，记作 $V(E)$.
 {% </definition> %}
 
-易证 $E \subset \R^n$ 可求体积当且仅当 $V(\partial E) = 0$，其推论是，有界集合 $E$ 可求体积当且仅当 $\bar E$ 可求体积，且此时体积相等。
+易证有界集 $E \subset \R^n$ 可求体积当且仅当 $V(\partial E) = 0$. 其推论是，若 $E$ 可求体积，则 $\bar E$ 也可求体积，且体积相等；逆命题的反例有 $\mathbb Q \cap [0, 1]$.
 
 {% <definition title="重积分"> %}
 设 $f$ 是 $\R^n$ 中可求体积有界闭区域 $D$ 上函数，称 $\Delta = \set{\Delta D_1, \dots, \Delta D_k}$ 为一个分割，若 $\Delta D_i$ 均是可求体积闭子集，两两交集体积零，且并是 $D$ 整体。
 
-若存在常数 $I$，使得对任意 $\varepsilon > 0$ 存在 $\delta > 0$，对任意分割 $\Delta$ 及取点 $\xi_i \in \Delta D_i$ 在 $\max \operatorname{diam} \Delta D_i$，使得：
+若存在常数 $I$，使得对任意 $\varepsilon > 0$ 存在 $\delta > 0$，只要分割 $\Delta$ 满足 $\max_i\operatorname{diam} \Delta D_i < \delta$，则对任意取点 $\xi_i \in \Delta D_i$ 都有：
 
 $$\left|\sum f(\xi_i)V(\Delta D_i) - I\right| < \varepsilon$$
 
@@ -43,7 +43,7 @@ $$\underbrace{\iint \cdots \int_D}_n f(\mathbf x) \mathrm d\sigma$$
 
 $\mathrm dx_1 \cdots \mathrm dx_n$ 是 $\mathrm d\sigma$ 的一种记法。
 
-类似于一维的 Riemann 和，我们可以用 Darboux 和来分析，给出 Lebesgue 定理：$f$ 在可求体积的有界闭区域 $D$ 上有界，则 $f \in R(D)$ 当且仅当其间断点集体积为零。
+类似于一维的 Riemann 和，我们可以用 Darboux 和来分析，给出 Lebesgue 定理：$f$ 在可求体积的有界闭区域 $D$ 上有界，则 $f \in R(D)$ 当且仅当其间断点集为 Lebesgue 零测集。
 
 {% <theorem title="转化为累次积分"> %}
 设 $f(x, y) \in R([a, b] \times [c, d])$，若对任意 $x \in [a, b]$ 有 $\int_c^d f(x, y) \mathrm dy$ 存在，则：
@@ -54,16 +54,18 @@ $$\int_a^b \mathrm dx \int_c^d f(x, y) \mathrm dy = \iint_{[a, b] \times [c, d]}
 更多重积分同理。若定义域不规则，可以补成一个矩形区域并令未定义区域值为零。
 
 {% <theorem title="变量替换"> %}
-设 $E$ 可求体积有界闭区域，$f \in R(E)$，$\mathbf y = \varphi(\mathbf x)$ 是 $C^1$ 同胚，其 Jacobi 矩阵 $J_{ij} = \partial y_i / \partial x_j$，则：
+设 $E$ 可求体积有界闭区域，$\mathbf y = \varphi(\mathbf x)$ 是定义在 $E$ 的某开邻域上的 $C^1$ 微分同胚，$f\in \mathcal R(\varphi(E))$，则：
 
 $$\int_E f(\varphi(\mathbf x)) |\det J\varphi| \mathrm d\mathbf x = \int_{\varphi(E)} f(\mathbf y) \mathrm d\mathbf y$$
 {% </theorem> %}
 
-先证明对初等线性变换成立，从而对仿射变换成立，然后分析。典型的例子是：
+先证明对初等线性变换成立，从而对仿射变换成立，然后分析。
 
-$$\int_0^{2\pi} \mathrm d\theta \int_0^R f(r\cos\theta, r\sin\theta) r \mathrm dr = \iint\limits_{x^2+y^2 \leq R^2} f(x, y) \mathrm d\sigma$$
+极坐标、球坐标在退化位置或周期接缝处不满足全局微分同胚条件，可先在避开这些位置的子区域应用公式，再取极限，得到圆、球上积分分别等于：
 
-$$\int_0^{\pi} \mathrm d\theta \int_0^{2\pi} \mathrm d\varphi \int_0^R f(r\cos\theta, r\sin\theta\cos\varphi, r\sin\theta\sin\varphi) r^2\sin\theta \mathrm dr = \iiint\limits_{x^2+y^2+z^2 \leq R^2} f(x, y, z) \mathrm dv$$
+$$\int_0^{2\pi} \mathrm d\theta \int_0^R f(r\cos\theta, r\sin\theta) r \mathrm dr$$
+
+$$\int_0^{\pi} \mathrm d\theta \int_0^{2\pi} \mathrm d\varphi \int_0^R f(r\cos\theta, r\sin\theta\cos\varphi, r\sin\theta\sin\varphi) r^2\sin\theta \mathrm dr$$
 
 ### 广义、瑕重积分
 称一列有界可求面积闭集 $\\{D_n\\}_{n=1}^\infty$ 为闭集 $D$ 的穷竭，如果 $D_1 \subset D_2 \subset \cdots \subset D$，且任意有界闭集 $F \subset D$ 存在 $D_i \supset F$.
@@ -84,7 +86,7 @@ $$\iint_D f(\mathbf x) \mathrm d\sigma \coloneqq \lim_{n \to \infty} \iint_{D_n}
 
 证明略。
 
-在前一定义条件下，若 $f(x, y) \geq 0$，则广义重积分收敛当且仅当存在一个穷竭列对应极限存在。且存在时二者相等。
+在前一定义条件下，若 $f(x, y) \geq 0$，则广义重积分收敛当且仅当存在一个穷竭列使对应积分趋于有限极限；此时该极限等于广义重积分，与穷竭列的选取无关。
 
 累次广义积分和广义重积分的关系略去。
 
@@ -121,9 +123,9 @@ $$\int_\gamma \mathbf F \cdot \mathrm d\vec s = \int_\alpha^\beta \mathbf F(\gam
 $$\oint_{\gamma} f_1 \mathrm dx_1 + \cdots + f_n \mathrm dx_n$$
 
 ### 曲面积分
-对于 $\varphi: \Omega \to \R^n$ 为 $C^1$ 的参数曲面（$\Omega$ 在 $m \leq n$ 维中），$f$ 在 $\varphi(\Omega)$ 上连续，定义Ⅰ型曲面积分：
+设 $\Omega \subseteq \R^m$ 可求体积有界闭区域，$m\leq n$，$\varphi$ 在 $\Omega$ 的某开邻域上为 $C^1$ 映射，在 $\Omega$ 上单射且 $\operatorname{rank} J\varphi = m$. 对 $\varphi(\Omega)$ 上的连续函数 $f$，定义Ⅰ型曲面积分：
 
-$$\iint_{\varphi(\Omega)} f \mathrm d\sigma = \iint \cdots \int_\Omega f \circ \varphi \sqrt{\det (J\varphi)^\top (J\varphi)} \mathrm du_1 \cdots \mathrm du_n$$
+$$\int_{\varphi(\Omega)} f \mathrm d\sigma = \int_\Omega f \circ \varphi \sqrt{\det (J\varphi)^\top (J\varphi)} \mathrm du_1 \cdots \mathrm du_m$$
 
 对于 $\mathbb E^3$ 中的可定向曲面 $\Sigma$ 及连续的单位法向量场 $\mathbf n$，定义连续向量值函数 $\mathbf X$ 的Ⅱ型曲面积分：
 
@@ -133,7 +135,7 @@ $$\iint_\Sigma \mathbf X \cdot \mathrm d\vec \sigma = \iint_\Sigma \mathbf X \cd
 
 $$\int_\Sigma X_x \mathrm dy \wedge \mathrm dz + X_y \mathrm dz \wedge \mathrm dx + X_z \mathrm dx \wedge \mathrm dy$$
 
-这里（对可定向曲面）$\mathbf n$ 的选取有两种，标准定向对应的是向外。题目中可能使用别的表述方式来约定，对此约定使用右手坐标系。
+这里（对可定向曲面）$\mathbf n$ 的选取有两种，规定闭曲面的标准定向对应的是向外。题目中可能使用别的表述方式来约定，对此约定使用右手坐标系。
 
 ### 关联
 {% <theorem title="散度定理"> %}
