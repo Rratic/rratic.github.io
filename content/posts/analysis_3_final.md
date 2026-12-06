@@ -94,3 +94,94 @@ b_n = \frac 1 {\pi} \int_{-\pi}^\pi f(x) \sin nx \mathrm dx
 $$
 
 Fourier 级数也可以对 $2l$ 周期的函数考虑。对定义域 $[-l, l]$ 的函数可以假想成 $2l$ 周期的函数的一段。对于 $[0, l]$ 的函数，可以作偶延拓/奇延拓，此时称为展开成余弦/正弦级数。
+
+### Fourier 级数的收敛性
+对于周期 $2\pi$ 的 Riemann 可积或广义绝对可积的 $f(x)$，有：
+
+$$
+\begin{split} S_n(x)
+&= \frac 1 \pi \int_{-\pi}^\pi f(u) \left[\frac 1 2 + \sum_{k=1}^n (\cos ku \cos kx + \sin ku \sin kx)\right] \mathrm du \\\\
+&= \frac 1 \pi \int_{-\pi}^\pi f(u) \left[\frac 1 2 + \sum_{k=1}^n \cos k(u - x)\right] \mathrm du \\\\
+&= \frac 1 \pi \int_{-\pi}^\pi f(u) \frac{\sin (n + \frac 1 2)(u - x)}{2 \sin \frac{u - x} 2} \mathrm du \\\\
+&= \frac 1 \pi \int_{-\pi}^\pi f(x + t) \frac{\sin (n + \frac 1 2) t}{2 \sin \frac t 2} \mathrm dt \\\\
+&= \frac 1 \pi \int_0^\pi [f(x + t) + f(x - t)] \underbrace{\frac{\sin (n + \frac 1 2) t}{2 \sin \frac t 2}}_{D_n(x)} \mathrm dt
+\end{split}
+$$
+
+其中记 $D_n(x)$ 称为 Dirichlet 核函数，其满足 $\int_0^\pi D_n(t) \mathrm dt = 1/2$.
+
+{% <theorem title="Riemann 局部化定理"> %}
+设 $2\pi$ 周期函数 $f(x)$ 在 $[-\pi, \pi]$ Riemann 可积或广义绝对可积，则任取 $\delta > 0$，对应 Fourier 级数在 $x \in [-\pi, \pi]$ 处的收敛性只与 $f$ 在 $(x - \delta, x + \delta)$ 的值有关。
+{% </theorem> %}
+
+对常数 $A$，使用 [Riemann-Lebesgue 引理](@/posts/analysis_2_midterm.md)的推广得到下式：
+
+$$\lim_{n \to +\infty} \frac 1 \pi \int_\delta^\pi (f(x + t) + f(x - t) - 2A) \frac{\sin (n + \frac 1 2)t}{2\sin \frac t 2} \mathrm dt = 0$$
+
+这使得 $f$ 对应 Fourier 级数在 $x \in [-\pi, \pi]$ 处收敛于 $\eta$ 当且仅当存在 $\delta > 0$ 使得：
+
+$$\lim_{n \to \infty} \int_0^\delta \frac{f(x + t) + f(x - t) - 2\eta} t \sin(n + \frac 1 2)t \mathrm dt = 0$$
+
+{% <theorem title="Dirichlet-1"> %}
+前述条件下，对任意非瑕点 $x$，若存在 $\delta > 0$ 使 $f$ 在 $(x - \delta, x)$ 与 $(x, x + \delta)$ 分别单调，则对应 Fourier 级数在 $x$ 收敛于 $f(x)$.
+{% </theorem> %}
+
+使用 Riemann-Lebesgue 引理。
+
+{% <theorem title="Dirichlet-2"> %}
+前述条件下，若存在 $\delta > 0$ 使 $f$ 在 $(x - \delta, x + \delta)$ 上有界变差，则对应 Fourier 级数在 $x$ 收敛于 $(f(x_-) + f(x_+)) / 2$.
+{% </theorem> %}
+
+回忆 Lipschitz 连续则有界变差；闭区间上分段可微则 Lipschitz 可见其应用。
+
+{% <theorem title="Dini"> %}
+前述条件下，对 $x$，若存在 $\delta > 0$ 及 $\eta$ 满足下式，则对应 Fourier 级数在 $x$ 收敛于 $\eta$：
+
+$$\lim_{n \to \infty} \int_0^\delta \left|\frac{f(x + t) + f(x - t) - 2\eta} t\right| \mathrm dt < +\infty$$
+{% </theorem> %}
+
+{% <theorem title="Lipschitz"> %}
+前述条件下，若 $x$ 处满足 $\alpha$ 阶 Hölder 连续性，则对应 Fourier 级数在 $x$ 收敛于 $f(x)$.
+{% </theorem> %}
+
+注意要求 $\alpha \in (0, 1]$. 由上一 Dini 条件得到。
+
+---
+
+转而考虑 Cesáro 求和，有：
+
+$$\sigma_n(x) \coloneqq \frac 1 {n+1} \sum_{k=0}^n S_k(x) = \frac 1 \pi \int_{-\pi}^\pi f(x + t) \underbrace{\frac 1 {2(n + 1)} \left(\frac{\sin \frac{n + 1} 2 t}{\sin \frac t 2}\right)^2}_{\Phi_n(t)} \mathrm dt$$
+
+其中 $\Phi_n(t)$ 称为 Fejér 核，在 $-\pi$ 到 $\pi$ 积分为 $\pi$.
+
+{% <theorem> %}
+设 $2\pi$ 周期函数 $f(x)$ 在 $[-\pi, \pi]$ Riemann 可积或广义绝对可积，$x \in [-\pi, \pi]$ 是 $f(x)$ 的连续点或第一类间断点，如果对应 Fourier 级数在 $x$ 收敛，则一定收敛到 $(f(x_-) + f(x_+)) / 2$.
+{% </theorem> %}
+
+令 $g(t) = f(x + t) + f(x - t) - f(x_+) - f(x_-)$，$\omega(r) = \sup_{0 < t \leq r} g(t)$，则有：
+
+$$
+\begin{split} \left|\sigma_n(x) - \frac{f(x_-) + f(x_+)} 2\right|
+&= \frac 1 {2(n+1)\pi} \left|\int_0^\pi g(t) \left(\frac{\sin \frac{n + 1} 2 t}{\sin \frac t 2}\right)^2 \mathrm dt\right| \\\\
+&\leq \frac 1 {2(n+1)\pi} \int_\delta^\pi \frac{|g(t)|}{\sin^2 \frac t 2} \mathrm dt \\\\
+&+ \frac{\omega(\delta)}{2(n+1)\pi} \int_0^\delta \left(\frac{\sin \frac{n + 1} 2 t}{\sin \frac t 2}\right)^2 \mathrm dt \\\\
+&\leq \frac 1 {2(n+1)\pi} \int_\delta^\pi \frac{|g(t)|}{\sin^2 \frac t 2} \mathrm dt + \omega(\delta)
+\end{split}
+$$
+
+令 $\delta \to 0^+$ 即有 $\sigma_n(x)$ 的收敛结果。
+
+### Fourier 级数的一致收敛性
+{% <theorem title="Weierstrass 第二逼近定理"> %}
+设 $2\pi$ 周期函数 $f(x)$ 在 $\R$ 上连续，则存在三角序列 $T_n(x)$ 一致收敛于 $f(x)$.
+{% </theorem> %}
+
+证明略。
+
+{% <theorem title="一致 Riemann-Lebesgue 引理"> %}
+设 $f(x)$ 在 $[A, B]$ 上 Riemann 可积或广义绝对可积，则对任意 $[a, b] \subseteq [A, B]$ 有：
+
+$$\int_a^b f(x) \sin px \mathrm dx, \int_a^b f(x) \cos px \mathrm dx \rightrightarrows 0$$
+{% </theorem> %}
+
+证明略。其推论是，对 $f$ 周期 $2\pi$ 且 Hölder 连续，则有 $f$ 的 Fourier 级数一致收敛到 $f$.

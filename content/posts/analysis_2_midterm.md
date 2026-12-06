@@ -39,8 +39,6 @@ $$\int_a^b f(x) \mathrm{d}x = F(x) \Big |_a^b$$
 
 关于 Darboux 上下和，上下积分的内容省略。一个有用的证明可积的方法是证明振幅和可以任意小。
 
----
-
 {% <theorem title="Riemann 定理"> %}
 设 $f$ 在 $[a, b]$ 上有界，则 $f \in R[a, b]$ 当且仅当对任意 $\varepsilon, \eta > 0$ 存在某个分割使得：
 
@@ -141,7 +139,7 @@ $$\frac{\pi}{2} = \prod_{n=1}^\infty \left(\frac{2n}{2n-1} \cdot \frac{2n}{2n+1}
 
 通过计算 $I_n = \int_0^{\pi/2} \sin^n x \mathrm{d}x$ 奇数与偶数项的递推公式并夹逼。
 
-{% <tip title="补充说明"> %}
+{% <note> %}
 当我们说 $\int_0^1 \sin \frac{1}{x} \mathrm{d}x$ 时，实际上是指 $\int_0^1 f(x) \mathrm{d}x$, 其中：
 
 $$
@@ -150,7 +148,7 @@ f(x) = \begin{cases}
 	0 & x = 0
 \end{cases}
 $$
-{% </tip> %}
+{% </note> %}
 
 {% <theorem title="积分中值定理"> %}
 设有 $g \in R[a, b]$ 不变号及 $f \in R[a, b]$, 则存在 $\mu \in [\inf f, \sup f]$ 使得：
@@ -189,10 +187,14 @@ $$\left|\int_0^1 \frac{n[f(x)-f(0)]}{1+n^2x^2} \mathrm{d}x\right| \leq \left|\in
 其中 $\delta$ 使得 $|f(x)-f(0)| < \frac{\varepsilon}{\pi}$.
 
 {% <theorem title="积分第二中值定理"> %}
-设 $g \in R[a, b]$ 及 $f$ 在 $[a, b]$ 非负递增，则存在 $\xi \in [a, b]$ 使得：
+设 $g \in R[a, b]$ 及 $f$ 在 $[a, b]$ 非负递减，则存在 $\xi \in [a, b]$ 使得：
 
-$$\int_a^b f(x)g(x) \mathrm{d}x = f(a) \int_a^\xi g(x) \mathrm{d}x$$
+$$\int_a^b f(x)g(x) \mathrm dx = f(a) \int_a^\xi g(x) \mathrm dx$$
 {% </theorem> %}
+
+更一般的形式是，只要求单调，则存在 $\xi$ 使得：
+
+$$\int_a^b f(x)g(x) \mathrm dx = f(a) \int_a^\xi g(x) \mathrm dx + f(b) \int_\xi^b g(x) \mathrm dx$$
 
 {% <theorem title="广义分部积分公式"> %}
 设 $f, g \in R[a, b]$, 记 $F(x) = \int_a^x f(t) \mathrm{d}t, G(x) = \int_a^x g(t) \mathrm{d}t$, 则：
@@ -210,17 +212,18 @@ $$\int_a^b F(x)g(x) \mathrm{d}x = F(x)G(x) \Big|_a^b - \int_a^b G(x)f(x) \mathrm
 $$\lim_{p \to +\infty} \int_a^b f(x)g(px) \mathrm{d}x = 0$$
 {% </theorem> %}
 
-取分割（设区间上下界 $M_i, m_i$）使得 $\sum (M_i - m_i) \Delta x_i < \frac{\varepsilon}{2\sup g}$, 则：
+一种证法是使用积分第二中值定理。或者，取分割（设区间上下界 $M_i, m_i$）使得 $\sum (M_i - m_i) \Delta x_i < \frac{\varepsilon}{2\sup g}$, 则：
 
-$$\left|\int_a^b f(x)g(px) \mathrm{d}x\right| = \left|\sum \int_{x_{i-1}}^{x_i} f(x)g(px) \mathrm{d}x\right| \leq \left|\sum \int_{x_{i-1}}^{x_i} [f(x) - m_i]g(px) \mathrm{d}x\right| + \left|\sum \int_{x_{i-1}}^{x_i} m_i g(px) \mathrm{d}x\right|$$
+$$
+\begin{split} \left|\int_a^b f(x) g(px) \mathrm dx\right|
+&= \left|\sum \int_{x_{i-1}}^{x_i} f(x) g(px) \mathrm dx\right| \\\\
+&\leq \left|\sum \int_{x_{i-1}}^{x_i} [f(x) - m_i] g(px) \mathrm dx\right| + \left|\sum \int_{x_{i-1}}^{x_i} m_i g(px) \mathrm dx\right|
+\end{split}
+$$
 
-其中后一项通过：
+其中后一项通过下式控制：
 
-$$\int_{x_{i-1}}^{x_i} g(px) \mathrm{d}x = \frac{1}{p} \int_{px_{i-1}}^{px_i} g(t) \mathrm{d}t \leq \frac{T\sup g}{p}$$
-
----
-
-或者使用积分第二中值定理即可。
+$$\left|\int_{x_{i-1}}^{x_i} g(px) \mathrm dx\right| = \left|\frac 1 p \int_{px_{i-1}}^{px_i} g(t) \mathrm dt\right| \leq \frac{T\sup |g|} p$$
 
 ### 几何应用
 定积分在几何学中的应用不考。由于与几何Ⅱ内容有一定重合，放在该处。
