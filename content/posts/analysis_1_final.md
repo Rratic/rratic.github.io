@@ -1,7 +1,7 @@
 +++
 title = "数学分析Ⅰ期末复习笔记"
 date = 2026-01-06
-updated = 2026-01-07
+updated = 2026-12-06
 
 [extra]
 math = true
@@ -11,30 +11,24 @@ categories = ["知识", "课程"]
 tags = ["数学", "分析学"]
 +++
 
-本文用于准备数学分析Ⅰ的期末考试。包含往年题、习题课需要记忆的结论与技巧 & 考后总结。
+本文用于准备数学分析Ⅰ的期末考试。包含往年题、习题课需要记忆的结论与技巧 & 考后总结。重要的技巧使用⭐标出，在一些浏览器环境中可以使用 <kbd>Ctrl</kbd> + <kbd>F</kbd> 搜索功能。
 
 <!-- more -->
 
-期中挂了，所以期末还是整理一下为好。重要的 trick 使用⭐标出，在一些浏览器环境中可以使用 <kbd>Ctrl</kbd> + <kbd>F</kbd> 搜索功能。
-
 ## 主线
-下半学期是从导数开始的。
-
 ### 导数与微分
-$f'_+(x_0)$ 意为右导数：
+$f'_ +(x_0)$ 意为右导数，其中 $f'(g(x))$ 是指 $f'(u) |_{u = g(x)}$：
 
 $$\lim_{\Delta x \to 0^+} \frac{f(x_0 + \Delta x) - f(x_0)}{\Delta x}$$
-
-记法 $f'(g(x))$ 是指 $f'(u) |_{u = g(x)}$.
 
 一些反三角函数的导数列举如下：
 
 | 函数 | 导函数 |
 | :-: | :-: |
-| $\arcsin x$ | $\frac{1}{\sqrt{1-x^2}}$ |
-| $\arccos x$ | $-\frac{1}{\sqrt{1-x^2}}$ |
-| $\arctan x$ | $\frac{1}{1+x^2}$ |
-| $\operatorname{arccot} x$ | $-\frac{1}{1+x^2}$ |
+| $\arcsin x$ | $1 / \sqrt{1 - x^2}$ |
+| $\arccos x$ | $-1 / \sqrt{1 - x^2}$ |
+| $\arctan x$ | $1 / (1 + x^2)$ |
+| $\operatorname{arccot} x$ | $-1 / (1 + x^2)$ |
 
 在有限情形，总有：
 
@@ -62,7 +56,7 @@ $f$ 在 $x_0$ 处可导且它为极值点，则 $f'(x_0) = 0$.
 使用左右导数证明。称 $f'(x) = 0$ 的点为**驻点**。
 
 {% <theorem title="Rolle 中值定理"> %}
-$f \in C[a, b] \cap D(a, b)$ 满足 $f(a)=f(b)$，则存在 $\xi \in (a, b)$ 使得 $f'(\xi) = 0$.
+$f \in C[a, b] \cap D(a, b)$ 满足 $f(a) = f(b)$，则存在 $\xi \in (a, b)$ 使得 $f'(\xi) = 0$.
 {% </theorem> %}
 
 使用 Fermat 引理即可。
@@ -82,14 +76,10 @@ $$(f \cdot e^g)' = (f' + f \cdot g') \cdot e^g$$
 它的有用推论是：若 $f'(x) = 0$ 则 $f(x) \equiv c$，这用其它方法没有那么方便证明。
 
 {% <theorem title="Cauchy 中值定理"> %}
-对 $f, g \in C[a, b] \cap D(a, b)$ 存在 $\xi \in (a, b)$ 使得 $(f(a)-f(b))g'(\xi) = (g(a)-g(b))f'(\xi)$.
+对 $f, g \in C[a, b] \cap D(a, b)$ 存在 $\xi \in (a, b)$ 使得 $(f(a) - f(b)) g'(\xi) = (g(a) - g(b)) f'(\xi)$.
 {% </theorem> %}
 
-我们对 $h(x) = k_1f(x) - k_2g(x)$ 使用 Rolle 中值定理，其中：
-
-$$\frac{k_2}{k_1} = \frac{f(b)-f(a)}{g(b)-g(a)}$$
-
-⭐这种构造方法在做题时很常见。
+我们对 $h(x) = (g(b)-g(a))f(x) - (f(b)-f(a))g(x)$ 使用 Rolle 中值定理。⭐这种构造辅助函数的方法在做题时很常见。
 
 {% <theorem title="Darboux 介值定理"> %}
 $f \in D[a, b]$ 且 $f'(a) < f'(b)$，则对任意 $\lambda \in (f'(a), f'(b))$ 存在 $\xi \in (a, b)$ 使得 $f'(\xi) = \lambda$.
@@ -136,26 +126,24 @@ $$\lim_{x\to a^+} \frac{f(x)}{g(x)} = \lim_{x\to a^+} \frac{f'(x)}{g'(x)}$$
 {% <theorem title="带 Peano 余项的 Taylor 公式"> %}
 $f$ 在 $x_0$ 处 $n$ 阶可导，则：
 
-$$f(x) = \sum_{k=0}^n \frac{f^{(k)}(x_0)}{k!} (x-x_0)^k + o((x-x_0)^n) \quad (x\to x_0)$$
+$$f(x) = \underbrace{\sum_{k=0}^n \frac{f^{(k)}(x_0)}{k!} (x-x_0)^k}_{R(x)} + o((x-x_0)^n) \quad (x\to x_0)$$
 {% </theorem> %}
 
-令 $R(x) = f(x) - \sum_{k=0}^n \frac{f^{(k)}(x_0)}{k!} (x-x_0)^k$，则 $R(x_0) = \cdots = R^{(n)}(x_0) = 0$，反复使用 L’Hôpital 法则即有：
+有 $R(x_0) = \cdots = R^{(n)}(x_0) = 0$，使用 $n - 1$ 次 L’Hôpital 法则，再由 $R^{(n-1)}$ 在 $x_0$ 处的导数定义得到：
 
-$$\lim_{x\to x_0} \frac{R(x)}{(x-x_0)^n} = \cdots = \frac{1}{n!} R^{(n)}(x_0) = 0$$
+$$\lim_{x\to x_0} \frac{R(x)}{(x-x_0)^n} = \frac 1 {n!} \lim_{x\to x_0} \frac{R^{(n-1)}(x) - R^{(n-1)}(x_0)}{x - x_0} = \frac{R^{(n)}(x_0)}{n!} = 0$$
 
 一些 Maclaurin 多项式列举如下：
 
 | 函数 | 多项式 |
 | :-: | :-: |
-| $e^x$ | $1+x+\frac{1}{2}x^2+\cdots+\frac{1}{n!}x^n$ |
-| $\sin x$ | $x-\frac{1}{6}x^3+\frac{1}{120}x^5+\cdots+(-1)^{n-1}\frac{x^{2n-1}}{(2n-1)!}$ |
-| $\cos x$ | $1-\frac{1}{2}x^2+\frac{1}{24}x^4+\cdots+(-1)^{n}\frac{x^{2n}}{(2n)!}$ |
-| $\ln (1+x)$ | $x-\frac{1}{2}x^2+\frac{1}{3}x^3+\cdots+(-1)^{n-1}\frac{x^n}{n}$ |
-| $(1+x)^\alpha$ | $1+\alpha x+\frac{\alpha(\alpha-1)}{2}x^2+\cdots+\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}x^n$ |
+| $e^x$ | $1 + x + \frac 1 2 x^2 + \cdots + \frac 1 {n!}x^n$ |
+| $\sin x$ | $x - \frac 1 6 x^3 + \frac 1 {120} x^5 + \cdots + (-1)^{n-1} \frac{x^{2n-1}}{(2n-1)!}$ |
+| $\cos x$ | $1 - \frac 1 2 x^2 + \frac 1 {24} x^4 + \cdots + (-1)^{n} \frac{x^{2n}}{(2n)!}$ |
+| $\ln (1+x)$ | $x - \frac 1 2 x^2 + \frac 1 3 x^3 + \cdots + (-1)^{n-1} \frac{x^n} n$ |
+| $(1 + x)^\alpha$ | $1 + \alpha x + \frac{\alpha(\alpha-1)} 2 x^2 + \cdots + \frac{\alpha(\alpha-1) \cdots (\alpha-n+1)}{n!} x^n$ |
 
-$\tan x$，$\arcsin x$ 等较为复杂且写了也记不住，不再列举。
-
-$\arctan x$ 导一次后变成 $\frac{1}{1+x^2}$，这是好展开的。
+$\tan x$，$\arcsin x$ 等较为复杂且写了也记不住，不再列举。$\arctan x$ 导一次后变成 $1 / (1 + x^2)$，这是好展开的。
 
 ⭐可以直接用带 Peano 余项的 Taylor 公式来写加减法、乘法、除法（有时）、函数复合的结果。
 
@@ -167,12 +155,10 @@ $f$ 在 $(a, b)$ 上 $n+1$ 阶可导，则对 $x, x_0 \in (a, b)$ 存在介于�
 $$f(x) = \sum_{k=0}^n \frac{f^{(k)}(x_0)}{k!} (x-x_0)^k + \frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}$$
 {% </theorem> %}
 
-可以反复使用 Cauchy 中值定理。
-
-感觉 Cauchy 型余项之类的东西没什么用。
+可以反复使用 Cauchy 中值定理。Cauchy 型余项略去。
 
 ### 利用导数研究函数
-凸是指下凸，定义为对不同的 $a, b \in I$ 及 $0 < t < 1$ 有 $f(ta+(1-t)b) \leq tf(a) + (1-t)f(b)$. 开区间上凸函数条件可以推出连续。
+凸是指下凸，定义为对不同的 $a, b \in I$ 及 $0 < t < 1$ 有 $f(ta + (1-t)b) \leq tf(a) + (1-t)f(b)$. 开区间上凸函数条件可以推出连续。
 
 {% <definition title="拐点"> %}
 $f(x)$ 在 $U(x_0, \delta)$ 连续，且在 $(x_0 - \delta, x_0)$ 与 $(x_0, x_0 + \delta)$ 有相异的严格凸性，则称 $x_0$ 为 $f(x)$ 的拐点。
@@ -181,28 +167,43 @@ $f(x)$ 在 $U(x_0, \delta)$ 连续，且在 $(x_0 - \delta, x_0)$ 与 $(x_0, x_0
 若 $f''(x)$ 在该点处存在则其值为 $0$.
 
 ### 不定积分
-书中证明了闭区间 $I$ 上连续函数必有原函数。
+我们给予以 $f(x)$ 生成的**原函数**（即满足 $F'(x) = f(x)$ 的函数 $F$）集合如下符号，称为**不定积分**：
 
----
+$$\int f(x) \mathrm dx$$
 
-一个需补充记忆的结论：
+{% <theorem> %}
+闭区间 $I$ 上连续函数必有原函数。
+{% </theorem> %}
 
-$$\int \frac{1}{\sqrt{1+x^2}} \mathrm{d}x = \ln \left(x+\sqrt{1+x^2}\right) + C$$
+实际上使用之后的[变上限积分](@/posts/analysis_2_midterm.md)即可。如果要直接证明，考虑下式，然后逐点取极限即可：
 
-如果忘记了，考虑换元 $x = \frac{e^t - e^{-t}}{2}$（在其它情形下换元 $x = \tan x$ 可能更好）有：
+$$
+f_n(x) = \begin{cases}
+f(0) + n(f(\frac 1 n) - f(0))x & x \in [0, \frac 1 n) \\\\
+f(\frac 1 n) + n(f(\frac 2 n) - f(\frac 1 n))(x - \frac 1 n) & x \in [\frac 1 n, \frac 2 n) \\\\
+\cdots \\\\
+f(\frac{n-1} n) + n(f(1) - f(\frac{n-1} n))(x - \frac{n-1} n) & x \in [\frac{n-1} n, 1]
+\end{cases}
+$$
 
-$$\int \frac{1}{\sqrt{1+x^2}} \mathrm{d}x = \int \frac{2}{e^t + e^{-t}} \mathrm{d}\left(\frac{e^t - e^{-t}}{2}\right) = t + C$$
+不定积分的计算常用分部积分法、换元积分法。此外有一些需补充记忆的结论：
+
+$$\int \frac 1 {\sqrt{1 + x^2}} \mathrm dx = \ln \left(x + \sqrt{1 + x^2}\right) + C$$
+
+如果忘记了，考虑换元 $x = \frac{e^t - e^{-t}} 2$（在其它情形下换元 $x = \tan t$ 可能更好）有：
+
+$$\int \frac 1 {\sqrt{1 + x^2}} \mathrm dx = \int \frac 2 {e^t + e^{-t}} \mathrm d\left(\frac{e^t - e^{-t}}{2}\right) = t + C$$
 
 这个结论将给出：
 
-$$\int \sqrt{1+x^2} \mathrm{d}x = \frac{1}{2} \left(x\sqrt{x^2+1} + \ln \left(x+\sqrt{1+x^2}\right)\right) + C$$
+$$\int \sqrt{1 + x^2} \mathrm dx = \frac 1 2 \left(x\sqrt{x^2 + 1} + \ln \left(x + \sqrt{1 + x^2}\right)\right) + C$$
 
-又，带绝对值的积分得到的可能是分段函数，如 $\int |\cos (x)| \mathrm{d}x$，不能直接写成 $\sin (x) \mathrm{sgn}(\cos x) + C$.
+又，带绝对值的积分得到的可能是分段函数，如 $\int |\cos (x)| \mathrm dx$，不能直接写成 $\sin (x) \mathrm{sgn}(\cos x) + C$.
 
 积分有大量的技巧……如下：
 
 {% <question title="例题"> %}
-求 $I = \int \frac{\cos x}{a\cos x + b\sin x} \mathrm{d}x$ 与 $J = \int \frac{\sin x}{a\cos x + b\sin x} \mathrm{d}x$.
+求 $I = \int \frac{\cos x}{a\cos x + b\sin x} \mathrm dx$ 与 $J = \int \frac{\sin x}{a\cos x + b\sin x} \mathrm dx$.
 {% </question> %}
 
 使用：
@@ -217,29 +218,37 @@ $$
 此外，对 $\int \frac{1}{a\cos x + b\sin x} \mathrm{d}x$ 可考虑 $a\cos x + b\sin x = \sqrt{a^2 + b^2} \cos (x + \phi)$.
 
 {% <question title="例题"> %}
-计算 $I_n = \int \frac{1}{(x^2 + 1)^n} \mathrm{d}x$.
+计算 $I_n = \int \frac 1 {(x^2 + 1)^n} \mathrm dx$.
 {% </question> %}
 
 $$
-I_n = \int \frac{1}{(x^2 + 1)^n} \mathrm{d}x =
-\frac{x}{(x^2 + 1)^n} - \int x \cdot \mathrm{d}\left(\frac{1}{(x^2 + 1)^n}\right) =
-\frac{x}{(x^2 + 1)^n} + 2n \int \frac{x^2}{(x^2 + 1)^{n+1}} \mathrm{d}x =
-\frac{x}{(x^2 + 1)^n} + 2n I_n - 2n I_{n+1}
+\begin{split} I_n
+&= \int \frac 1 {(x^2 + 1)^n} \mathrm dx \\\\
+&= \frac x {(x^2 + 1)^n} - \int x \cdot \mathrm d\left(\frac{1}{(x^2 + 1)^n}\right) \\\\
+&= \frac x {(x^2 + 1)^n} + 2n \int \frac{x^2}{(x^2 + 1)^{n+1}} \mathrm dx \\\\
+&= \frac x {(x^2 + 1)^n} + 2n I_n - 2n I_{n+1}
+\end{split}
 $$
 
-有：
+于是我们有以下推导式（及 $I_1 = \arctan x + C$）：
 
-$$I_{n+1} = \frac{x}{2n(x^2+1)^n} + \frac{2n-1}{2n} I_n$$
-
-特别地，$I_1 = \arctan x + C$.
+$$I_{n+1} = \frac x {2n(x^2+1)^n} + \frac{2n-1}{2n} I_n$$
 
 {% <question title="例题"> %}
-$y$ 是由 $y^2(x-y) = x^2$ 确定的隐函数，计算 $\int \frac{1}{y^2} \mathrm{d}x$.
+$y$ 是由 $y^2(x - y) = x^2$ 确定的隐函数，计算 $\int \frac 1 {y^2} \mathrm dx$.
 {% </question> %}
 
-⭐令 $y = tx$，则有 $x = \frac{1}{t^2(1-t)}$ 与 $y = \frac{1}{t(1-t)}$，可以算得 $3t - 2\ln |t| + C = \frac{3y}{x} - 2\ln |\frac{y}{x}| + C$.
+⭐令 $y = tx$，则有 $x = 1 / (t^2(1-t))$ 与 $y = 1 / (t(1-t))$，可以算得：
 
-类似地，对 $y = \sqrt{ax^2 + bx + c}$，我们会考虑第一类 Euler 替换 $y = t - \sqrt{a}x$ 与第二类 Euler 替换 $y = xt + \sqrt{c}$.
+$$
+\begin{split} \int \frac 1 {y^2} \mathrm dx
+&= \int \frac {3t - 2} t \mathrm dt \\\\
+&= 3t - 2\ln |t| + C \\\\
+&= \frac{3y} x - 2\ln \left|\frac y x\right| + C
+\end{split}
+$$
+
+类似地，对 $y = \sqrt{ax^2 + bx + c}$，我们会考虑第一类 Euler 替换 $y = t - \sqrt{a} x$ 与第二类 Euler 替换 $y = xt + \sqrt c$.
 
 ## 附加
 ### 往年题
@@ -247,7 +256,7 @@ $y$ 是由 $y^2(x-y) = x^2$ 确定的隐函数，计算 $\int \frac{1}{y^2} \mat
 设 $f(x) = (\arcsin x)^2$，求 $f^{(n)}(0)$.
 {% </question> %}
 
-首先推导出 $(1-x^2)f''(x) - xf'(x) = 2$，对于 $n > 3$，对它求 $n-2$ 阶到得到：
+首先推导出 $(1-x^2)f''(x) - xf'(x) = 2$，对于 $n \geq 3$，对它求 $n-2$ 阶导得到：
 
 $$\sum_{k=0}^{n-2} \binom{n-2}{k} [(1-x^2)]^{(k)} [f''(x)]^{(n-2-k)} - \sum_{k=0}^{n-2} \binom{n-2}{k} [x]^{(k)} [f'(x)]^{(n-2-k)} = 0$$
 
@@ -258,24 +267,24 @@ $$f^{(n)}(0) = (n-2)^2 f^{(n-2)}(0)$$
 {% <question title="2019 P8"> %}
 计算：
 
-$$\int \frac{x^3 \arcsin x}{\sqrt{1-x^2}} \mathrm{d}x$$
+$$\int \frac{x^3 \arcsin x}{\sqrt{1 - x^2}} \mathrm dx$$
 {% </question> %}
 
-首先积：
+$$
+\begin{split} \int \frac{x^3}{\sqrt{1 - x^2}} \mathrm dx
+&= \frac 1 2 \int \frac{x^2}{\sqrt{1 - x^2}} \mathrm d(x^2) \\\\
+&= -\sqrt{1 - x^2} + \frac 1 3 (1 - x^2) \sqrt{1 - x^2} + C
+\end{split}
+$$
 
 $$
-\int \frac{x^3}{\sqrt{1-x^2}} \mathrm{d}x =
-\frac{1}{2} \int \frac{x^2}{\sqrt{1-x^2}} \mathrm{d}(x^2) =
--\sqrt{1-x^2} + \frac{1}{3}(1-x^2)\sqrt{1-x^2} + C
-$$
-
-然后进行：
-
-$$
-\int \frac{x^3 \arcsin x}{\sqrt{1-x^2}} \mathrm{d}x =
-\int \arcsin x \cdot \mathrm{d}\left(-\sqrt{1-x^2} + \frac{1}{3}(1-x^2)\sqrt{1-x^2}\right) =
-\arcsin x \left(-\sqrt{1-x^2} + \frac{1}{3}(1-x^2)\sqrt{1-x^2}\right) - \int \left[-\sqrt{1-x^2} + \frac{1}{3}(1-x^2)\sqrt{1-x^2}\right] \mathrm{d}(\arcsin x) =
-\arcsin x \left(-\sqrt{1-x^2} + \frac{1}{3}(1-x^2)\sqrt{1-x^2}\right) + \frac{2x}{3} + \frac{x^3}{9} + C
+\begin{split} \int \frac{x^3 \arcsin x}{\sqrt{1 - x^2}} \mathrm dx
+&= \int \arcsin x \cdot \mathrm d\left(-\sqrt{1-x^2} + \frac 1 3 (1-x^2)\sqrt{1-x^2}\right) \\\\
+&= \arcsin x \left(-\sqrt{1-x^2} + \frac 1 3 (1-x^2) \sqrt{1-x^2}\right) \\\\
+&\phantom{=} - \int \left[-\sqrt{1-x^2} + \frac 1 3 (1-x^2)\sqrt{1-x^2}\right] \mathrm d(\arcsin x) \\\\
+&= \arcsin x \left(-\sqrt{1-x^2} + \frac 1 3 (1-x^2)\sqrt{1-x^2}\right) \\\\
+&\phantom{=} + \frac{2x}{3} + \frac{x^3}{9} + C
+\end{split}
 $$
 
 {% <question title="2021 P4"> %}
@@ -287,41 +296,47 @@ $$\int \frac{1 - \sin x}{1 + \sin x} \mathrm{d}x$$
 考虑万能公式代换 $x = 2\arctan t$ 得：
 
 $$
-\int \frac{1 - \sin x}{1 + \sin x} \mathrm{d}x =
-2\int \frac{2}{(t+1)^2} - \frac{1}{t^2+1} \mathrm{d}t =
--\frac{4}{t+1} - 2\arctan t =
--\frac{4}{1+\tan \frac{x}{2}} - x
+\begin{split} \int \frac{1 - \sin x}{1 + \sin x} \mathrm dx
+&= 2\int \left(\frac 2 {(t+1)^2} - \frac 1 {t^2+1}\right) \mathrm dt \\\\
+&= -\frac 4 {t + 1} - 2\arctan t \\\\
+&= -\frac 4 {1 + \tan \frac x 2} - x + C
+\end{split}
 $$
 
 {% <question title="2021 P7"> %}
 设 $f(x) \in C[a, b], D(a, b)$，证明存在 $\xi, \eta \in (a, b)$ 使得：
 
-$$3(a+b)\xi^2f'(\eta) = 2(a^2+ab+b^2)\eta f'(\xi)$$
+$$3(a + b)\xi^2 f'(\eta) = 2(a^2 + ab + b^2)\eta f'(\xi)$$
 {% </question> %}
 
 分别使用 Cauchy 中值定理得：
 
-$$(f(a) - f(b)) (2\eta) = (a^2 - b^2) f'(\eta)$$
-
-$$(f(a) - f(b)) (3\xi^2) = (a^3 - b^3) f'(\xi)$$
+$$
+(f(a) - f(b)) (2\eta) = (a^2 - b^2) f'(\eta) \\\\
+(f(a) - f(b)) (3\xi^2) = (a^3 - b^3) f'(\xi)
+$$
 
 {% <question title="2021 P8"> %}
 在 $\R$ 上 $f(x)$ 有界且 $f'(x)$ 一致连续，证 $f'(x)$ 有界。
 {% </question> %}
 
-首先由一致连续定义知可取 $\varepsilon, \delta$ 使得 $|x-y| < \delta$ 时 $|f'(x)-f'(y)| < \varepsilon$.
+设 $|f(x)| \leq M$. 由 $f'$ 一致连续，可取 $\delta > 0$ 使得 $|x - y| < \delta$ 时 $|f'(x) - f'(y)| < 1$. 令 $h = \delta/2$，由 Lagrange 中值定理，对每个 $x$ 存在 $\xi \in (x, x + h)$ 使得 $f(x + h) - f(x) = hf'(\xi)$，从而：
 
-考虑 Lagrange 中值定理 $f(x+\delta) - f(x) = \delta f(\xi)$ 即可。
+$$|f'(x)| \leq |f'(x) - f'(\xi)| + |f'(\xi)| < 1+ \frac{2M} h$$
 
 {% <question title="2023 P9"> %}
-$f \in C_{[-1, 1]}^\infty$ 且总有 $f^{(n)}(0) = 0$，且存在常数 $C$ 使得对任意自然数 $n$ 有：
+$f \in C_{[-1, 1]}^\infty$，对任意非负整数 $n$ 均有 $f^{(n)}(0) = 0$，且存在常数 $C > 0$ 使得对任意这样的 $n$ 有：
 
 $$\sup_{-1 \leq x \leq 1} |f^{(n)}(x)| \leq n! C^n$$
 
 证明：在 $[-1, 1]$ 上 $f(x) \equiv 0$.
 {% </question> %}
 
-作业题常见的方法。如果不恒为 $0$，取一个 $f(\lambda) = q \neq 0$ 使 $\frac{1}{|\lambda|} > C$，然后考虑带 Lagrange 余项的 Taylor 公式。
+令 $S = \set{a \in [-1, 1] | \forall n \geq 0, \ f^{(n)}(a) = 0}$ 含有 $0$，由各阶导数连续可知它在 $[-1, 1]$ 中为闭集。对 $a \in S$，带 Lagrange 余项的 Taylor 公式给出：
+
+$$|f(x)| \leq (C|x-a|)^{n+1} \quad (n \geq 0)$$
+
+若 $|x-a| < 1/C$，令 $n \to \infty$ 即得 $f(x) = 0$，故 $a$ 附近各阶导数也都为零，$S$ 在 $[-1, 1]$ 中还是开集。由区间的连通性，$S = [-1, 1]$，从而 $f$ 在整个区间上恒为零。
 
 {% <question title="2023 P10 (1)"> %}
 求不定积分：
@@ -345,24 +360,30 @@ $$\lim_{n \to +\infty} \prod_{k=1}^n \cos \frac{k}{n^{3/2}}$$
 记录一些整个学期习题课中出现的不显然或需要技巧的结论（这包括了上半学期）。
 
 {% <question title="W3 1"> %}
-若 $f(x)$ 在 $(0, +\infty)$ 上有定义，证：若 $\frac{f(x)}{x}$ 单调下降，则 $f(a+b) \leq f(a)+f(b)$.
+若 $f(x)$ 在 $(0, +\infty)$ 上有定义，证：若 $f(x) / x$ 单调下降，则 $f(a + b) \leq f(a) + f(b)$.
 {% </question> %}
 
 这是通过⭐配系数：
 
-$$\frac{f(a+b)}{a+b} = \frac{a}{a+b} \frac{f(a+b)}{a+b} + \frac{b}{a+b} \frac{f(a+b)}{a+b} \leq \frac{a}{a+b} \frac{f(a)}{a} + \frac{b}{a+b} \frac{f(b)}{b} = \frac{f(a)+f(b)}{a+b}$$
+$$
+\begin{split} \frac{f(a+b)}{a+b}
+&= \frac a {a+b} \frac{f(a+b)}{a+b} + \frac b {a + b} \frac{f(a+b)}{a+b} \\\\
+&\leq \frac a {a+b} \frac{f(a)} a + \frac b {a+b} \frac{f(b)} b \\\\
+&= \frac{f(a) + f(b)}{a+b}
+\end{split}
+$$
 
 {% <question title="W3 6"> %}
 设 $\lim_{n\to\infty} a_n = a$，正项数列 $\\{p_n\\}$ 满足 $\lim_{n\to\infty} p_n / (p_1 + \cdots + p_n) = 0$，证：
 
-$$\lim_{n\to\infty} \frac{p_1a_n + p_2a_{n-1} + p_na_1}{p_1 + \cdots + p_n} = a$$
+$$\lim_{n\to\infty} \frac{p_1a_n + p_2a_{n-1} + \cdots + p_na_1}{p_1 + \cdots + p_n} = a$$
 {% </question> %}
 
-不妨 $a=0$. 对 $\varepsilon > 0$ 取 $N$ 使 $n > N$ 时 $|a_n| < \varepsilon$，则考虑：
+不妨 $a = 0$，对 $\varepsilon > 0$ 取 $N$ 使 $n > N$ 时 $|a_n| < \varepsilon$，则考虑：
 
-$$\lim_{n\to\infty} \frac{p_1a_n + p_2a_{n-1} + p_na_1}{p_1 + \cdots + p_n} = \frac{p_1a_n + p_2a_{n-1} + p_{n-N}a_{N+1}}{p_1 + \cdots + p_n} + \frac{p_{n-N+1}}{p_1 + \cdots + p_n}a_N + \cdots + \frac{p_n}{p_1 + \cdots + p_n}a_1$$
+$$\left|\frac{\sum_{j=1}^n p_{n+1-j}a_j}{S_n}\right| \leq \varepsilon+\sum_{j=1}^N \frac{p_{n+1-j}}{S_n}|a_j|$$
 
-⭐固定 $N$，然后取充分大的 $n$ 放右侧即可。
+⭐固定 $N$ 后，右侧每一项随 $n \to \infty$ 趋于零，故有限项之和趋于零。再由 $\varepsilon$ 任意，即得所求极限。
 
 {% <question title="W9 6"> %}
 $f$ 在 $(0, +\infty)$ 上连续，且对任意 $a > 0$ 有 $\lim_{n\to\infty} f(na) = 0$，证：
@@ -372,7 +393,7 @@ $$\lim_{x\to+\infty} f(x) = 0$$
 
 假设结论不成立，存在 $\varepsilon > 0$ 使得一列递增趋向于无穷的 $x_i$ 满足 $|f(x_i)| > \varepsilon$，由连续性存在一列 $[x_i-\delta_i, x_i+\delta_i]$ 使 $|f(x)|$ 在其上大于 $\varepsilon/2$.
 
-现在我们希望找到无穷多个不同的 $n_i$ 对应的 $[(x_i-r_i)/n_i, (x_i+r_i)/n_i]$ 包含某个 $a$. 先把 $[x_1-\delta_1, x_1+\delta_1]$ 移到 $(0, 1)$ 中，然后对充分大的 $x_i$ 存在对应的 $n_i$ 使得 $x_i/n_i$ 在其内部；不断作此操作，得到一闭区间套，使用闭区间套定理即可。
+现在我们希望找到无穷多个不同的 $n_i$ 对应的 $[(x_i-\delta_i)/n_i, (x_i+\delta_i)/n_i]$ 包含某个 $a$. 先把 $[x_1-\delta_1, x_1+\delta_1]$ 移到 $(0, 1)$ 中，然后对充分大的 $x_i$ 存在对应的 $n_i$ 使得 $x_i/n_i$ 在其内部；不断作此操作，得到一闭区间套，使用闭区间套定理即可。
 
 {% <question title="W9 9"> %}
 考虑 $[0, 1]$ 到自身的保定向自同胚构成的集合：
@@ -384,7 +405,7 @@ $$\mathrm{Hom}^+ [0, 1] = \set{f: [0, 1] \stackrel{1:1}{\to} [0, 1] | f \in C[0,
 
 任给 $a \in (0, 1)$，有函数迭代 $\\{f^n(a)\\}$ 与 $\\{g^n(a)\\}$ 为严格增序列，且 $n\to+\infty$ 与 $n\to-\infty$ 时极限为 $1$ 与 $0$.
 
-取定线性双射 $l: [a, f(a)] \to [a, g(a)]$，则 $h$ 可以表为：[^use-berstein]
+取定线性双射 $l: [a, g(a)] \to [a, f(a)]$，则 $h$ 可以表为：[^use-berstein]
 
 $$
 h(x) = \begin{cases}
@@ -394,10 +415,10 @@ f^n(l(g^{-n}(x))) & x \in [g^n(a), g^{n+1}(a)]
 $$
 
 {% <question title="W12 4"> %}
-设 $y = (1 + \sqrt{x})^{2n+2}$，求 $y^{(n)}(1)$.
+设 $y = (1 + \sqrt x)^{2n+2}$，求 $y^{(n)}(1)$.
 {% </question> %}
 
-令 $z = (1 - \sqrt{x})^{2n+2}$，有 $z^{(n)}(1) = 0$，故而 $y^{(n)}(1) = (y + z)^{(n)}(1) = 4(n+1)(n+1)!$.
+令 $z = (1 - \sqrt x)^{2n+2}$，有 $z^{(n)}(1) = 0$，故而 $y^{(n)}(1) = (y + z)^{(n)}(1) = 4(n+1)(n+1)!$.
 
 {% <question title="W13 4"> %}
 $f \in C[0, 1], D(0, 1)$ 且 $f(0) = 0, f(1) = 1$. 设 $k_1 + \cdots + k_n = 1$ 是正数，证明存在互不相同的 $t_1, \dots, t_n \in (0, 1)$ 使得：
@@ -423,9 +444,9 @@ $f$ 在 $[a, b]$ 上存在 $n + 1$ 阶导数，满足对 $k = 0, 1, \dots, n$ �
 
 对第二问，当 $n$ 为偶时可仿照第一问（对 $e^xh(x)$ 使用 Rolle 中值定理）。当 $n$ 为奇时，令 $\omega = e^{\mathrm{i}\frac{\pi}{n+1}}$ 及 $g(x) = \sum_{i=0}^n \omega^i f^{(i)}(x)$. 有 $g(x) - \omega g'(x) = f(x) + f^{(n+1)}(x)$.
 
-令 $h(x) = \mathrm{Re}(e^{-x/\omega }g(x))$，有：
+令 $h(x) = \mathrm{Re}(e^{-x/\omega} g(x))$，有：
 
-$$h'(x) = e^{-x\cos \frac{\pi}{n+1}} \cdot \cos \left(x\sin\frac{\pi}{n+1} - \frac{\pi}{n+1}\right) \cdot (f(x) + f^{(n+1)}(x))$$
+$$h'(x) = -e^{-x\cos \frac{\pi}{n+1}} \cdot \cos \left(x\sin\frac{\pi}{n+1} - \frac{\pi}{n+1}\right) \cdot (f(x) + f^{(n+1)}(x))$$
 
 使用平移不变性设 $a = (-\frac{\pi}{2} + \frac{\pi}{n+1})/\sin \frac{\pi}{n+1}$ 即得结论。
 
@@ -437,7 +458,7 @@ $$f'(x) \leq cf(x)$$
 证明对任意 $x \in [a, +\infty)$ 有 $f(x) \leq f(a) e^{c(x-a)}$
 {% </question> %}
 
-令 $g(x) = f(a) e^{c(x-a)}$，算得 $\left(\frac{f(x)}{g(x)}\right)' \leq 0$.
+$$\left(e^{-c(x-a)} f(x)\right)' = e^{-c(x-a)}(f'(x) - cf(x)) \leq 0$$
 
 {% <question title="W14 2"> %}
 证明以下命题：
@@ -448,58 +469,68 @@ $$f'(x) \leq cf(x)$$
 
 对第一问，使用洛必达法则：
 
-$$\lim_{x\to+\infty} f(x) = \lim_{x\to+\infty} \frac{e^{ax}f(x)}{e^{ax}} = \lim_{x\to+\infty} \frac{e^{ax}(f'(x)+af(x))}{ae^{ax}} = \frac{l}{a}$$
+$$\lim_{x\to+\infty} f(x) = \lim_{x\to+\infty} \frac{e^{ax}f(x)}{e^{ax}} = \lim_{x\to+\infty} \frac{e^{ax}(f'(x)+af(x))}{ae^{ax}} = \frac l a$$
 
 第二问使用第一问的结论，看成 $\lim_{x\to+\infty} [f(x) + f'(x)] + [f(x) + f'(x)]' = l$.
 
 对第三问：
 
-$$\lim_{x\to+\infty} f(x) = \lim_{x\to+\infty} \frac{e^{x^2/2}f(x)}{e^{x^2/2}} \stackrel{\text{洛}}{=} \lim_{x\to+\infty} \frac{xf(x)+f'(x)}{x} \stackrel{\text{洛}}{=} \lim_{x\to+\infty} [xf(x) + f'(x)]' = 0$$
+$$
+\begin{split} \lim_{x \to +\infty} f(x)
+&= \lim_{x \to +\infty} \frac{e^{x^2/2} f(x)}{e^{x^2/2}} \\\\
+&\stackrel{\text{洛}}{=} \lim_{x \to +\infty} \frac{xf(x) + f'(x)} x \\\\
+&\stackrel{\text{洛}}{=} \lim_{x \to +\infty} [xf(x) + f'(x)]' \\\\
+&= 0
+\end{split}
+$$
 
 $$\lim_{x\to+\infty} xf'(x) = \lim_{x\to+\infty} \frac{e^{x^2/2}f'(x)}{e^{x^2/2}/x} \stackrel{\text{洛}}{=} \lim_{x\to+\infty} \frac{xf'(x)+f''(x)}{-\frac{1}{x^2}+1} = 0$$
 
 {% <question title="W14 3"> %}
 $f$ 在 $[a, b]$ 上二阶可导，且 $f'(a) = f'(b) = 0$. 证明：存在 $\xi \in (a, b)$ 使得：
 
-$$|f''(\xi)| \geq \frac{4}{(b-a)^2} |f(b)-f(a)|$$
+$$|f''(\xi)| \geq \frac 4 {(b - a)^2} |f(b) - f(a)|$$
 {% </question> %}
 
-在 $\frac{a+b}{2}$ 处对 $a$ 与 $b$ 使用带 Lagrange 余项的 Taylor 公式。
+在 $(a + b) / 2$ 处对 $a$ 与 $b$ 使用带 Lagrange 余项的 Taylor 公式。
 
 {% <question title="W14 5"> %}
-$f$ 在 $(x_0-\delta, x_0+\delta)$ 上 $n$ 阶可导，且 $f''(x_0) = \cdots = f^{(n-1)}(x_0) = 0, f^{(n)}(x_0) \neq 0$. 当 $0 < |h| < \delta$ 时存在 $0 < \theta(h) < 1$ 使得 $f(x_0+h)-f(x_0) = hf'(x_0+\theta(h)h)$，证明：
+$f$ 在 $(x_0-\delta, x_0+\delta)$ 上 $n$ 阶可导，且 $f''(x_0) = \cdots = f^{(n-1)}(x_0) = 0$，$f^{(n)}(x_0) \neq 0$. 当 $0 < |h| < \delta$ 时存在 $0 < \theta(h) < 1$ 使得 $f(x_0 + h) - f(x_0) = hf'(x_0 + \theta(h)h)$，证明：
 
-$$\lim_{h\to 0} \theta(h) = \frac{1}{n^{\frac{1}{n-1}}}$$
+$$\lim_{h\to 0} \theta(h) = \frac 1 {n^{\frac 1 {n-1}}}$$
 {% </question> %}
 
 考虑 Peano 余项的 Taylor 公式：
 
-$$f'(x_0+\theta(h)h) = f'(x_0) + \frac{f^{(n)}(x_0)}{(n-1)!}(\theta(h)h)^{n-1} + o(h^{n-1})$$
+$$f'(x_0 + \theta(h)h) = f'(x_0) + \frac{f^{(n)}(x_0)}{(n-1)!}(\theta(h)h)^{n-1} + o(h^{n-1})$$
 
-有：
+$$\frac{f'(x_0 + \theta(h)h) - f'(x_0)}{h^{n-1}} = \frac{f^{(n)}(x_0)}{(n-1)!}\theta(h)^{n-1} + o(1)$$
 
-$$\frac{f'(x_0+\theta(h)h) - f'(x_0)}{h^{n-1}} = \frac{f^{(n)}(x_0)}{(n-1)!}\theta(h)^{n-1} + o(1)$$
-
-又 $h \to 0$ 时左式等于 $\frac{f^{(n)}(x_0)}{n!} + o(1)$. 即得结论。
+$h \to 0$ 时左式等于 $f^{(n)}(x_0) / n! + o(1)$，即得结论。
 
 {% <question title="W16 6"> %}
-设 $f$ 在 $\R$ 上可导且 $\lim_{x \to \pm \infty} \frac{f(x)}{x} = 0$. 证明：
+设 $f$ 在 $\R$ 上可导且 $\lim_{x \to \pm \infty} f(x) / x = 0$. 证明下式在 $\R$ 上有原函数。
 
 $$
 g(x) = \begin{cases}
-f'(\frac{1}{x}) & x \neq 0 \cr
+f'(\frac 1 x) & x \neq 0 \cr
 0 & x = 0
 \end{cases}
 $$
-
-在 $\R$ 上有原函数。
 {% </question> %}
 
 考虑：
 
 $$
 h(x) = \begin{cases}
-x^2f'(\frac{1}{x}) & x \neq 0 \cr
+x^2 f(\frac 1 x) & x \neq 0 \cr
+0 & x = 0
+\end{cases}
+$$
+
+$$
+k(x) = \begin{cases}
+2x f(\frac 1 x) & x \neq 0 \cr
 0 & x = 0
 \end{cases}
 $$
@@ -511,7 +542,7 @@ $$
 
 $$
 f(x) = \begin{cases}
-\frac{1}{x} \sin \frac{1}{x} & x > 0 \cr
+\frac 1 x \sin \frac 1 x & x > 0 \cr
 0 & x = 0
 \end{cases}
 $$
@@ -519,34 +550,28 @@ $$
 证明 $f$ 在 $[0, +\infty)$ 上没有原函数。
 {% </question> %}
 
-假设有原函数 $F$，由 $F'(0) = 0$ 有 $F(x) = o(x)$.
+假设有原函数 $F$，不妨设 $F(0) = 0$，由 $F'(0) = 0$ 有 $F(x) = o(x)$.
 
-取 $x_n = \frac{1}{2n\pi+\frac{\pi}{2}}, y_n = \frac{1}{2n\pi+\frac{\pi}{4}}$，有：
+取 $x_n = 1 / (2n\pi + \frac \pi 2), y_n = 1 / (2n\pi + \frac \pi 4)$，有：
 
-$$\left|\frac{F(x_n)-F(y_n)}{x_n+y_n}\right| = \left|\frac{x_n-y_n}{x_n+y_n} \frac{1}{\xi_n}\sin \frac{1}{\xi_n}\right| > \frac{\pi}{6\sqrt{2}}$$
+$$\left|\frac{F(x_n) - F(y_n)}{x_n + y_n}\right| = \left|\frac{x_n - y_n}{x_n + y_n} \frac 1 {\xi_n}\sin \frac 1 {\xi_n}\right| > \frac \pi {12\sqrt 2}$$
 
-与下式矛盾：
+与下式矛盾（$n \to +\infty$）：
 
-$$\left|\frac{F(x_n)-F(y_n)}{x_n+y_n}\right| \leq \left|\frac{F(x_n)}{x_n}\right| + \left|\frac{F(y_n)}{y_n}\right| = o(1) \quad (n \to +\infty)$$
+$$\left|\frac{F(x_n) - F(y_n)}{x_n + y_n}\right| \leq \left|\frac{F(x_n)}{x_n}\right| + \left|\frac{F(y_n)}{y_n}\right| = o(1)$$
 
 ### 讲义阅读
 来自于品的数学分析一讲义。该讲义内容相当丰富。
 
-{% <theorem title="Riemann 重排定理"> %}
-若 $\sum_{n=1}^\infty a_n$ 收敛但不绝对收敛，则可以将它重新排列，使之收敛到预先指定的扩展实数系中的 $\alpha$.
-{% </theorem> %}
-
-令非负项按顺序排列是 $\\{x_n\\}$，负项按顺序排列是 $\\{y_n\\}$，则有 $\lim_{n\to\infty} x_n = \lim_{n\to\infty} y_n = 0$ 及 $\sum_{n=1}^\infty x_n = +\infty$，$\sum_{n=1}^\infty y_n = -\infty$.
-
-对 $\alpha\in\R$，我们这样构造新序列：先按顺序填入非负项直到 $\geq \alpha$，再按顺序填入负项直到 $\leq \alpha$，重复进行此操作。
-
-对 $\alpha=+\infty$，我们先按顺序填入非负项直到 $\geq 1$，然后填入一个负项，再按顺序填入非负项直到 $\geq 2$，依此类推[^infinite-ball-problem]；$\alpha=-\infty$ 的方法类似。
-
 {% <theorem title="逐项求导定理"> %}
-$I = [a, b]$ 是闭区间，$\\{f _k\\} _{k\geq 0}$ 是一列 $C^1(I)$ 的函数，设 $\sum _{k=0}^\infty f _k$ 在 $I$ 上逐点收敛，如果 $\sum _{k=0}^\infty f _k'(x)$ 在 $I$ 上一致收敛，那么 $f$ 可导并且 $f'(x) = \sum _{k=0}^\infty f _k'(x)$.
+$I = [a, b]$ 是闭区间，$\\{f _k\\} _{k\geq 0}$ 是一列 $C^1(I)$ 的函数，设 $\sum _{k=0}^\infty f _k$ 在 $I$ 上逐点收敛于 $f$，如果 $\sum _{k=0}^\infty f _k'(x)$ 在 $I$ 上一致收敛，则 $f$ 可导并且 $f'(x) = \sum _{k=0}^\infty f _k'(x)$.
 {% </theorem> %}
 
-首先可以推出 $\sum _{k=0}^\infty \lVert f _k'\rVert _\infty$ 收敛，然后设 $g(x) = \sum _{k=0}^\infty f _k'(x)$，去讨论 $\int_x^{x_0} g(x)$. 没有找到不使用微积分基本定理的方法。
+令 $S_N(x) = \sum_{k=0}^N f_k(x)$，$g(x) = \sum_{k=0}^\infty f_k'(x)$. 导数级数一致收敛，故 $g$ 连续；对任意固定 $c\in I$，由逐项积分得到：
+
+$$f(x) - f(c) = \lim_{N\to\infty} \int_c^x S_N'(t)\mathrm dt = \int_c^x g(t) \mathrm dt$$
+
+再由微积分基本定理，$f' = g$.
 
 {% <theorem title="Émile Borel 引理"> %}
 对任意给定数列 $\\{a_n\\}_{n\geq 0}$，存在光滑函数 $f$ 使得 $f^{(n)}(0) = a_n$.
@@ -602,7 +627,7 @@ $$f(x) = \sum_{k=0}^\infty \frac{c_kx^k}{1+b_kx^2}$$
 $U_n$ 是完备的度量空间 $(X, d)$ 中稠密的开集，则 $U_\infty = \bigcap_{n=1}^{\infty} U_n$ 稠密。
 {% </theorem> %}
 
-任取 $x_0 \in X$ 与 $\varepsilon_0 > 0$，我们将找到 $x_\infty \in U_\infty$ 使得 $d(x_\infty, x) < 2\varepsilon_0$.
+任取 $x_0 \in X$ 与 $\varepsilon_0 > 0$，我们将找到 $x_\infty \in U_\infty$ 使得 $d(x_\infty, x_0) < 2\varepsilon_0$.
 
 我们知道存在 $x_1 \in U_1$ 使 $d(x_1, x_0) < \varepsilon_0$，而由开集条件可以找到 $B(x_1, 2\varepsilon_1) \subset U_1$，可以进一步要求 $2\varepsilon_1 < \varepsilon_0$.
 
@@ -621,7 +646,7 @@ $U_n$ 是完备的度量空间 $(X, d)$ 中稠密的开集，则 $U_\infty = \bi
 设 $f(x) \in C[0, +\infty)$，且对任意 $x \geq 0, \delta > 0$ 存在 $y \in (x, x+\delta)$ 使得 $f(x) \leq f(y)$. 证明 $f(x)$ 单调不减。
 {% </question> %}
 
-假设存在 $a < b, f(a) > f(b)$，设 $M = \max_{x \in [a, b]} f(x)$ 并令 $c = \sup \set{x | f(x) = M}$ 上确界可以取到。在 $c < b$ 点处使用条件，与上确界矛盾。
+假设存在 $a < b, f(a) > f(b)$，设 $M = \max_{x \in [a, b]} f(x)$ 并令 $c = \sup \set{x \in [a, b] | f(x) = M}$，由连续性上确界可以取到。在 $c < b$ 点处使用条件，与上确界矛盾。
 
 {% <question title="2025 P11"> %}
 设 $f(x) \in C[a, b]$，且对任意 $x \in (a, b)$ 有 $g(x) = \lim_{t\to 0} \frac{f(x+t)-f(x-t)}{2t}$ 存在。证明：若 $f(a)=f(b)$，则存在两点 $\xi, \eta \in (a, b)$ 使得 $g(\xi) \leq 0 \leq g(\eta)$.
@@ -630,4 +655,3 @@ $U_n$ 是完备的度量空间 $(X, d)$ 中稠密的开集，则 $U_\infty = \bi
 ---
 
 [^use-berstein]: 实际上只是应用了 Cantor–Schröder–Bernstein 定理的构造方法。
-[^infinite-ball-problem]: 这让我想到一个佯谬：房间里有一个罐子，第 $k$ 次往里面放入 $m > 1$ 个有编号（编号为 $(k-1)m+1, \dots , km$）的小球，然后取出编号为 $k$ 的小球。假设第一次用时 $t$，之后每次用时是上一次的一半，则经过 $2t$ 时间后的结果是什么？一方面，从数量上看应该罐子中有无穷多个小球；与此同时，任何一个有编号的小球都应该在某一刻被取出了。对此的解释是，数学上根本无法定义无穷多次查找的结果；相应地，物理上就应该不容许这种行为成立。
