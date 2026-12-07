@@ -1,21 +1,7 @@
-{%- if page.extra.tikzcd %}
-<script>
-    window.zolaTheme.katex.init = function () {
-        if (window.TikzcdKaTeX) {
-            window.TikzcdKaTeX.installTikzcd(katex);
-            /*window.TikzcdKaTeX.setTikzcdStyle({
-                "row sep": 2.7,
-                "column sep": 3.6
-            });*/
-        }
+{%- if config.markdown.highlighting.style == "class" %}
+<script src="/scripts/sync_highlight.js"></script>
+{%- endif %}
 
-        window.renderMathInElement(document.body, {
-            delimiters: [
-                { left: "$$", right: "$$", display: true },
-                { left: "$", right: "$", display: false },
-            ],
-            throwOnError: false,
-        })
-    }
-</script>
+{%- if page.extra.tikzcd %}
+<script src="/scripts/tikzcd.js"></script>
 {%- endif %}
