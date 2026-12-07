@@ -1,13 +1,13 @@
 +++
 title = "主页"
 description = "Rratic 的站点主页。"
-template = "index.html"
+template = "pages.html"
 
 [extra]
 profile = "rratic"
 +++
 
-[本站说明](@/about/_index.md) | [FAQs](@/_meta/faqs.md) | [友链](@/_meta/friend_links.md)
+[想法](@/thoughts/_index.md) | [项目](@/projects/_index.md) | [笔记与杂项](@/posts/_index.md) | [FAQs](@/_meta/faqs.md) | [友链](@/_meta/friend_links.md)
 
 {{ <quote_display id="main" text="点此生成引用。" /> }}
 

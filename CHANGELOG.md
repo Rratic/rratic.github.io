@@ -1,4 +1,8 @@
 # CHANGELOG
+## 2026/12/07
+- 移动部分文章到 `posts/` 以外目录下
+- 移除了一些没有价值的文章
+
 ## 2026/11/18
 - 支持 [Tikzcd-KaTeX](https://github.com/Rratic/tikzcd-katex)
 - 移除/移动一些文章

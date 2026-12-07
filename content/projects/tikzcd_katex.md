@@ -1,5 +1,5 @@
 +++
-title = "给 KaTeX 添加 Tikzcd 支持"
+title = "TikZcd-KaTeX：在 KaTeX 中添加交换图表"
 date = 2026-11-18
 
 [extra]

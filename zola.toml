@@ -62,7 +62,7 @@ tags = "在此阅读含有 $NAME 标签的页面。"
 
 [extra.menus]
 my_header_menu = [
-	{ url = "@base/posts/", name = "文章" },
+	{ url = "@base/archive/", name = "归档" },
 	{ url = "@base/categories/", name = "分类" },
 	{ url = "@base/tags/", name = "标签" },
 ]
