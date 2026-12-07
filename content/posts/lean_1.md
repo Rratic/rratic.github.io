@@ -7,8 +7,7 @@ updates = 2026-11-28
 math = true
 
 [taxonomies]
-categories = ["知识"]
-tags = ["计算机"]
+categories = ["基石"]
 +++
 
 因为参与于形式化实习，故进行一些 Lean 的系统学习。

@@ -8,8 +8,8 @@ updated = 2026-01-09
 math = true
 
 [taxonomies]
-categories = ["知识", "课程"]
-tags = ["数学", "几何学"]
+categories = ["数学"]
+tags = ["几何学"]
 +++
 
 下半学期比较好地体现了 Erlangen 纲领，即：

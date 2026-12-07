@@ -7,8 +7,8 @@ updated = 2026-10-27
 math = true
 
 [taxonomies]
-categories = ["知识"]
-tags = ["数学", "分析学"]
+categories = ["数学"]
+tags = ["分析学"]
 +++
 
 > 复变会告诉你：性质好的函数性质有多好。

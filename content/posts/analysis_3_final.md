@@ -6,8 +6,8 @@ draft = true
 math = true
 
 [taxonomies]
-categories = ["知识", "课程"]
-tags = ["数学", "分析学"]
+categories = ["数学"]
+tags = ["分析学"]
 +++
 
 数分课程的最后一个学期，主要是处理掉一些剩下的琐碎东西。

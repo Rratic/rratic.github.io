@@ -7,8 +7,8 @@ updated = 2026-10-06
 math = true
 
 [taxonomies]
-categories = ["知识"]
-tags = ["数学", "几何学"]
+categories = ["数学"]
+tags = ["几何学"]
 +++
 
 在光滑流形上我们可以对微分形式作积分，其定义需要一些关于定向的说明。基于这一套语言可以给出 Stokes 定理，这是一个看起来很拓扑的定理，实际上可以建立起 de Rham 上同调。

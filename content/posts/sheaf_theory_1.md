@@ -7,8 +7,8 @@ math = true
 tikzcd = true
 
 [taxonomies]
-categories = ["知识"]
-tags = ["数学", "几何学"]
+categories = ["数学"]
+tags = ["几何学"]
 +++
 
 本文最初为一些碎片学习的整合，之后部分内容被重新整理到其它文章中。这里单独讨论层论给出的视角，参考 [The Stacks project](https://stacks.math.columbia.edu/browse) 及借助 AI 完成。

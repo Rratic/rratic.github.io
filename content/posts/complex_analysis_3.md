@@ -7,8 +7,8 @@ updates = 2026-11-26
 math = true
 
 [taxonomies]
-categories = ["知识"]
-tags = ["数学", "分析学"]
+categories = ["数学"]
+tags = ["分析学"]
 +++
 
 使用 Cauchy 定理时就可注意到 $z^k$ 绕着原点积一圈只有在 $k = -1$ 时非零。此种观察给出留数定理，我们正式地用 Laurent 级数去建立理论。

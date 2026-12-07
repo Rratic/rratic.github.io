@@ -6,8 +6,7 @@ date = 2026-05-12
 math = true
 
 [taxonomies]
-categories = ["知识"]
-tags = ["数学", "基石", "范畴论"]
+categories = ["基石"]
 +++
 
 ETCS 是 Lawvere 的集合范畴基本理论（Elementary Theory of the Category of Sets）。

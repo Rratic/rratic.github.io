@@ -8,19 +8,13 @@ math = true
 tikzcd = true
 
 [taxonomies]
-categories = ["知识", "课程"]
-tags = ["数学", "代数学"]
+categories = ["数学"]
+tags = ["代数学"]
 +++
 
 本文用于准备高等代数Ⅰ的期末考试，包含往年题选做和可能有用的知识扩充 & 考后总结。
 
 <!-- more -->
-
-<style>
-	img:where(.dark,.dark *) {
-        filter: invert(100%);
-    }
-</style>
 
 ## 往年题选做
 {% <question title="2019 P1"> %}

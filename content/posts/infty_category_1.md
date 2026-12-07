@@ -6,8 +6,8 @@ date = 2026-08-09
 math = true
 
 [taxonomies]
-categories = ["知识"]
-tags = ["数学", "范畴论", "拓扑学"]
+categories = ["基石", "数学"]
+tags = ["范畴论", "拓扑学"]
 +++
 
 本文主要为 [∞-type Café 暑期学校 2026](https://infinity-type-cafe.github.io/ntype-cafe-summer-school-2026/) 的“无穷范畴”课程前两次笔记，参考了 [nLab](https://ncatlab.org/) 的资料及答疑群的回答。

@@ -4,8 +4,7 @@ date = 2022-08-29
 updated = 2024-01-21
 
 [taxonomies]
-categories = ["知识"]
-tags = ["计算机", "算法"]
+categories = ["计算机"]
 +++
 
 本文迁移自之前的文章集。包含固定大小迷宫的随机化 Prim 算法与无限迷宫的递归分割算法。对应在线项目见于[迷宫生成算法演示](/playground/maze-generation/)。

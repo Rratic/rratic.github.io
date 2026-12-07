@@ -7,8 +7,7 @@ math = true
 tikzcd = true
 
 [taxonomies]
-categories = ["知识", "课程"]
-tags = ["哲学"]
+categories = ["哲学"]
 +++
 
 <style>

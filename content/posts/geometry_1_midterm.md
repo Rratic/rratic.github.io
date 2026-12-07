@@ -7,8 +7,8 @@ updated = 2025-11-05
 math = true
 
 [taxonomies]
-categories = ["知识", "课程"]
-tags = ["数学", "几何学"]
+categories = ["数学"]
+tags = ["几何学"]
 +++
 
 本文用于准备几何学Ⅰ的期中考试，包含需要特别记忆的定义和结论 & 考后总结。

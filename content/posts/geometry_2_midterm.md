@@ -7,8 +7,8 @@ updated = 2026-04-22
 math = true
 
 [taxonomies]
-categories = ["知识", "课程"]
-tags = ["数学", "几何学"]
+categories = ["数学"]
+tags = ["几何学"]
 +++
 
 这半学期的主要内容是古典微分几何，即嵌入 $\mathbb{E}^3$ 看的曲线论与曲面论。本文略去关于 Christoffel 记号的内容，这见于之后[黎曼几何](@/posts/riemannian_geometry_1.md)。

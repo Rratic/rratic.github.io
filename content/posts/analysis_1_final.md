@@ -7,8 +7,8 @@ updated = 2026-12-06
 math = true
 
 [taxonomies]
-categories = ["知识", "课程"]
-tags = ["数学", "分析学"]
+categories = ["数学"]
+tags = ["分析学"]
 +++
 
 本文用于准备数学分析Ⅰ的期末考试。包含往年题、习题课需要记忆的结论与技巧 & 考后总结。重要的技巧使用⭐标出，在一些浏览器环境中可以使用 <kbd>Ctrl</kbd> + <kbd>F</kbd> 搜索功能。

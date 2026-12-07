@@ -1,13 +1,12 @@
 +++
-title = "类型论发展与思想综述"
+title = "类型论（二）：发展与思想综述"
 date = 2026-07-21
 
 [extra]
 math = true
 
 [taxonomies]
-categories = ["知识"]
-tags = ["数学", "基石"]
+categories = ["基石"]
 +++
 
 阅读 Trebor 的高观点小册子[《类型论简史》](https://zhuanlan.zhihu.com/p/609996873)的笔记（跳过了范畴语义部分）。

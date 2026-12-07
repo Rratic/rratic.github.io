@@ -7,8 +7,7 @@ date = 2025-09-03
 image = "images/cover/shader_colorful.png"
 
 [taxonomies]
-categories = ["知识"]
-tags = ["计算机", "图形学"]
+categories = ["计算机"]
 +++
 
 参考了 [kishimisu](https://www.youtube.com/@kishimisu) 的视频教程。

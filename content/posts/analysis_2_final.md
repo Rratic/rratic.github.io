@@ -7,8 +7,8 @@ updated = 2026-12-06
 math = true
 
 [taxonomies]
-categories = ["知识", "课程"]
-tags = ["数学", "分析学"]
+categories = ["数学"]
+tags = ["分析学"]
 +++
 
 本文用于准备数学分析Ⅱ的期末考试。这半学期的内容是函数项级数（一致收敛）、幂级数与多元函数微分学。

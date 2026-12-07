@@ -8,8 +8,8 @@ math = true
 tikzcd = true
 
 [taxonomies]
-categories = ["知识"]
-tags = ["数学", "范畴论"]
+categories = ["数学"]
+tags = ["范畴论"]
 +++
 
 范畴论给予了我们一个统一的框架去处理代数或者其它邻域的一些普适性质。这里讨论一些常见的定义在范畴论中的翻译是什么。

@@ -7,8 +7,8 @@ math = true
 tikzcd = true
 
 [taxonomies]
-categories = ["知识"]
-tags = ["数学", "拓扑学"]
+categories = ["数学"]
+tags = ["拓扑学"]
 +++
 
 ## 度

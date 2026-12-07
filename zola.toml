@@ -63,8 +63,8 @@ tags = "在此阅读含有 $NAME 标签的页面。"
 [extra.menus]
 my_header_menu = [
 	{ url = "@base/archive/", name = "归档" },
-	{ url = "@base/categories/", name = "分类" },
 	{ url = "@base/tags/", name = "标签" },
+	{ url = "@base/_meta/friend-links/", name = "友链"},
 ]
 
 [extra.profiles.rratic]

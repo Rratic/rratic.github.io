@@ -6,8 +6,8 @@ date = 2026-09-29
 math = true
 
 [taxonomies]
-categories = ["知识"]
-tags = ["数学", "几何学"]
+categories = ["数学"]
+tags = ["几何学"]
 +++
 
 能够嵌入欧氏空间是光滑流形的重要性质。嵌入后我们就成功获得了外蕴观点。

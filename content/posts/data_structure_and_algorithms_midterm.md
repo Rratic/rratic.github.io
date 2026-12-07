@@ -6,8 +6,7 @@ date = 2026-11-03
 math = true
 
 [taxonomies]
-categories = ["知识", "课程"]
-tags = ["计算机", "算法"]
+categories = ["计算机"]
 +++
 
 本文为复习《数据结构与算法A》，参考其[仓库](https://github.com/GMyhf/dsa-modernization)；读者也可参考 Steven S. Skiena *The Algorithm Design Manual* 及 [OI Wiki](https://oi-wiki.org/) 对应内容（含有动图）。

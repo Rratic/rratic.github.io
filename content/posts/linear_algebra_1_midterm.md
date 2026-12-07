@@ -7,8 +7,8 @@ updated = 2025-11-04
 math = true
 
 [taxonomies]
-categories = ["知识", "课程"]
-tags = ["数学", "代数学"]
+categories = ["数学"]
+tags = ["代数学"]
 +++
 
 本文用于准备高等代数Ⅰ的期中考试，包含可能有用的小结论记录及往年题选做 & 考后总结。

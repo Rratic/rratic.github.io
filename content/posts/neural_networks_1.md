@@ -6,11 +6,12 @@ date = 2026-09-06
 math = true
 
 [taxonomies]
-categories = ["知识"]
-tags = ["计算机"]
+categories = ["计算机"]
 +++
 
-参考的是 Andrej Karpathy 的经典课程 Neural Networks: Zero to Hero 视频。
+基本的神经网络实践。参考 Andrej Karpathy 的经典课程 Neural Networks: Zero to Hero 视频。
+
+<!-- more -->
 
 ## 反向传播
 反向传播是经典的底层机制，作者提供的仓库在 [Micrograd](https://github.com/karpathy/micrograd).

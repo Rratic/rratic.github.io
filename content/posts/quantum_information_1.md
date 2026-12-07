@@ -8,8 +8,7 @@ updated = 2025-12-10
 math = true
 
 [taxonomies]
-categories = ["知识"]
-tags = ["计算机", "算法", "物理学"]
+categories = ["计算机"]
 +++
 
 参考的是 Scott Aaronson 的 [Introduction to Quantum Information Science](https://www.scottaaronson.com/qclec.pdf) 讲义。

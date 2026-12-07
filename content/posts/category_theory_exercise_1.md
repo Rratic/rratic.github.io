@@ -8,8 +8,8 @@ math = true
 tikzcd = true
 
 [taxonomies]
-categories = ["知识"]
-tags = ["数学", "范畴论"]
+categories = ["数学"]
+tags = ["范畴论"]
 +++
 
 选做 Saunders Mac Lane 的书 *Categories for the Working Mathmatician* 第二版中一些不废话的习题，包含 Ⅱ. Constructions on Categories 及 Ⅲ. Universals and Limits 的 1. Universal Arrows 节。

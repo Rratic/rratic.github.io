@@ -6,8 +6,7 @@ date = 2025-12-27
 math = true
 
 [taxonomies]
-categories = ["知识", "课程"]
-tags = ["计算机", "计算理论"]
+categories = ["基石"]
 +++
 
 主要包含使用 Bird Meertens Formalism 导出高效程序与进行自动并行化。

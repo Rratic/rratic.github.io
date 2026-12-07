@@ -6,8 +6,7 @@ date = 2025-03-29
 math = true
 
 [taxonomies]
-categories = ["知识"]
-tags = ["计算机", "计算理论"]
+categories = ["基石"]
 +++
 
 在 1960 年，John McCarthy 中一篇论文中定义了一个名为 Lisp（意为 list processing）的编程语言。Paul Graham 认为，“目前为止只有两种真正干净利落，始终如一的编程模式：C 语言模式和 Lisp 语言模式。此二者就像两座高地……随着计算机变得越来越强大，新开发的语言一直在坚定地趋向于 Lisp 模式。”

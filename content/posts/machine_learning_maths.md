@@ -6,8 +6,7 @@ date = 2026-11-25
 math = true
 
 [taxonomies]
-categories = ["知识"]
-tags = ["数学"]
+categories = ["数学"]
 +++
 
 定义矩阵 $A$ 的 $1$-范数是 $\max_j \sum |a_{ij}|$，对于 $n \times 1$ 维，这就是向量的 $1$-范数。矩阵 $A$ 的 $2$-范数是最大奇异值，也就是 $\sqrt{\lambda_{\text{max}} (A^\top A)}$，对于 $n \times 1$ 维，这就是向量的 $2$-范数（即默认的范数）。

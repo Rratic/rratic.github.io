@@ -1,10 +1,6 @@
 +++
 title = "《百年新诗选》诗选"
 date = 2025-07-27
-
-[taxonomies]
-categories = ["杂物"]
-tags = ["文学"]
 +++
 
 ## 上·时间和旗

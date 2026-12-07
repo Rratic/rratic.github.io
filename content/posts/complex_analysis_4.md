@@ -6,8 +6,8 @@ draft = true
 math = true
 
 [taxonomies]
-categories = ["知识"]
-tags = ["数学", "分析学"]
+categories = ["数学"]
+tags = ["分析学"]
 +++
 
 ## 解析延拓

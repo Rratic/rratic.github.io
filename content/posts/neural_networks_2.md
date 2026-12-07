@@ -6,8 +6,7 @@ date = 2026-10-16
 math = true
 
 [taxonomies]
-categories = ["知识"]
-tags = ["计算机"]
+categories = ["计算机"]
 +++
 
 因为今天上午的面试需要从两篇论文中选择一篇（另一篇是 Discovering faster matrix multiplication algorithms with reinforcement learning）讨论，久仰大名故阅读之。

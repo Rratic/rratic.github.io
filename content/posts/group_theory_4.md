@@ -8,8 +8,8 @@ math = true
 tikzcd = true
 
 [taxonomies]
-categories = ["知识"]
-tags = ["数学", "代数学"]
+categories = ["数学"]
+tags = ["代数学"]
 +++
 
 作为古典群论之旅的最后一站，本文之后不再进一步展开有限群理论。其后的更现代理论包括群上同调理论与[群表示论](@/posts/representation_theory_1.md)等。

@@ -6,8 +6,8 @@ draft = true
 math = true
 
 [taxonomies]
-categories = ["知识", "课程"]
-tags = ["数学", "概率论"]
+categories = ["数学"]
+tags = ["概率论"]
 +++
 
 ## 数学期望

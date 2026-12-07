@@ -7,8 +7,7 @@ updated = 2026-07-30
 math = true
 
 [taxonomies]
-categories = ["知识"]
-tags = ["数学", "基石", "计算机", "计算理论"]
+categories = ["基石"]
 +++
 
 本文讨论 Alonzo Church 发明的**无类型 λ 演算**（λ-calculus）。这是一个类型论与计算理论的基础模型。

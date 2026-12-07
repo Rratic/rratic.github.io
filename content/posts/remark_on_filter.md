@@ -7,8 +7,8 @@ updated = 2026-04-27
 math = true
 
 [taxonomies]
-categories = ["知识"]
-tags = ["数学", "基石", "分析学", "拓扑学"]
+categories = ["数学"]
+tags = ["分析学"]
 +++
 
 起因是听说 Lean 现在的 mathlib 中实数是依靠滤子定义的（但实际搜索了一下发现当前版本还是改为用 Cauchy 序列定义）。

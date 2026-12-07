@@ -7,8 +7,7 @@ math = true
 tikzcd = true
 
 [taxonomies]
-categories = ["项目"]
-tags = ["数学", "计算机"]
+categories = ["计算机"]
 +++
 
 项目仓库见于 [Tikzcd-KaTeX](https://github.com/Rratic/tikzcd-katex)，使用示例如下：

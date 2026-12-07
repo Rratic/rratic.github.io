@@ -7,8 +7,8 @@ updated = 2026-05-27
 math = true
 
 [taxonomies]
-categories = ["知识"]
-tags = ["数学", "代数学"]
+categories = ["数学"]
+tags = ["代数学"]
 +++
 
 本文讨论经典的 Plato 多面体与对称性更差的半正多面体等。

@@ -7,8 +7,8 @@ updated = 2026-12-04
 math = true
 
 [taxonomies]
-categories = ["知识"]
-tags = ["数学", "分析学"]
+categories = ["数学"]
+tags = ["分析学"]
 +++
 
 本文为经过重新整理得到，为之后的主要的内容提供定义。双曲几何部分这里极为简略，因为市面上的相关材料已经十分充足了（甚至存在 HyperRogue 这样的双曲游戏），读者也可参考[几何学](@/posts/geometry_1_final.md)及[模形式](@/posts/modular_forms_1.md)的对应部分。

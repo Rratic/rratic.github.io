@@ -8,8 +8,7 @@ updated = 2025-08-27
 image = "/images/cover/haskell_p1.png"
 
 [taxonomies]
-categories = ["知识"]
-tags = ["计算机"]
+categories = ["基石"]
 +++
 
 封面图为 Haskell 实现的快速排序算法，使用字体 JetBrains Mono.

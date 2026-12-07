@@ -7,8 +7,7 @@ updated = 2026-11-21
 math = true
 
 [taxonomies]
-categories = ["知识", "课程"]
-tags = ["计算机"]
+categories = ["计算机"]
 +++
 
 简要介绍优化方法并作分析，对应于[教师 Lecture Notes](https://leiwu0.github.io/courses/mi2ml/index.html) 的 Lecture 5, 6；教师在随机梯度下降部分另外宣传了其近期的 [Functional Scaling Law](https://arxiv.org/abs/2509.19189) 工作。

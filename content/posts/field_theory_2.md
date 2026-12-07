@@ -11,8 +11,8 @@ math = true
 image = "/images/cover/galois_theory.png"
 
 [taxonomies]
-categories = ["知识"]
-tags = ["数学", "代数学"]
+categories = ["数学"]
+tags = ["代数学"]
 +++
 
 封面图来自知乎上阐释的一个[使用拓扑 Galois 理论的证明](https://www.zhihu.com/question/29316970/answer/151649630)。

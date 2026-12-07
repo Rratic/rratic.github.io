@@ -4,8 +4,7 @@ date = 2025-11-12
 updated = 2025-12-13
 
 [taxonomies]
-categories = ["知识", "课程"]
-tags = ["计算机", "计算理论"]
+categories = ["基石"]
 +++
 
 下半学期使用 Agda 来讲授函数式程序推理与演算，也展示了 Internal Verification 思想。

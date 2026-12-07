@@ -6,8 +6,8 @@ draft = true
 math = true
 
 [taxonomies]
-categories = ["知识"]
-tags = ["数学", "几何学"]
+categories = ["数学"]
+tags = ["几何学"]
 +++
 
 ## 相交数

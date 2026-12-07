@@ -6,8 +6,8 @@ date = 2026-11-05
 math = true
 
 [taxonomies]
-categories = ["知识"]
-tags = ["数学", "拓扑学"]
+categories = ["数学"]
+tags = ["拓扑学"]
 +++
 
 本文对应于 Milnor 的 *Characteristic Classes* 1-4 节。

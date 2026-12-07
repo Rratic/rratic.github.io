@@ -6,8 +6,8 @@ date = 2026-10-02
 math = true
 
 [taxonomies]
-categories = ["知识"]
-tags = ["数学", "几何学"]
+categories = ["数学"]
+tags = ["几何学"]
 +++
 
 由于讨论班需要，进行一些补习。参考《黎曼几何初步》及 Milnor *Morse Theory* 第二、三部分及[学长的笔记](https://www.zhihu.com/column/c_2076322926907998524)。

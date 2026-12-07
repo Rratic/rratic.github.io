@@ -6,8 +6,8 @@ date = 2026-11-19
 math = true
 
 [taxonomies]
-categories = ["知识", "课程"]
-tags = ["数学", "代数学"]
+categories = ["数学"]
+tags = ["代数学"]
 +++
 
 代数学Ⅰ课程下半学期的第一部分。从现在看很多定义的动机来自于数论的研究。

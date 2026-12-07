@@ -7,8 +7,8 @@ updated = 2025-04-20
 math = true
 
 [taxonomies]
-categories = ["知识"]
-tags = ["数学", "几何学"]
+categories = ["数学"]
+tags = ["几何学"]
 +++
 
 希尔伯特第三问题是说：给定两个体积相等的多面体，是否总能将一个切成有限个多面体，通过平移、旋转组合成另一个？

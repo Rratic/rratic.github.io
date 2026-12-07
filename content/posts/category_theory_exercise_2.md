@@ -7,8 +7,8 @@ math = true
 tikzcd = true
 
 [taxonomies]
-categories = ["知识"]
-tags = ["数学", "范畴论"]
+categories = ["数学"]
+tags = ["范畴论"]
 +++
 
 做一些 Mac Lane 书上 Ⅲ. Universals and Limits 的习题（从 2. The Yoneda Lemma 开始，前面的在[一些泛性质使用的习题选做](@/posts/category_theory_exercise_1.md)）。

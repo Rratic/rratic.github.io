@@ -6,8 +6,8 @@ date = 2026-09-26
 math = true
 
 [taxonomies]
-categories = ["知识"]
-tags = ["数学", "拓扑学"]
+categories = ["数学"]
+tags = ["拓扑学"]
 +++
 
 此系列为讨论班的复习笔记，这一部分参考 Milnor 的 *Morse Theory* 第一部分，这其中 Chapter 7 涉及一些复几何与代数几何，故不包含。

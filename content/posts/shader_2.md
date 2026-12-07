@@ -10,8 +10,7 @@ math = true
 image = "images/cover/shader_complex.png"
 
 [taxonomies]
-categories = ["知识"]
-tags = ["计算机", "图形学"]
+categories = ["计算机"]
 +++
 
 ## 色彩

@@ -3,8 +3,7 @@ title = "Hash 与基于哈希的 table 实现"
 date = 2025-12-08
 
 [taxonomies]
-categories = ["知识"]
-tags = ["计算机", "算法"]
+categories = ["计算机"]
 +++
 
 阅读一下 Rust 标准库的 `Hash` 与 `RawTable` 相关代码。本文参考的 Rust 版本是 `1.90.0-nightly`.

@@ -7,8 +7,7 @@ updated = 2026-11-05
 math = true
 
 [taxonomies]
-categories = ["知识", "课程"]
-tags = ["计算机"]
+categories = ["计算机"]
 +++
 
 本文内容来自于《机器学习数学导引》课程听课笔记。这一部分（除核方法外）为第一次小测涉及的内容，对应于[教师 Lecture Notes](https://leiwu0.github.io/courses/mi2ml/index.html) 的 Lecture 1, 2.

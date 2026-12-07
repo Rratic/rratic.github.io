@@ -1,5 +1,5 @@
 +++
-title = "类型论导引与 Martin-Löf 类型论"
+title = "类型论（一）：范式与 Martin-Löf 类型论"
 date = 2026-03-09
 updated = 2026-08-13
 
@@ -7,8 +7,7 @@ updated = 2026-08-13
 math = true
 
 [taxonomies]
-categories = ["知识"]
-tags = ["数学", "基石"]
+categories = ["基石"]
 +++
 
 发现到时候不一定要读数院的研，考虑可以做逻辑学或者是 AI for math. 仔细阅读本书 [Homotopy Type Theory: Univalent Foundations of Mathematics](https://homotopytypetheory.org/book/). 这是上学期计概老师推荐的，但当时看得太粗略了。本文包含该书第一章内容。

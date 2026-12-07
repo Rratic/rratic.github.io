@@ -7,8 +7,8 @@ updates = 2026-11-13
 math = true
 
 [taxonomies]
-categories = ["知识"]
-tags = ["数学", "拓扑学"]
+categories = ["数学"]
+tags = ["拓扑学"]
 +++
 
 本文出现的一个原因是帮学长搬书获得实体版的 Allen Hatcher *Algebraic Topology*，进行一些阅读。由于高阶同伦群不好算，我们引入了同调群。

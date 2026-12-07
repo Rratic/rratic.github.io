@@ -11,8 +11,7 @@ math = true
 image = "images/cover/shader_pencil_effect.png"
 
 [taxonomies]
-categories = ["知识"]
-tags = ["计算机", "图形学"]
+categories = ["计算机"]
 +++
 
 参考了 [The Book of Shaders](https://thebookofshaders.com/) 的主题 [Random](https://thebookofshaders.com/10/)，[Noise](https://thebookofshaders.com/11/)，[Cellular noise](https://thebookofshaders.com/12/) 及 [Fractional brownian motion](https://thebookofshaders.com/13/).

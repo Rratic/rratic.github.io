@@ -6,8 +6,8 @@ date = 2026-11-01
 math = true
 
 [taxonomies]
-categories = ["知识", "课程"]
-tags = ["数学", "概率论"]
+categories = ["数学"]
+tags = ["概率论"]
 +++
 
 26秋的概率论课程期中复习（实际上期中还包含了一小部分数学期望的内容，为文章连贯性考量移至下一篇中）。教材的材料组织形式令人不悦，这里参考 Durrett, *Probability Theory and Examples* 作一些整理。

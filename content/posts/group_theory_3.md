@@ -6,8 +6,8 @@ date = 2026-10-11
 math = true
 
 [taxonomies]
-categories = ["知识"]
-tags = ["数学", "代数学"]
+categories = ["数学"]
+tags = ["代数学"]
 +++
 
 写作业和与同学讨论时有感于：直积虽然定义简单且有[良好的泛性质](@/posts/category_theory_1.md)，但其很多事实是非平凡的。本文一为证明技术的练习，二为戒骄戒躁，三为展示此问题之勾连四方。

@@ -3,8 +3,7 @@ title = "异或密码的实现与 AES"
 date = 2025-10-30
 
 [taxonomies]
-categories = ["知识"]
-tags = ["计算机", "密码学"]
+categories = ["计算机"]
 +++
 
 本文实现 [The Cryptopals Crypto Challenges](https://cryptopals.com/) 的基础练习集 Set 1. 曾经我使用 Julia 写过类似的内容，但没有良好的解耦。因此改用 Haskell 进行更清晰的实现，读者可在 [Haskell Playground](https://play.haskell.org/) 运行，也可使用自己熟悉的语言实现。

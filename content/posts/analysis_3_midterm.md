@@ -7,8 +7,8 @@ updated = 2026-12-07
 math = true
 
 [taxonomies]
-categories = ["知识", "课程"]
-tags = ["数学", "分析学"]
+categories = ["数学"]
+tags = ["分析学"]
 +++
 
 这半学期的内容是多元函数积分学。我们还是用 Riemann 积分的引申来做，出于与 Lebesgue 测度的区分及教师的习惯，这里的用词是“体积”，实际上是 Jordan 测度。

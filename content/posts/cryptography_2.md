@@ -6,8 +6,8 @@ date = 2026-02-12
 math = true
 
 [taxonomies]
-categories = ["知识"]
-tags = ["数学", "数论", "计算机", "密码学"]
+categories = ["数学", "计算机"]
+tags = ["数论"]
 +++
 
 主要参考的是 An Introduction to Mathematical Cryptography 第二章离散对数、第三章整数分解及第四章数字签名。

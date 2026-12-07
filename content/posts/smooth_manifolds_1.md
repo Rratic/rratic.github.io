@@ -7,8 +7,8 @@ updated = 2026-10-28
 math = true
 
 [taxonomies]
-categories = ["知识"]
-tags = ["数学", "几何学"]
+categories = ["数学"]
+tags = ["几何学"]
 +++
 
 本文原本动机是了解 $\partial/\partial x$，$\mathrm{d}/\mathrm{d}x$ 及更复杂的记号在一般的流形上的推广是什么。由于学校本学期（2026秋）开不出《微分流形与拓扑》“几何三”，此系列被重新整理，结合 GTM 218 (*Introduction to Smooth Manifolds*) 及 [2024 课程大纲](http://scholar.pku.edu.cn/liuyi/fall_2024_course_00137914)、[2022 课程笔记](https://zhuanlan.zhihu.com/p/580953949)。

@@ -9,8 +9,7 @@ math = true
 image = "images/cover/neural_networks.png"
 
 [taxonomies]
-categories = ["知识", "课程"]
-tags = ["计算机"]
+categories = ["计算机"]
 +++
 
 对应于[教师 Lecture Notes](https://leiwu0.github.io/courses/mi2ml/index.html) 的 Lecture 7, 8.

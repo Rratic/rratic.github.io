@@ -6,8 +6,7 @@ draft = true
 math = true
 
 [taxonomies]
-categories = ["知识", "课程"]
-tags = ["计算机", "算法"]
+categories = ["计算机"]
 +++
 
 ## 图

@@ -11,8 +11,7 @@ math = true
 image = "/images/cover/haskell_p2.png"
 
 [taxonomies]
-categories = ["知识"]
-tags = ["计算机", "计算理论"]
+categories = ["基石"]
 +++
 
 封面图为 `Monad` 类型类的声明，使用字体 JetBrains Mono.

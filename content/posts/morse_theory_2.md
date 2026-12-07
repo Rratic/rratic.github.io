@@ -6,8 +6,8 @@ date = 2026-10-18
 math = true
 
 [taxonomies]
-categories = ["知识"]
-tags = ["数学", "拓扑学"]
+categories = ["数学"]
+tags = ["拓扑学"]
 +++
 
 今天讲的讨论班（似乎是我第一次讲讨论班）的内容。前置是 [Morse 理论第一部分](@/posts/morse_theory_1.md)与[所需的 Riemann 几何](@/posts/riemannian_geometry_1.md)。
