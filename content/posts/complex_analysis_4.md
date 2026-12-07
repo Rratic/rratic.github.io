@@ -13,6 +13,26 @@ tags = ["数学", "分析学"]
 ## 解析延拓
 我们考虑**解析延拓**，即对区域 $D$ 上的解析函数 $f$，将它延拓到某个区域 $\Omega \supset D$ 上。
 
+### 沿着道路的延拓
+为了方便表述，定义解析元素 $(f, D)$ 是区域 $D$ 与解析函数 $f: D \to \Complex$ 构成的对。用 $[f]_a$ 表示 $f$ 在 $a$ 处的[芽](@/posts/sheaf_theory_1.md)，对于 $(f, D), (g, B)$，$[f]_a = [g]_a$ 即存在 $a$ 的一个邻域，其中 $f, g$ 恒等。
+
+{% <definition title="沿着道路的解析延拓"> %}
+路径 $\gamma: [0, 1] \to \Complex$，若对每一 $t \in [0, 1]$ 有解析元素 $(f_t, D_t)$ 满足 $\gamma(t) \in D_t$，且对任意 $t$ 存在 $\delta > 0$ 使得 $|s - t| < \delta$ 时 $\gamma(s) \in D_t$ 且 $[f _s] _{\gamma(s)} = [f _t] _{\gamma(s)}$，则称 $f_1$ 是 $f_0$ 沿着 $\gamma$ 的解析延拓。
+{% </definition> %}
+
+易见，若 $\gamma$ 是 $a$ 到 $b$ 的道路，$f_0$ 与 $g_0$ 在 $a$ 某个邻域恒等，则其沿着 $\gamma$ 解析延拓得到的 $f_1$ 与 $g_1$ 在 $b$ 某个邻域恒等。
+
+{% <theorem title="单值化定理"> %}
+设解析元素 $(f, D)$，区域 $G \supset D$，若 $f$ 以 $D$ 中点为起点沿着任意 $G$ 中路径存在解析延拓，则对以 $a \in D, b \in G$ 为端点定端同伦的 $\gamma_1, \gamma_2$，$f$ 分别沿两条路径解析延拓的结果在 $b$ 的芽相同。
+{% </theorem> %}
+
+设 $f_0$ 沿着 $\gamma$ 延拓，$R(t)$ 是 $f_t$ 在 $\gamma(t)$ 处幂级数展开的收敛半径，则 $R(t)$ 要么恒为无穷，要么作为 $[0, 1] \to (0, +\infty)$ 函数是连续的。一方面如果在某一点 $R(t) = \infty$，则 $f_t$ 可延拓成整函数，得证；另一方面讨论收敛圆即可得连续。
+
+对沿从 $a$ 到 $b$ 道路的解析延拓 $(f_t, D_t)$，存在 $\varepsilon > 0$ 使得对从 $a$ 到 $b$、满足 $|\gamma(t) - \sigma(t)| < \varepsilon$ 的道路 $\sigma$，沿 $\sigma$ 的解析延拓 $(g_t, B_t)$ 有 $[f_1] _b = [g_1] _b$. 不妨设 $D_t$ 是半径 $R(t)$ 的圆，取 $\varepsilon < \inf R(t) / 2$，令 $T = \set{t \in [0, 1] | f_t(z) = g_t(z), z \in B_t \cap D_t}$，则有 $t$ 既开又闭且非空。
+
+对原命题，将同伦写出，讨论易完成证明。其推论是，这个条件下若 $G$ 是单连通区域则可以延拓到 $G$.
+
+### 反射原理
 对区域 $\Omega$，记 $\Omega_+ = \Omega \cap \set{z | \operatorname{Im} z > 0}$，$\Omega_0, \Omega_-$ 同理，$\Omega^\ast = \set{\bar z | z \in \Omega}$；记 $\Omega_D$ 是 $\Omega \cap D$，
 
 {% <theorem title="Schwarz 反射原理"> %}
@@ -43,8 +63,10 @@ $$f(z) = \frac{2z + 1}{z + 2} \exp \left(-\frac{3(1 + z)}{4(1 - z)}\right)$$
 只有它的满射性非平凡。看成 $\Complex \setminus \set{1, -2}$ 的函数，则 $z = 1$ 是本性奇点，且函数在 $1$ 的充分小去心邻域非零，故由 Picard 大定理，每个非零复数都在任意这样的邻域内被取到无穷多次。且 $|f(z)| < 1$ 当且仅当 $|z| < 1$，故得证。
 
 ### 函数空间
+我们首先要考虑的是 $C(G, X)$，其中 $G$ 是 $\Complex$ 的区域，$(X, d)$ 是完备度量空间。
+
 {% <theorem title="引理"> %}
-对 $\Complex$ 的区域 $G$，存在一族紧集 $\\{K_i\\}$，使得
+存在一族紧集 $\\{K_i\\}$，使得：
 1. $\bigcup_{i=1}^\infty K_i = G$
 2. $K_n \subseteq \operatorname{int} K_{n+1}$
 3. 若 $K \subseteq G$ 紧，则 $K$ 在某个 $K_n$ 中
@@ -55,23 +77,31 @@ $$f(z) = \frac{2z + 1}{z + 2} \exp \left(-\frac{3(1 + z)}{4(1 - z)}\right)$$
 
 $$K_n = \set{z | |z| \leq n} \cap \set{z | d(z, C\setminus G) \geq \frac 1 n}$$
 
-{% <definition> %}
-对于 $f, g: G \to X$ 连续，$(X, d)$ 是完备度量空间，定义：
+{% <theorem title="$C(G, X)$ 空间"> %}
+如下度量使得 $(C(G, X), \rho)$ 是完备度量空间，其拓扑与 $K_n$ 选取无关。
 
 $$\rho_n(f, g) = \sup \set{d(f(z), g(z)) | z \in K_n}$$
 
-$$\rho(f, g) = \sum_{n=1}^{+\infty} \left(\frac 1 z\right)^n \frac{\rho_n(f, g)}{\rho_n(f, g) + 1}$$
+$$\rho(f, g) = \sum_{n=1}^{+\infty} \left(\frac 1 2\right)^n \frac{\rho_n(f, g)}{1 + \rho_n(f, g)}$$
+{% </theorem> %}
+
+这个度量的含义是，对 $\varepsilon > 0$，存在 $\delta > 0$ 与 $G$ 的紧子集 $K$，使得 $\sup \set{d(f(z), g(z)) | z \in K} < \delta$ 可推出 $\rho(f, g) < \varepsilon$，反之亦然。故序列 $\\{f_n\\}$ 收敛到 $f$ 当且仅当其内闭一致收敛。
+
+{% <definition title="正规"> %}
+定义 $\mathscr F \subseteq C(G, X)$ 正规，如果对其中每个序列 $\\{f_n\\}$，存在子列收敛到某个 $f \in C(G, X)$.
 {% </definition> %}
 
-这使得 $(C(G, X), \rho)$ 是完备度量空间，其拓扑与 $K_n$ 选取无关。
+易见 $\mathscr F$ 正规当且仅当它的闭包是紧的。
 
-使用实分析知，一个序列 $\\{f_n\\}$ 收敛到 $f$ 当且仅当内闭一致收敛。定义 $C(G, X)$ 中集合 $\mathcal F$ 正规，如果对其中每个序列 $\\{f_n\\}$，存在子列内闭一致收敛，这当且仅当它预紧。
+{% <definition title="等度连续"> %}
+定义 $\mathscr F \subseteq C(G, X)$ 在点 $z$ 处等度连续，若对任意 $\varepsilon > 0$ 存在 $\delta > 0$ 使得对任意 $|z - z'| < \delta$ 及 $f \in \mathscr F$，有 $|f(z) - f(z')| < \varepsilon$. 在 $E \subseteq G$ 上等度连续即在 $E$ 中取点 $z, z'$ 对应结论。
+{% </definition> %}
 
-仿照[数分](@/posts/analysis_2_final.md)定义 $C(G, X)$ 中集合 $\mathcal F$ 在点 $z_0$ 处等度连续、定义在 $G$ 上等度连续。
+易见，若 $\mathscr F$ 在每点等度连续，则它在所有紧子集上等度连续。
 
-由 Lebesgue 覆盖定理，在某点等度连续则在所有紧子集等度连续
-
-Arzola-Ascoli 定理
+{% <theorem title="Arzola-Ascoli 定理"> %}
+$\mathscr F \subseteq C(G, X)$ 正规当且仅当对任意 $z \in G$，$\set{f(z) | f \in \mathscr F}$ 在 $X$ 中有紧闭包，且在每一点等度连续。
+{% </theorem> %}
 
 ### 杂项
 {% <note title="Schwarz–Christoffel 公式"> %}
