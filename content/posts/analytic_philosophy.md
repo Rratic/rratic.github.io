@@ -131,13 +131,13 @@ Frege 关于**专名**（proper name）术语的使用是：
 $$
 \begin{tikzcd}
 \substack{\text{Compositionality} \\\\ \text{of syntax}} &
-\substack{\text{Singular} \\\\ \text{term}} \arrow[r, phantom, "+"] \arrow[d, "\text{expresses}"] &
-\text{Predicate} \arrow[r, phantom, "\to"] \arrow[d, "\text{expresses}"] &
-\text{Sentence} \arrow[d, "\text{expresses}"] \\\\
+\substack{\text{Singular} \\\\ \text{term}} \arrow[r, phantom, "+"] \arrow[d, Rightarrow, "\text{expresses}"] &
+\text{Predicate} \arrow[r, phantom, "\to"] \arrow[d, Rightarrow, "\text{expresses}"] &
+\text{Sentence} \arrow[d, Rightarrow, "\text{expresses}"] \\\\
 \substack{\text{Compositionality} \\\\ \text{of sense}} &
-\substack{\text{Sense of} \\\\ \text{singular term}} \arrow[r, phantom, "+"] \arrow[d, "\text{determines}"] &
-\substack{\text{Sense of} \\\\ \text{predicate}} \arrow[r, phantom, "\to"] \arrow[d, "\text{determines}"] &
-\text{Proposition} \arrow[d, "\text{determines}"] \\\\
+\substack{\text{Sense of} \\\\ \text{singular term}} \arrow[r, phantom, "+"] \arrow[d, Rightarrow, "\text{determines}"] &
+\substack{\text{Sense of} \\\\ \text{predicate}} \arrow[r, phantom, "\to"] \arrow[d, Rightarrow, "\text{determines}"] &
+\text{Proposition} \arrow[d, Rightarrow, "\text{determines}"] \\\\
 \substack{\text{Compositionality} \\\\ \text{of reference}} &
 \text{Object} \arrow[r, phantom, "+"] &
 \text{Extension} \arrow[r, phantom, "\to"] &
@@ -245,6 +245,15 @@ Kripke 作出了语义学指称（semantic meaning）与说话者指称（speake
 
 可以说，在给定的个人语型中，前者是一般的意图，后者是特定的意图。
 
+### 反思
+对于“当今法国国王是秃的”这个句子，Russell 的分析会认为它是假的。Strawson 的分析会认为由于预设失败，所以既不真也不假。
+
+考虑“当今法国国王不存在”这个句子。Russell 的分析把它形式化成 $\neg \exists x(F_x \And \forall y(F_y \to y = x))$，故为真。而用 Strawson 的方法可以预见它的复杂。考虑陈述“Aristotle is a philosopher”，给定 $a$ 与 $P x$ 将它形式化成 $P a$，陈述“Aristotle exists/-ed”也许形式化成 $\exists x(x = a)$，陈述“Aristotle does/did not exist”形式化成 $\neg \exists x(x = a)$ 是可疑的：$a$ 是什么？相较来说断定集合是空集比断定某物不存在要好解释。
+
+如果采取的统一性的解释策略，仍然认为预设失败因此非真非假，考察这个解释的辩护，作语义上行[^semantic-ascent]，发现其中需要“当今法国国王不存在”是真的。
+
+因此，如果 Strawson 想要解释，需要指出“存在”更接近量词而不是谓词，需要援引量词的特殊性，某种意义上会作出与 Russell 相似的解释。
+
 ## Kripke 论日常专名
 ### Mill 的名称
 在 Mill 的广义 names 中，除了专名还有 general names，如 natural-kind terms（“人类”、“老虎”）；names for properties（“红”）等。
@@ -259,25 +268,31 @@ Kripke 作出了语义学指称（semantic meaning）与说话者指称（speake
 
 有一些例子如下：
 
-<table>
+<table style="table-layout: fixed; text-align: center;">
+<colgroup>
+    <col style="width: 4em;">
+    <col><col><col><col>
+  </colgroup>
 <tr>
     <th></th>
-    <th colspan="2">Necessity</th>
-    <th colspan="2">Contingency</th>
+    <th colspan="2" style="text-align:center">必然</th>
+    <th colspan="2" style="text-align:center">偶然</th>
 </tr>
 <tr>
-    <td><em>a priori</em></td>
+    <td><strong>先天</strong></td>
     <td>被证明的定理</td>
-    <td rowspan="2">认知上未确定的偶然事实，如未被证明的猜想</td>
-    <td>标准的“米”长度</td>
+    <td rowspan="2">认知上未确定的必然事实，如未被证明的猜想</td>
+    <td>标准的“米”长度</br>断言“我现在在这里”</td>
     <td rowspan="2">认知上未确定的偶然事实，如某个谷堆中的谷粒数量</td>
 </tr>
 <tr>
-    <td><em>a posteriori</em></td>
+    <td><strong>后天</strong></td>
     <td>计算机算出的算术真理</td>
     <td>经验科学中的发现，如 $F = ma$</td>
 </tr>
 </table>
+
+其中断言“我现在在这里”是否分析性地真需要进一步澄清。该断言可能在录音中播放，而说话者在播放时已经离开，因此需要确定相关的主体、地点与时间，不能套用默认情形。
 
 ### 可能世界
 当人们用纯定性（purely qualitative）的方式（只用性质、特征来描述一个世界，而不直接指定其中的个体）描述可能世界（possible worlds）时，容易产生一种想法：在另一个可能世界中，“Nixon”这个名称所指称的个体，就是那个最像现实世界中 Nixon 的个体。这种思路更有利于描述理论（description theory）（名称通过一组描述性条件来确定指称）而不利于直接指称理论（direct reference theory）。
@@ -415,6 +430,110 @@ I regard the mind-body problem as wide open and extremely confusing.
 
 回到 Frege 之谜，Kripke 主义者会认为，即使“晨星是昏星”必然为真，我们仍可能需要经验才能知道它为真……未必必须存在 Frege 式涵义。之后有 Nathan Salmon、Aidan Gray 等人的发展。
 
+## 语境、指示词与索引词
+### 语境敏感性
+一些表达式在不同的使用场合可以有不同的语义值，这称为语境敏感性（context-sensitivity）。
+
+典型的**索引词**（indexicals）包括：
+- 代词，如“I”、“you”、“he”、“she”、“it”、“they”、“this”、“that”、“my”
+- 副词，如“here”、“there”、“now”、“today”、“yesterday”、“tomorrow”、“actually”
+- 形容词，如“present”、“past”、“future”、“actual”
+
+索引词还有一些有争议的候选者，如时态（tense）、模态词（modals）、可分级形容词（gradable adjectives）、可带补语的形容词与名词、“know”、量词短语等。
+
+注意需要区分索引词与歧义（aomonyms / ambiguity），如“bank”的不同语义“银行”、“河岸”属于歧义。对于代词也要注意存在非索引的用法，如约束变元用法：“Every young boy thinks that he will go to school”中“he”随量词所约束的对象变化；无约束的照应用法，如“Johnny was riding a bike. He was having a good time”，其中“He”承接前文的“Johnny”。
+
+### 语境主义与恒定主义
+对于某个表达式，若理论主张其语义随语境改变，则是关于该表达式的**语境主义**（contextualism）；若主张其语义不随语境改变，则是**恒定主义**（invariantism）。
+
+如考虑陈述“Susan is tall”。语境主义认为，“高”的标准由语境提供，写作：
+
+$$[[\text{\`Susan is tall'}]]^c$$
+
+恒定主义认为可以把比较项明确写入结构，分析为“Susan is tall for x”，或者认为“tall”本身具有固定语义，而把使用上的变化交给其他因素处理。这里语境主义与恒定主义的争议在于它在理论的哪个位置起作用。
+
+$$[[\text{\`Susan is tall for x'}]] \text{ or } [[\text{\`Susan is tall'}]]$$
+
+对于比较/可分级形容词（comparative / gradable adjectives）如“tall”、“flat”等，可以把相关对象映射到一个尺度，并在语境中设定最低标准，形如：
+
+$$\text{\textquotedblleft} \alpha \text{ is tall" is true in content } C \iff (\geq) \cdot \braket{\Phi(\alpha), V_{\text{MIN}}(C)}$$
+
+### 索引词与殊例
+索引词不仅是语境敏感的，有时还具有殊例反身性（token-reflexivity）：必须联系表达式这一次具体的出现或使用，才能确定它指向什么。[^self-locating-belief]例如：
+
+$$
+\text{This point} \longrightarrow \bullet \\\\
+\text{This point} \longrightarrow \bullet
+$$
+
+历史上，Frege 在 *Thought* 中、Russell 在关于自我中心词（egocentric terms）的讨论中都涉及过相关问题。当代讨论还包括 Perry 的“Frege on Demonstratives”、“The Problem of the Essential Indexical”，以及 Cappelen 与 Dever 对索引性及第一人称视角的重要性的反思。
+
+### Kaplan 的两类索引词
+Kaplan 在 *Demonstratives* 中区分了两类索引词：
+- **纯索引词**（pure indexicals），如“I”、“now”、“today”、“tomorrow”、“here”，其指称不依赖说话者额外的指点动作或选择意图；Perry 的观点下是自动索引词（automatic indexicals），依赖主体、时间、地点等窄语境（narrow context）
+- **真正的指示词**（true demonstratives），如以指示方式使用的“he”、“she”、“that”，其指称依赖伴随的指示动作或意图；Perry 的观点下是自主选择的索引词（discretionary indexicals），依赖指点、意图等宽语境（wide context）
+
+Kaplan 给出两个基本的原则：一、纯索引词的指称取决于语境，真正指示词的指称取决于相关指示；二、两者都是直接指称的。
+
+### Kaplan 的二阶段理论
+我们区分使用语境（context of use）与评价情形（circumstance of evaluation）。前者是说话发生的场合，后者是评价这次所说内容的真假的情形。
+
+考虑陈述“I could have been elsewhere”，其中“I”由当前使用语境确定为我；在评价“我本来可能在别处”时，不会因为另一个可能世界中的说话者不同，就把“I”的对象也换成那个人。
+
+Kaplan 以特征（character）与内容（content）区分两层语义。
+
+$$
+\begin{align*}
+\text{Character} : \relax{} &\text{Contexts} \Rightarrow \text{Contents} \\\\
+\text{Content} : \relax{} &\text{Circumstances} \Rightarrow \text{Extensions}
+\end{align*}
+$$
+
+或者用更熟悉的话来说：
+
+$$
+\text{Meaning} + \text{Content} \Rightarrow \text{Intension} \\\\
+\text{Intension} + \text{Possible World} \Rightarrow \text{Extension}
+$$
+
+**二阶段理论**（the two-stage theory）为：
+
+$$
+\begin{rcases}
+    \begin{rcases}
+    \text{Character } [[.]] \\\\
+    \text{Context } c
+    \end{rcases} \to \text{Content } [[.]]^c \\\\
+    \text{Circumstance of evaluation } w, t
+\end{rcases} \to \text{Truth } [[.]]^{c, w, t}
+$$
+
+其中语境 $c = \braket{c_a, c_p, c_w, c_t}$，分别表示主体、地点、世界、时间；评价情形可以包含另一个世界与时间。于是，“I”在不同语境中具有相同的特征，可以具有不同的内容，而改变评价世界不会重新挑选“I”的指称。
+
+### 语境主义的不同方案
+除 Kaplan 的理论外，一种更激进的语境主义允许自由充实（free enrichment）与调制（modulation）：语境可以在没有对应的显式表达式成分时参与确定内容，因此需要区分句子的语言形式与某次话语实际表达的内容。如中文的“切”与“割”分别容易让人想到竖直、水平的动作，但不能据此把“cut”的各次使用都规定为同一种动作方向。“cut grass”所涉及的动作方式需要结合对象与场景理解。争议在于，这类补充是否进入了所说内容，以及它是否由语言形式中的某个位置要求。
+
+另一种方案称为“fancy contextualism”，语境的作用被放在评价情形一侧，而不是改变命题内容。
+
+进一步说，语义评价所用的索引（index）可以区分为内容生成参数与内容评价参数。语境承担前一种作用，解决依赖关系、确定说了什么；评价情形承担后一种作用，给出所说内容在何种情形下为真。
+
+### 自然类词的语义学刻画方案
+Putnam 将自然类词的语义刻画为类似索引词的模型。其特征可记为 $\text{Same}_L$，大意是：与相关使用环境中的样本属于同一种类。于是，“水”是借助当地样本来固定一个自然类。
+
+如“水是湿的”，先由使用语境中的相关样本确定“水”指称哪一类物质，再评价这类物质是否是湿的。当地样本的作用在于生成内容；一旦其指称被固定，在其它可能世界评价内容时，就不会把可能世界当地看起来像水的东西都当作水。
+
+### 二维语义学
+**二维语义学**（two-dimensional semantics）进一步把使用语境（context of utterance，CU）与评价情形（circumstance of evaluation，CE）分成两个维度。
+
+考虑：在可设想性上，我们能够去设想“水不是 H₂O”；但在形而上学上，水不可能不是 H₂O、水必然是 H₂O. 我们建立表格：
+
+| CU \ CE | CE₁：水样物质为 H₂O | CE₂：水样物质为 XYZ |
+| :-: | :-: | :-: |
+| **CU₁：水样物质为 H₂O** | “水是 H₂O”真；“水是 XYZ”假 | “水是 H₂O”真；“水是 XYZ”假 |
+| **CU₂：水样物质为 XYZ** | “水是 H₂O”假；“水是 XYZ”真 | “水是 H₂O”假；“水是 XYZ”真 |
+
+第一行对应的是 Kripke、Putnam 关心的形而上学问题：是否存在世界，“水是 H₂O”所实际表达的命题为假？答案是否定的。第一列对应的是可设想性的认识论问题：是否可设想“水是 H₂O”是假的？答案是肯定的。也可以沿着主对角线/副对角线比较，这里略去。
+
 ---
 
 [^idea-theory-of-meaning]: 解释成纯观念其实应该是可以的，但我们希望发展一点应用的理论。
@@ -422,7 +541,9 @@ I regard the mind-body problem as wide open and extremely confusing.
 [^principle-of-charity]: “总有大儒为我辩经。”
 [^winged-horse]: 在 Russell 看来“The winged horse is winged”假。直觉上可能认为其真，解释为把它放在虚构语境中。
 [^vague]: 不能像查字典排除歧义一样用技术手段澄清。
+[^semantic-ascent]: Quine 提出的研究策略，把关于对象或事物的讨论转化为关于语言、词语或命题的讨论。
 [^kripke-arg-2]: 我对此反驳：描述可能还包含这个属性：“名字叫‘Feymann’”，这里‘Feymann’是一个字符串，不会产生循环的问题。回应是，可以构造反事实情境去反驳这一点，而且这个观点恰恰证明了描述理论的失败。
 [^natural-kind]: 我不认同这些例子。实际上哪些分类真正对应自然类本身仍是形而上学与科学的问题。
 [^argument-from-doubt]: 这是认识论层面的问题，需要辩护。
 [^conceivability-argument]: 这里明显需要辩护。
+[^self-locating-belief]: 可以对比 Perry 关于自我定位信念（self-locating belief）、自我知识（self-knowledge）的理论：把握关于某个人、地点或时间的事实，与把握“我”、“这里”、“现在”所表达的内容之间，有什么关系？
