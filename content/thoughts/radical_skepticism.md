@@ -93,33 +93,13 @@ It is impossible to have certainty in knowledge.
 
 > Radical scepsis is not necessarily bad or something to avoid. Why would you need to avoid it? If you conclude by some reasoning, that appears to be valid to you, that all the voices in a dispute express opinions that are not tenable or not completely convincing, then that conclusion is your new starting point. It may not enable you to take sides in the debate, or to judge who is right, but is that a bad thing? For one, it frees you up. It may show you that all the other participants seem to be missing something - even if you yourself don't have all the answers either. So, it may free you up to ask further questions.
 
-我认为这是一个足够好的回应，也带着某种哲学的人文关怀。[^care]
+我认为这是一个足够好的回应，也带着某种哲学的人文关怀。
 
 ---
 
-如果文章到这里收尾，读者可能还是会觉得并无新意。因此我想补一个两周前学到的使用[模态逻辑](@/posts/logic_3.md)的有趣结果（可在一定程度上对标弱怀疑论）：
+如果文章到这里收尾，读者可能还是会觉得并无新意。因此我想再援引一个两周前学到的[基于知识逻辑给出的 Fitch 可知性悖论](@/posts/logic_3.md)，这可在一定程度上对标弱怀疑论。
 
-{% <theorem title="Fitch 可知性悖论"> %}
-在 KT 中，假设“凡真者皆可知”，形式化为 $\psi \to \Diamond K_i \psi$；再假设“非全知性”存在某个命题 $p$ 满足 $p \wedge \neg K_i p$，会导出矛盾。
-{% </theorem> %}
-
-考察 Moore 句：
-
-$$\varphi \coloneqq p \wedge \neg K_i p$$
-
-那么 $K_i \varphi$ 在 KT 中不一致：
-1. 假设 $K_i \varphi$，其中 $\varphi \coloneqq p \wedge \neg K_i p$
-2. 对命题重言式用 NEC 有 $\vdash K_i(\varphi \to p)$
-3. 使用 2 与 K 公理与假设与 Modus Ponens 得 $K_i p$
-4. 对命题重言式用 NEC 有 $\vdash K_i(\varphi \to \neg K_i p)$
-5. 使用 4 与 K 公理与假设与 Modus Ponens 得 $K_i \neg K_i p$
-6. 对 5 用 T 公理得 $\neg K_i p$
-
-这里 3 与 6 矛盾。那么根据“凡真者皆可知”，$\varphi$ 不在任何世界为真，这与“非全知性”矛盾。
-
-Fitch 1963 据此论证，“凡真者皆可知”在逻辑上是有问题的。
-
-这给我们的启示是：面对一个哲学观点，除了看它“是否动人”，还要看它会导向怎样的 consequence. 因此，如果有人认可强怀疑论的反面，也需要去看那个立场的后果/代价是什么，在用理论刻画世界时，并不总是一厢情愿。
+这给我们的启示是：面对一个哲学观点，除了看它“是否动人”，还要看它会导向怎样的后果。因此，如果有人认可强怀疑论的反面，也需要去看那个立场的后果/代价是什么，在用理论刻画世界时，并不总是一厢情愿。
 
 ---
 
@@ -128,4 +108,3 @@ Fitch 1963 据此论证，“凡真者皆可知”在逻辑上是有问题的。
 [^progress]: 我承认确实在极大改变了人类社会，但我说的是*终极意义上*的成果。
 [^witt]: 或许我应该用的 reference 是维特根斯坦《哲学研究》？
 [^certainty]: [Certainty (Stanford Encyclopedia of Philosophy)](https://plato.stanford.edu/entries/certainty/)
-[^care]: 即使哲学没有人文关怀，想必我从其中强行索取人文关怀也无人在意。

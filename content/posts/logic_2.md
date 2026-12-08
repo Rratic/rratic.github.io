@@ -22,20 +22,19 @@ categories = ["基石"]
 
 ## 形式语言
 命题逻辑的形式语言使用符号包括：
-- 命题联结词：合取 $\wedge$, 析取 $\vee$, 蕴含 $\to$ [^implies], 否定 $\neg$
+- 命题联结词：合取 $\wedge$、析取 $\vee$、蕴含[^implies] $\to$、否定 $\neg$
 - 可数个命题字母
 - 技术符号：括号
 
 我们定义**命题公式**（propositional formula）是通过有穷次使用如下规则得到的：
 - 命题字母是公式
-- 如果符号串 $\varphi$ 与 $\psi$ 是公式，则 $\neg \varphi$, $(\varphi \wedge \psi)$, $(\varphi \vee \psi)$, $(\varphi \to \psi)$ 是公式
+- 如果符号串 $\varphi$ 与 $\psi$ 是公式，则 $\neg \varphi$、$(\varphi \wedge \psi)$、$(\varphi \vee \psi)$ 与 $(\varphi \to \psi)$ 是公式
 
 有时希望证明所有公式都具有性质 $P$, 可以使用结构归纳法：证明每个命题字母具有性质 $P$ 且如果 $\varphi$ 与 $\psi$ 具有性质 $P$ 则 $(\cdots)$ 均具有性质 $P$.
 
 在经典命题逻辑中，命题有真与假两种属性，在语义上有假设：
 - **二值原理**（Bi-valence Principle）: 命题有且仅有两个真值中的一个
-- **组合原理**（Composition Principle）: 命
-题的真值由组成它的命题的真值以及这些命题的组合方式唯一确定
+- **组合原理**（Composition Principle）: 命题的真值由组成它的命题的真值以及这些命题的组合方式唯一确定
 
 真值表从略，略记一些术语：
 - 一般的析取（满足 $T \vee T = T$）称为相容析取（inclusive disjunction），反之称为不相容析取（exclusive disjunction），使用符号 $\oplus$, 有时称作异或
@@ -186,7 +185,7 @@ $$
 对任意公式 $\varphi$, 如果 $\emptyset \models \varphi$ 则 $\emptyset \vdash^\text{ND} \varphi$.
 {% </theorem> %}
 
-我们先考虑一个例子。通过真值表我们知道 $\emptyset \models (p \to (q \to p))$. 首先希望证明 $\\{\neg p, \neg q\\} \vdash^\text{ND} (p \to (q \to p))$ 及另外三个情况也成立，然后用规则 $(\neg \text{I}), (\text{RAA})$ 拼成一个前提集 $\emptyset$ 的推演。
+我们先考虑一个例子。通过真值表我们知道 $\emptyset \models (p \to (q \to p))$. 首先希望证明 $\set{\neg p, \neg q} \vdash^\text{ND} (p \to (q \to p))$ 及另外三个情况也成立，然后用规则 $(\neg \text{I}), (\text{RAA})$ 拼成一个前提集 $\emptyset$ 的推演。
 
 对任意赋值 $V$, 定义：
 
@@ -199,7 +198,7 @@ $$
 
 我们对 $n$ 归纳证明：如果 $p_0, \dots, p_n$ 包含了 $\varphi$ 中出现的所有命题字母，则对任意赋值 $V$ 有 $\set{p_0^V, \dots, p_n^V} \vdash^\text{ND} \varphi^V$. 这里强行讨论即可。
 
-然后证明：对任意公式集 $\Gamma$ 和公式 $\varphi$ 和 $\psi$, 如果 $\Gamma \cup \\{\varphi\\} \vdash^\text{ND} \psi$ 且 $\Gamma \cup \\{\neg \varphi\\} \vdash^\text{ND} \psi$, 则 $\Gamma\vdash^\text{ND} \psi$.
+然后证明：对任意公式集 $\Gamma$ 和公式 $\varphi$ 和 $\psi$, 如果 $\Gamma \cup \set{\varphi} \vdash^\text{ND} \psi$ 且 $\Gamma \cup \set{\neg \varphi} \vdash^\text{ND} \psi$, 则 $\Gamma \vdash^\text{ND} \psi$.
 
 {% <theorem title="强完全性定理"> %}
 对任意公式集 $\Gamma$ 和公式 $\varphi$, 如果 $\Gamma \models \varphi$ 则 $\Gamma \vdash^\text{ND} \varphi$.
