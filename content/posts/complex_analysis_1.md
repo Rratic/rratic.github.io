@@ -141,7 +141,7 @@ $$\frac{P'(z)}{P(z)} = \sum_{i=1}^n \frac{1}{z - z_i}$$
 3. $|z| < r$ 内级数的和是解析函数，导数可由逐项微分得到，对应的收敛半径相同
 {% </theorem> %}
 
-参考[数学分析](@/posts/analysis_2_midterm.md)的相关结论，这里有：
+因为 $\sum |z_n|$ 收敛可以推出 $\sum z_n$ 收敛，可以讨论 $\sum a_k |z|^k$ 的结果。参考[数学分析](@/posts/analysis_2_midterm.md)的相关结论，这里有：
 
 $$\frac 1 r = \lim_{n \to \infty} \sup \sqrt[n]{|a_n|}$$
 
