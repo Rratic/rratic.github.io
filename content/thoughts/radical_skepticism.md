@@ -2,9 +2,6 @@
 title = "关于怀疑论的若干衡量"
 date = 2026-05-01
 
-[extra]
-math = true
-
 [taxonomies]
 categories = ["哲学"]
 +++
