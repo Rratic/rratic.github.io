@@ -1,0 +1,548 @@
+<!doctype html>
+<html class="not-ready lg:text-base overflow-y-scroll scroll-pt-14 scheme-light dark:scheme-dark" lang="zh">
+
+<head prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="generator" content="Zola v0.23.6" />
+  <title>域论（一）：正规扩张与可分扩张 | 错行</title>
+  <meta property="og:site_name" content="错行" />
+  <meta property="og:title" content="域论（一）：正规扩张与可分扩张" />
+  <meta property="og:url" content="https://rratic.top/posts/field-theory-1/" />
+  <link rel="canonical" href="https://rratic.top/posts/field-theory-1/" />
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-12-10T00:00:00+00:00" />
+  <meta property="article:tag" content="代数学" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="msvalidate.01" content="9BE559916FDB06A7A09EA17370F0ED09" />
+<link rel="icon" type="image/svg+xml" href="https://rratic.top/favicon.svg" />
+<link rel="stylesheet" href="https://rratic.top/style/shared.css?h=2dac71ecd418f5165c3d" />
+
+  <link rel="stylesheet" href="https://rratic.top/giallo-light.css?h=396eaa20499714fdb600" media="(prefers-color-scheme: light)" />
+  <link rel="stylesheet" href="https://rratic.top/giallo-dark.css?h=536598ee42e9e9a795bc" media="(prefers-color-scheme: dark)" />
+  <link rel="stylesheet" href="https://rratic.top/main.min.css?h=b541a0c002554175ad82" />
+  <link rel="stylesheet" href="https://rratic.top/icons.css?h=7dd5ab449fa840fc01e2" />
+  <link rel="stylesheet" href="https://rratic.top/admonition.css?h=78eb69fa9d4a0eea7f15" />
+  <style>:root{--bg: white; --header: #e6f4ff;} :root.dark{--bg: #424242; --header: #333333;}</style>
+  <meta name="theme-color" data-light="#e6f4ff" data-dark="#333333" content="#e6f4ff" />
+  <script src="https://rratic.top/js/zola-theme.min.js?h=3ec183057d71fe947ecd"></script>
+  
+<script src="/scripts/sync_highlight.js"></script>
+<script src="/scripts/tikzcd.js"></script>
+</head>
+
+<body class="text-black duration-100 ease-out dark:text-white">
+  <!-- Header -->
+<header class="header fixed top-0 z-40 mx-auto min-h-13 w-full">
+  <div class="mx-auto w-full max-w-4xl p-2.5 lg:flex lg:justify-between">
+    <div class="flex justify-between">
+      <div class="flex items-center min-h-8 overflow-hidden">
+        <a title="转到主页 [Alt + !]" accesskey="!"
+          href="https://rratic.top/"
+          class="text-2xl font-semibold truncate">错行</a>
+        <button type="button" title="切换颜色方案 [Alt + $]" accesskey="$"
+          onclick="window.zolaTheme.color.toggle();"
+          class="btn-dark ml-4 h-6 w-6 shrink-0 cursor-pointer text-[0px]
+            bg-center bg-no-repeat bg-cover [background-image:var(--icons-btn-dark,url(icons/btn-dark.svg))]
+            dark:[background-image:var(--icons-btn-light,url(icons/btn-light.svg))] dark:invert"
+        ></button>
+      </div>
+      <div title="导航 [Alt + `+`]" role="button" accesskey="+" tabindex="0"
+        class="btn-menu relative z-50 flex h-8 w-8 shrink-0 cursor-pointer select-none flex-col items-center justify-center gap-2.5 lg:hidden"
+        onclick="window.zolaTheme.menu.toggleHeader();"
+        onkeydown="(event.keyCode == 13 || event.keyCode == 32) ? event.preventDefault() || window.zolaTheme.menu.toggleHeader() : true;"
+      ></div>
+    </div>
+    <nav class="flex w-full items-center lg:w-auto">
+      
+<menu
+  class="nav-wrapper flex w-full flex-col py-2 lg:w-auto lg:flex-row lg:self-center lg:py-0">
+  <li>
+    <a
+      class="primary-link block py-2 text-center text-lg font-medium lg:px-3 lg:py-0"
+      href="https://rratic.top/archive/"
+    >归档</a>
+  </li>
+  <li>
+    <a
+      class="primary-link block py-2 text-center text-lg font-medium lg:px-3 lg:py-0"
+      href="https://rratic.top/tags/"
+    >标签</a>
+  </li>
+  <li>
+    <a
+      class="primary-link block py-2 text-center text-lg font-medium lg:px-3 lg:py-0"
+      href="https://rratic.top/_meta/friend-links/"
+    >友链</a>
+  </li>
+</menu>
+
+      <!-- header_nav inject -->
+
+    </nav>
+  </div>
+</header>
+
+  <main class="prose prose-neutral dark:prose-invert prose-pre:rounded-lg prose-img:rounded-lg
+    relative mx-auto min-h-[calc(100vh-4rem)] max-w-3xl px-4 pt-28 lg:pt-32 pb-12 wrap-break-word">
+    <!-- body_start inject -->
+
+    
+<article>
+  <!-- page_start inject -->
+
+  <header class="mb-16">
+    <h1 class="my-0! pb-3">域论（一）：正规扩张与可分扩张</h1>
+    <div class="text-sm antialiased opacity-80"><time
+      datetime="2026-12-10T00:00:00+00:00">2026-12-10</time><span
+        class="middot"></span><time
+    datetime="PT0H12M0S">12&nbsp;分钟</time><span
+      class="middot"></span><span>Rratic</span>
+</div>
+  </header>
+  
+  
+<nav class="block-bg prose-a:secondary-link mb-12 rounded-lg p-2 text-lg">
+  <details>
+    <summary class="select-none py-0.5 lg:py-1 pl-3.5" title="[Alt + =]" accesskey="=">
+      <span class="cursor-pointer ml-0.5">目录</span>
+    </summary>
+    <ul class="ps-8">
+      <li class="ps-0.5">
+        <a class="no-underline hover:underline" href="#ji-ben-gai-nian">基本概念</a>
+        <ul>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#te-zheng">特征</a>
+          </li>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#yu-kuo-zhang">域扩张</a>
+          </li>
+        </ul>
+      </li>
+      <li class="ps-0.5">
+        <a class="no-underline hover:underline" href="#zheng-gui-kuo-zhang">正规扩张</a>
+        <ul>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#fen-lie-yu">分裂域</a>
+          </li>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#zheng-gui-kuo-zhang-1">正规扩张</a>
+          </li>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#wan-mei-yu">完美域</a>
+          </li>
+        </ul>
+      </li>
+      <li class="ps-0.5">
+        <a class="no-underline hover:underline" href="#ke-fen-kuo-zhang">可分扩张</a>
+        <ul>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#ke-fen-duo-xiang-shi">可分多项式</a>
+          </li>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#ke-fen-kuo-zhang-1">可分扩张</a>
+          </li>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#ben-yuan-yuan-ding-li">本原元定理</a>
+          </li>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#you-xian-yu">有限域</a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </details>
+</nav>
+  <!-- Content -->
+  <section><h2 id="ji-ben-gai-nian">基本概念</h2>
+<h3 id="te-zheng">特征</h3>
+<p>域 $F$ 的<strong>特征</strong> $\operatorname{char} F$ 是使得 $n \cdot 1 = 0$ 成立的最小正整数 $n$，如果不存在，则称特征是 $0$. 对于前一情形来说，易见特征一定是素数，有子域 $\mathbb F_p$；对于后一情形，有子域 $\mathbb{Q}$.</p>
+<p>不那么平凡但重要的例子如下：</p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-example);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/example.svg)">example</div>
+    <span><strong>p-进数域</strong></span>
+  </div>
+  <div class="pl-4"><p>对 $q = p^n a / b$，其中 $a, b$ 与 $p$ 互素，定义 $p$-进绝对值 $|q|_p = p^{-n}$. $\mathbb{Q}$ 由 $p$-进绝对值完备化为 $\mathbb{Q}_p$，它是特征零的。</p>
+</div>
+</div>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-example);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/example.svg)">example</div>
+    <span><strong>形式 Laurent 级数域</strong></span>
+  </div>
+  <div class="pl-4"><p>对域 $F$，形式 Laurent 级数域 $F(\!(x)\!)$ 是全体 $\sum_{n=k}^\infty a_nx^n, k \in \Z, a_n \in F$ 构成的域。其特征与 $F$ 相同。</p>
+</div>
+</div>
+<h3 id="yu-kuo-zhang">域扩张</h3>
+<p>对域 $E$，子域 $F\subseteq E$，称前者是后者的扩域，$E/F$ 是<strong>域扩张</strong>。对 $F \subseteq E \subseteq K$，常将它画成：</p>
+<p>$$
+\begin{tikzcd}
+K \arrow[d, dash] \\ E \arrow[d, dash] \\ F
+\end{tikzcd}
+$$</p>
+<p>对 $E/F$，有 $E$ 是 $F$ 上的线性空间，记域扩张的次数 $[E:F] = \dim_F E$ 为维数（允许 $\infty$）。通过取一组基 $\alpha_i\beta_j$ 可以说明 $[E:F] = [E:K][K:F]$.</p>
+<p>$$
+\begin{tikzcd}
+\mathbb Q(\sqrt[6]{2}) \arrow[d, dash] \arrow[d, dash, bend left, "? = 3"] \arrow[dd, dash, bend right=45, "6"'] \\
+\mathbb Q(\sqrt{2}) \arrow[d, dash] \arrow[d, dash, bend left, "2"] \\
+\mathbb Q
+\end{tikzcd}
+$$</p>
+<p>考虑域扩张的构造。容易想见对域同态 $\phi: F \to E$ 单，有 $E$ 是 $\phi(F)$ 的扩张。对 $p(x) \in F[x]$ 是 $n$ 次不可约多项式，$(p(x))$ 是 $F[x]$ 的素理想，从而是极大理想，故 $K \coloneqq F[x]/(p(x))$ 是域，给出 $F$ 的扩张，如果让 $\theta \coloneqq x \bmod (p(x))$，那么：</p>
+<p>$$K = \set{a_0 + a_1 \theta + \cdots + a_{n-1} \theta^{n-1} | a_0, \dots, a_{n-1} \in F}$$</p>
+<p>对于 $K/F$，若 $K = F(\alpha)$，称这是单扩张。若 $K = F(\alpha_1, \dots, \alpha_n)$，称为<strong>有限生成扩张</strong>。对于 $\alpha$ 有两种情况，若 $1, \alpha, \alpha^2, \cdots$ 线性无关，称 $\alpha$ 是 $F$ 上的超越元，反之称为代数元，存在 $\alpha$ 关于 $F$ 的极小多项式。</p>
+<p>我们说 $K/F$ 是<strong>代数扩张</strong>，如果所有的 $\alpha \in K$ 都是代数元。定义 $F$ 在 $K$ 中的代数闭包是：</p>
+<p>$$\bar F = \set{\alpha \in K | \alpha \text{ is algebraic over } F}$$</p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-theorem);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/theorem.svg)">theorem</div>
+    <span><strong>定理</strong></span>
+  </div>
+  <div class="pl-4"><p>对 $K/E/F$ 有 $[E(\alpha):E] \leq [F(\alpha):F]$.</p>
+</div>
+</div>
+<p>在 $E[x]$ 中，有 $m_{\alpha, E}(x) \mid m_{\alpha, F}(x)$，故 $\deg m_{\alpha, E} \leq \deg m_{\alpha, F}$，得证。</p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-theorem);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/theorem.svg)">theorem</div>
+    <span><strong>定理</strong></span>
+  </div>
+  <div class="pl-4"><p>对 $K/F$，若中间域 $K_1, K_2$ 是 $F$ 的有穷扩张，则 $[K_1K_2:F] \leq [K_1:F] \cdot [K_2:F]$，其中复合 $K_1K_2$ 定义为包含它们的最小域。</p>
+</div>
+</div>
+<p>设 $K_1 = F(\alpha_1, \dots, \alpha_n)$，恒有 $K_2(\alpha_1, \dots, \alpha_{k-1})(\alpha_k)/F(\alpha_1, \dots, \alpha_{k-1})(\alpha_k)$，对相邻两式用上一定理然后乘起来即可。</p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-theorem);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/theorem.svg)">theorem</div>
+    <span><strong>定理</strong></span>
+  </div>
+  <div class="pl-4"><p>$K/F$ 是有穷扩张当且仅当它是有限生成扩张且是代数扩张。</p>
+</div>
+</div>
+<p>左推右平凡。对于右推左，考虑 $F(\alpha_1, \dots, \alpha_n) = F(\alpha_1) \cdots F(\alpha_n)$ 即可。</p>
+<p>其推论是对于有穷扩张，$[F(\alpha):F] \mid [K:F]$，故对素数次扩张，不在 $F$ 中的 $\alpha$ 必使得 $K = F(\alpha)$.</p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-theorem);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/theorem.svg)">theorem</div>
+    <span><strong>定理</strong></span>
+  </div>
+  <div class="pl-4"><p>$L/K, K/F$ 是代数扩张，则 $L/F$ 是代数扩张。</p>
+</div>
+</div>
+<p>对 $\alpha \in L$，设 $m_{\alpha, K}(x) = x^n + a_{n-1}x^{n-1} + \cdots + a_0$，而 $F(a_0, \dots, a_{n-1})(\alpha)/F$ 是有穷的，得证。</p>
+<h2 id="zheng-gui-kuo-zhang">正规扩张</h2>
+<h3 id="fen-lie-yu">分裂域</h3>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-definition);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/definition.svg)">definition</div>
+    <span><strong>分裂域</strong></span>
+  </div>
+  <div class="pl-4"><p>给定域 $F$ 与度 $n$ 的多项式 $f(x) \in F[x]$，域扩张 $K/F$ 称为 $f(x)$ 在 $F$ 上的<strong>分裂域</strong>，若：</p>
+<ol>
+<li>$f$ 在 $K[x]$ 上完全分裂，即可以写为一次式之积</li>
+<li>$K = F(\alpha_1, \dots, \alpha_n)$，其中 $x - \alpha_i$ 是那些一次式</li>
+</ol>
+</div>
+</div>
+<p>易见，如果 $E$ 是 $K/F$ 的中间域，则 $K$ 也是 $f(x)$ 在 $E$ 上的分裂域。</p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-theorem);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/theorem.svg)">theorem</div>
+    <span><strong>定理</strong></span>
+  </div>
+  <div class="pl-4"><p>给定域 $F$ 与度 $n$ 的多项式 $f(x) \in F[x]$，分裂域 $K$ 存在，且 $[K:F] \leq n!$.</p>
+</div>
+</div>
+<p>对 $n$ 归纳。设 $p(x)$ 是 $f(x)$ 的不可约因子，则 $L \coloneqq F[x]/(p(x))$ 是一个分裂域，在其中 $p(x)$ 有零点，也就是说 $f(x)$ 可以拆出一个一次的因子，设 $f(x) = (x - \theta) g(x)$，从而 $[K:F] = [K:L][L:F] \leq (\deg g)! \cdot \deg p \leq n!$.</p>
+<hr />
+<p>对于同构 $\eta: F \cong F'$ 及 $p(x) \in F[x]$ 不可约，有 $\eta$ 诱导的 $p'(x) \in F'[x]$ 不可约，且同构 $F[x]/(p(x)) \cong F'[x]/(p'(x))$ 是典范的。</p>
+<p>考虑这个平凡的结论的应用。取 $\mathbb Q(\sqrt 2)$ 的自同构 $\eta(a + b\sqrt 2) = a - b\sqrt 2$，于是有同构 $\mathbb Q(\sqrt 2)[x]/(x^2 - 5 - \sqrt 2) \cong \mathbb Q(\sqrt 2)[x]/(x^2 - 5 + \sqrt 2)$，故，$\mathbb Q(\sqrt{5 + \sqrt 2}) \cong \mathbb Q(\sqrt{5 - \sqrt 2})$.</p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-theorem);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/theorem.svg)">theorem</div>
+    <span><strong>分裂域的唯一性</strong></span>
+  </div>
+  <div class="pl-4"><p>设同构 $\eta: F \cong F'$，$f(x) \in F[x]$ 及 $\eta$ 诱导的 $f'(x) \in F'[x]$，若 $E$ 是 $f(x)$ 在 $F$ 上的分裂域，$E'$ 是 $f(x)$ 在 $F'$ 上的分裂域，则存在同构 $\sigma: E \cong E'$ 使得 $\sigma|_E = \eta$.</p>
+</div>
+</div>
+<p>考虑在证明分裂域存在时构造出的 $K$，我们将要说明存在以下图表：</p>
+<p>$$
+\begin{tikzcd}
+E \arrow[d, phantom, "\supset" sloped] &amp;
+K \arrow[d, phantom, "\supset" sloped]
+\arrow[l, phantom, "\cong"] \arrow[r, phantom, "\cong"] &amp;
+E' \arrow[d, phantom, "\supset" sloped] \\
+F \arrow[r, equal] &amp; F \arrow[r, "\eta"] &amp; F'
+\end{tikzcd}
+$$</p>
+<p>不妨只考虑右侧同构的存在性。在归纳的每一步，我们考虑：</p>
+<p>$$
+\begin{tikzcd}
+L = F[x]/(p(x)) \arrow[r, dashed, "??"] &amp; E' \\
+F \arrow[u, dash] \arrow[ur, hook, "\eta"]
+\end{tikzcd}
+$$</p>
+<p>$\eta(p(x)) = p'(x)$ 在 $E'$ 中有一个零点，设为 $\alpha$，于是 $x + (p(x)) \mapsto \alpha$ 给出了 $??$ 同态。按照归纳最终得到 $K \to E'$ 同构。</p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-theorem);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/theorem.svg)">theorem</div>
+    <span><strong>定理</strong></span>
+  </div>
+  <div class="pl-4"><p>考虑如下域扩张情形，若 $E, E'$ 都是某个 $f(x)$ 的分裂域，则 $E = E'$.</p>
+<p>$$
+\begin{tikzcd}[row sep=small]
+&amp;K \arrow[dl, dash] \arrow[dr, dash] \\ E &amp;&amp; E' \\ &amp;F \arrow[ul, dash] \arrow[ur, dash]
+\end{tikzcd}
+$$</p>
+</div>
+</div>
+<p>在 $K$ 中分裂知对应的集合 $\set{\alpha_1, \dots, \alpha_n}$ 相等。其推论是，考虑扩张 $K/E/F$，若 $E$ 是某个 $f(x)$ 的分裂域，对 $K$ 的自同构 $\sigma$ 满足 $\sigma|_F$ 是恒同，有 $\sigma(E) = E$.</p>
+<h3 id="zheng-gui-kuo-zhang-1">正规扩张</h3>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-definition);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/definition.svg)">definition</div>
+    <span><strong>正规扩张</strong></span>
+  </div>
+  <div class="pl-4"><p>代数扩张 $K/F$ 称为<strong>正规</strong>的，如果任意不可约多项式 $f(x) \in F[x]$ 在 $K$ 中有零点，则在 $K$ 上完全分裂。</p>
+</div>
+</div>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-theorem);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/theorem.svg)">theorem</div>
+    <span><strong>定理</strong></span>
+  </div>
+  <div class="pl-4"><p>一个有穷扩张 $K/F$ 是正规的当且仅当它是某个 $f(x) \in F[x]$ 的分裂域。</p>
+</div>
+</div>
+<p>对有穷且正规的扩张，考虑 $K = F(\alpha_1, \dots, \alpha_n)$，取 $f(x) = m_{\alpha_1}(x) \cdots m_{\alpha_r}(x)$ 即可。</p>
+<p>若 $K$ 是 $f(x)$ 的分裂域，对于不可约的 $p(x) \in F[x]$ 在 $K$ 中有零点 $\alpha$，令 $L$ 是 $p(x)$ 在 $K$ 上的分裂域。设 $p(x)$ 在 $L$ 中另一个零点 $\beta$，则存在同态 $\eta: F(\alpha) \cong F(\beta), \alpha \mapsto \beta$，这可以拓展到 $\sigma: L \cong L$，故 $\sigma(K) = K$，有 $\beta \in K$，由 $\beta$ 任意性，所有零点都在 $K$ 中。</p>
+<p>其推论是，对有穷正规扩张 $K/F$，若有中间域 $E$，则 $K/E$ 也正规。实际上这里可以不需要有穷。</p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-definition);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/definition.svg)">definition</div>
+    <span><strong>正规闭包</strong></span>
+  </div>
+  <div class="pl-4"><p>对代数扩张 $K/F$，一个 $K$ 在 $F$ 上的<strong>正规闭包</strong>是正规扩张 $L/K$，满足它作为正规扩张是极小的（若中间域 $L'$ 使得 $L'/K$ 正规扩张，则 $L = L'$）。</p>
+</div>
+</div>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-theorem);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/theorem.svg)">theorem</div>
+    <span><strong>定理</strong></span>
+  </div>
+  <div class="pl-4"><p>对有穷扩张 $K/F$，正规闭包存在且在某些同构意义下唯一。</p>
+</div>
+</div>
+<p>假设 $K = F(\alpha_1, \dots, \alpha_r)$，令：</p>
+<p>$$f(x) \coloneqq \prod_{i=1}^r m_{\alpha_i, F}(x) \in F[x]$$</p>
+<p>$f(x)$ 在 $K$ 上分裂域即所求正规闭包。唯一性同之前定理的论述即得。</p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-example);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/example.svg)">example</div>
+    <span><strong>例</strong></span>
+  </div>
+  <div class="pl-4"><p>$x^n - 1$ 的分裂域是 $\mathbb Q(\zeta_n)$，称为 $n$ 次分圆域。实际上有 $[\mathbb Q(\zeta_n):\mathbb Q] = \varphi(n)$.</p>
+</div>
+</div>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-example);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/example.svg)">example</div>
+    <span><strong>例</strong></span>
+  </div>
+  <div class="pl-4"><p>$x^p - t$ 在 $\mathbb F_p(t)$ 上的分裂域是 $\mathbb F_p(t^{1/p})$，此时分解是 $x^p - t = (x - t^{1/p})^p$.</p>
+</div>
+</div>
+<h3 id="wan-mei-yu">完美域</h3>
+<p>对于特征 $p$ 的域，有 Frobenius 自同态：</p>
+<p>$$\sigma(x) = x^p, \text{ since } (x + y)^p = x^p + y^p$$</p>
+<p>称 $F$ 是<strong>完美域</strong>，如果它是特征零的，或者这个 $\sigma$ 是同构。易见有限域是完美域。$\mathbb F_p(t, t^{1/p}, t^{1/p^2}, \dots)$ 也是完美的，称为 $\mathbb F_p(t)$ 的完美化。</p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-theorem);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/theorem.svg)">theorem</div>
+    <span><strong>定理</strong></span>
+  </div>
+  <div class="pl-4"><p>完美域的代数扩张仍是完美的。</p>
+</div>
+</div>
+<p>设 $K/F$ 代数扩张，$F$ 是特征 $p$ 的完美域，只需证对任意 $\alpha$ 有 $E = F(\alpha)$ 是完美域。</p>
+<p>$$
+\begin{tikzcd}[row sep=small]
+&amp;E \\ \sigma(E) &amp; F \\ \sigma(F)
+\arrow[from=2-1, to=1-2, dash] \arrow[from=1-2, to=2-2, dash]
+\arrow[from=2-1, to=3-1, dash] \arrow[from=3-1, to=2-2, dash]
+\end{tikzcd}
+$$</p>
+<p>由于有 $[E:F] = [\sigma(E):\sigma(F)]$，有 $[E:\sigma(E)] = [F:\sigma(F)] = 1$，知成立。</p>
+<h2 id="ke-fen-kuo-zhang">可分扩张</h2>
+<h3 id="ke-fen-duo-xiang-shi">可分多项式</h3>
+<p>对于多项式 $f(x) = a_0 + a_1x + \cdots + a_nx^n$，可以定义其形式导数是：</p>
+<p>$$D(f)(x) \coloneqq a_1 + 2a_2 + \cdots + na_nx^{n-1}$$</p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-theorem);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/theorem.svg)">theorem</div>
+    <span><strong>定理</strong></span>
+  </div>
+  <div class="pl-4"><p>多项式 $f(x) \in F[x]$，次数 $\geq 1$，在其分裂域 $K$ 中没有重根当且仅当：</p>
+<p>$$(f(x), D(f)(x)) = (1)$$</p>
+</div>
+</div>
+<p>其推论是，若 $f(x) \in F[x]$ 不可约，则 $f(x)$ 在其分裂域 $K$ 中有重根当且仅当 $D(f)(x) = 0$，这是因为 $D(f)(x)$ 的次数比 $f(x)$ 低。此时称 $f$ 是<strong>不可分</strong>的，反之称 $f$ 是<strong>可分</strong>的。</p>
+<p>对于特征零的域，易见所有不可约多项式都是可分的。而特征 $p$ 的域中，不可分的不可约多项式总是形如 $g(x^p)$，其中 $g$ 不可约，这只会在不完美的域中出现。可以迭代下去直到 $f(x) = g(x^{p^e})$，其中 $g$ 不可约且可分，此时 $f(x)$ 在分裂域中有 $\deg g$ 个不同零点。</p>
+<h3 id="ke-fen-kuo-zhang-1">可分扩张</h3>
+<p>对于 $K$ 是 $F$ 的代数扩张，称 $\alpha \in K$ 可分/不可分，如果其极小多项式可分/不可分。称 $K/F$ 是可分的，如果每个元素 $\alpha \in K$ 可分。</p>
+<p>对于 $K/E/F$，若 $\alpha$ 在 $F$ 上可分，则在 $E$ 上可分，这是因为 $m_{\alpha, E}(x) \mid m_{\alpha, F}(x)$.</p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-theorem);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/theorem.svg)">theorem</div>
+    <span><strong>定理</strong></span>
+  </div>
+  <div class="pl-4"><ol>
+<li>若 $\alpha$ 在 $F$ 上可分，则 $F(\alpha)/F$ 是可分扩张</li>
+<li>可分扩张有传递性</li>
+</ol>
+</div>
+</div>
+<p>对 $K/F$ 有穷扩张，考虑 $M$ 是 $F$ 的正规扩张，包含 $K$，考虑所有同态 $\phi: K \to M$ 使 $F$ 不动，记这个集合为 $\mathrm{Hom}_F(K, M)$.</p>
+<p>$$
+\begin{tikzcd}
+K \arrow[r, dashed] \arrow[d, dash] &amp; M \arrow[dl, dash] \\ F
+\end{tikzcd}
+$$</p>
+<p>考察 $\phi(\alpha)$ 可见，对 $K = F(\alpha)$，其中 $m_{\alpha, F}(x) = g(x^{p^e})$，$g$ 不可约且可分，有以下不等式，当且仅当 $\alpha$ 可分时取等：</p>
+<p>$$\# \mathrm{Hom}_F(F(\alpha), M) = \deg g(x) \leq [F(\alpha):F]$$</p>
+<p>迭代使用，可以给出三个条件等价：一、$K = F(\alpha_1, \dots, \alpha_n)$，其中每个 $\alpha_i$ 可分；二、等式 $\# \mathrm{Hom}_F(K, M) = [K:F]$ 成立；三、$K/F$ 可分。</p>
+<p>$$
+\begin{tikzcd}[row sep=small]
+K \arrow[d, dash] \\ \vdots \arrow[d, dash] &amp; M \\
+F(\alpha_1, \alpha_2) \arrow[d, dash] \arrow[ur, dashed] \\
+F(\alpha_1) \arrow[d, dash] \arrow[uur, dashed] \\ F \arrow[uuur, hook]
+\end{tikzcd}
+$$</p>
+<p>这样就证明了定理的第一部分。对于第二部分，设：</p>
+<p>$$
+m_{\alpha, E}(x) = x^n + a_{n-1}x^{n-1} + \cdots + a_0 \\
+E' = F(\alpha_0, \dots, \alpha_n) \\
+K' = E'(\alpha)
+$$</p>
+<p>$K'/E'$ 是有穷可分扩张，于是我们归约到了有穷的塔，有 $\# \mathrm{Hom}_F(K, M) = [K:F]$.</p>
+<hr />
+<p>我们可以定义如下可分闭包，这是最大的在 $F$ 上可分的中间域：</p>
+<p>$$K^s \coloneqq \set{\alpha \in K | \alpha \text{ is separable over } F}$$</p>
+<h3 id="ben-yuan-yuan-ding-li">本原元定理</h3>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-theorem);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/theorem.svg)">theorem</div>
+    <span><strong>本原元定理</strong></span>
+  </div>
+  <div class="pl-4"><p>若 $K = F(\alpha, \beta)$，其中 $\alpha, \beta$ 在 $F$ 上代数，$\beta$ 在 $F$ 上可分，则存在 $\gamma \in K$ 使得 $K = F(\gamma)$.</p>
+</div>
+</div>
+<p>证明的想法是，大部分 $\theta = \alpha + c\beta$ 能够生成 $K$，我们希望去避免那些不好的 $c$.</p>
+<p>这里只考虑无限域。设 $\alpha, \beta$ 的极小多项式 $f(x), g(x)$，$E$ 是 $f(x)g(x)$ 的分裂域，互异的根分别是 $\alpha_1, \dots, \alpha_r$ 与 $\beta_1, \dots, \beta_s$，选取 $c$ 使得 $\alpha_1 + c\beta_1 \neq \alpha_k + c\beta_j$ 在 $j \neq 1$ 恒成立，令 $\theta \coloneqq \alpha_1 + c\beta_1$，那么有：</p>
+<p>$$(f(\theta - cx), g(x)) = (x - \beta_1)$$</p>
+<h3 id="you-xian-yu">有限域</h3>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-theorem);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/theorem.svg)">theorem</div>
+    <span><strong>有限域分类定理</strong></span>
+  </div>
+  <div class="pl-4"><p>对有限域 $F$，其特征是非零素数 $p$，$\# F = p^n$，其中 $n = [F:\mathbb F_p]$，且它是 $x^{p^n} - x$ 的分裂域，故在同构意义下唯一。</p>
+</div>
+</div>
+<p>对于 $\# F = p^n$，有 $F^\times$ 是 $p^{n-1}$ 阶有限循环群，且元素均满足 $a^{p^n-1} = 1$，故 $F$ 的元素恰好是 $x^{p^n} - x$ 的 $p^n$ 个零点。反过来说，$\mathbb F_p[x]$ 上 $(x^{p^n} - x, D(x^{p^n} - x)) = (1)$，又，所有的零点确实构成域。</p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-theorem);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/theorem.svg)">theorem</div>
+    <span><strong>定理</strong></span>
+  </div>
+  <div class="pl-4"><p>$\mathbb F_{p^m}$ 能视作 $\mathbb F_{p^n}$ 的子域当且仅当 $m \mid n$.</p>
+</div>
+</div>
+<p>若 $\mathbb F_{p^m}$ 是 $\mathbb F_{p^n}$ 的子域，则 $\mathbb F_{p^n}$ 是 $\mathbb F_{p^m}$ 上的线性空间，故有 $m \mid n$；另一方面，</p>
+<p>$$x^{p^n} - x = (x^{p^m} - x) \cdot \frac{x^{p^n-1} - 1}{x^{p^m-1} - 1}$$</p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-theorem);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/theorem.svg)">theorem</div>
+    <span><strong>定理</strong></span>
+  </div>
+  <div class="pl-4"><p>域 $\mathbb F_{p^n}$ 等于某个 $\mathbb F_p(\alpha)$，其中 $\deg m_{\alpha, \mathbb F_p}(x) = n$，故有限域的有穷扩张是单扩张。</p>
+</div>
+</div>
+<p>任取一个合适的 $\alpha$，就有 $\deg m_{\alpha, \mathbb F_p}(x) = n$：</p>
+<p>$$\alpha \in \mathbb F_{p^n} \setminus \bigcup_{m \mid n, m \neq n} \mathbb F_{p^m}$$</p>
+</section>
+  <hr />
+  
+<footer class="mt-12 flex flex-col" tabindex="-1" accesskey="_">
+  <div class="mb-2 flex flex-wrap">
+    <span class="block-bg mr-1.5 mb-1.5 rounded-lg px-5 py-1.5">分类</span>
+        
+    <a
+      class="block-bg block-hover mr-1.5 mb-1.5 rounded-lg px-5 py-1.5 no-underline"
+      href="https://rratic.top/categories/数学/">数学</a>
+        
+  </div>
+  <div class="mb-2 flex flex-wrap">
+    <span class="block-bg mr-1.5 mb-1.5 rounded-lg px-5 py-1.5">标签</span>
+        
+    <a
+      class="block-bg block-hover mr-1.5 mb-1.5 rounded-lg px-5 py-1.5 no-underline"
+      href="https://rratic.top/tags/代数学/">代数学</a>
+        
+  </div>
+</footer>
+
+  
+<div class="giscus mt-12"></div>
+<script
+  src="https://giscus.app/client.js"
+  data-repo="Rratic/rratic.github.io"
+  data-repo-id="MDEwOlJlcG9zaXRvcnkzMzAxOTc5OTQ="
+  data-category="General"
+  data-category-id="DIC_kwDOE65r6s4CoFkL"
+  data-mapping="og:title"
+  data-strict="1"
+  data-reactions-enabled="1"
+  data-emit-metadata="0"
+  data-input-position="top"
+  data-theme="preferred_color_scheme"
+  data-lang="zh-CN"
+  data-loading="lazy"
+  crossorigin="anonymous"
+  async
+></script>
+
+  <!-- page_end inject -->
+
+</article>
+
+  </main>
+  <footer class="mx-auto flex lg:mt-5 max-w-3xl flex-wrap items-center px-4 py-3 text-sm opacity-60">
+    <div class="mr-auto basis-full lg:basis-1/2">
+      © 2025–2026 Rratic | <a rel="external" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+    </div>
+    <div class="flex basis-full lg:basis-1/2 lg:justify-end">
+      
+  <span class="mr-6 lg:ml-6">
+    <a class="link" href="https://www.getzola.org/" target="_blank">基于 Zola 制作</a>
+  </span>
+  <a class="link" href="https://www.getzola.org/themes/linkita/" target="_blank">&#9998; Linkita</a>
+
+    </div>
+  <!-- footer inject -->
+
+  </footer>
+  
+  <link rel="stylesheet" href="https://rratic.top/katex/katex.min.css?h=00e0b094171b07f58422" />
+  <script defer src="https://rratic.top/katex/katex.min.js?h=fa140498b8cfc8302cbe"></script>
+  <script defer src="https://rratic.top/katex/contrib/auto-render.min.js?h=e5372d199bcdae8b4de7"></script>
+  <script>document.addEventListener("DOMContentLoaded", window.zolaTheme.katex.init);</script>
+  
+
+  
+<script src="https://cdn.jsdelivr.net/npm/tikzcd-katex@0.5.0/dist/tikzcd-katex.min.js"></script>
+</body>
+
+</html>
