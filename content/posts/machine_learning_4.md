@@ -1,6 +1,7 @@
 +++
-title = "机器学习（四）：神经网络"
+title = "机器学习（四）：神经网络的架构与训练"
 date = 2026-12-03
+updated = 2026-12-17
 
 [extra]
 math = true
@@ -55,7 +56,7 @@ Cybenko 在 1989 年证明了这个定理，展示了神经网络的通用性，
 
 2012 年 AlexNet 在 ImageNet 挑战中获胜，激发了深度学习的时代；2015 年的 ResNet 使得数百层的卷积神经网络训练能够实现。
 
-卷积神经网络利用了数据的空间结构（如图像、音频等）。其中使用的是卷积：
+卷积神经网络利用了数据的空间结构（如图像、音频等），核心思想是局部网络连接（local connectivity）与参数共享（weight sharing）。其中使用的是卷积：
 
 $$\mathcal A^{(l)}(\mathbf z) = \mathbf z \ast w^l + b^l$$
 
@@ -66,6 +67,10 @@ $$(x \ast w) _{s, t} = \sum _{i, j=1}^k x _{s+i, t+j} w _{i, j}$$
 通常使用较小的 $k$，如 3、5，通过叠加很多层来把握全局的结构。以下 $k = 3$ 的例子可以把握轮廓：
 
 $$w = \begin{pmatrix} -1 & -1 & -1 \cr -1 & 8 & -1 \cr -1 & -1 & -1 \end{pmatrix}$$
+
+具体来说，我们设一层 $h^i \in \R^{W_i \times H_i \times C_i}$ 其中 $W_i$ 是 width，$H_i$ 是 height，$C_i$ 是通道（channel）数（如对 $h^0$ 来说，灰度图片是 $1$ 通道，彩色图片 $3$ 通道）。如果从 $h^i \in \R^{W_i \times H_i \times C_i}$ 层走到 $h^o \in \R^{W_o \times H_o \times C^o}$，则有其中的 filter $w$ 是 $\R^{k \times k \times C_i \times C_o}$ 的张量，bias 是 $b \in \R^{C_o}$，表达式为：
+
+$$h_t^o = \sum_{s=1}^{C_i} h_s^i \ast w^{s,t} + b^t$$
 
 实际中可能进行：Padding：为了让输出与输入的维数相同，周围填充 $0$；Pooling / down sampling：减少采样。
 
@@ -100,7 +105,7 @@ $$
 
 gating 和 memory 的概念深刻影响了之后的模型。
 
-然而即使有了 gating，状态空间模型在直观上仍然对长程依赖性有困难。为了解决有限状态的问题，产生了 Encoder-Decoder 架构。
+然而即使有了 gating，状态空间模型在直观上仍然对长程依赖性有困难。为了解决有限状态的问题，产生了 [Encoder-Decoder 架构](@/posts/neural_networks_2.md)。
 
 Geometric Deep Learning 考虑对称不变的神经网络。对群 $G$，称 $f: \mathcal X^d \to \R$ 是 $G$-不变的，如果 $f(\sigma x) = f(x)$；称 $F: \mathcal X^d \to \mathcal X^d$ 是 $G$-等变的，如果 $F(\sigma x) = \sigma F(x)$. 考虑点云（空间中的点集），那么分类函数就应当有置换不变性。
 
@@ -117,7 +122,7 @@ $$\delta^l = [\sigma'(x^l) \odot (A^{l+1})^\top] [\sigma'(x^{l+1}) \odot (A^{l+2
 
 在 $\sigma'(z^l) < 1$ 或 $\lVert A^l \rVert_2 < 1$ 时，$\delta^l$ 会指数级减小。使用条件数的观点即条件数非常大。梯度下降/爆炸就是训练深层神经网络的主要障碍。
 
-2012 Hinton 提出用 ReLU 及其变体作激活函数（之前都是 Sigmoid）。相较饱和函数，可以防止 $|z| > O(1)$ 时 $\sigma'(z) \approx 0$.
+2012 Hinton 提出用 ReLU 及其变体作激活函数（之前都是 Sigmoid 这种饱和函数，会在 $|z| > O(1)$ 时 $\sigma'(z) \approx 0$）。
 
 我们使用记号 $\mathbf x^{l+1} = \sigma(W^l \mathbf x^l + b^l)$，考虑的初始化框架是 $W_{i, j}^l \in N(0, t_w^2), b_j^l = 0$，并让初始输入 $\mathbf x \sim N(0, I_d)$. 为了防止梯度消失，我们希望让 $t_w$ 的选取使得 $\mathbb E[|x_i^l|^2] = 1$.
 
@@ -133,7 +138,7 @@ Batch Normalization 与 Layer Normalization 略去。Batch Normalization 是最�
 
 梯度裁剪（gradient clipping）可以缓解 heavy tail 噪声，其做法是（用 $g_t$ 表示随机梯度）：
 
-$$\mathrm{slip}_\gamma(g) = \min \left(1, \frac{\gamma}{\lVert g \rVert}\right) g$$
+$$\mathrm{clip}_\gamma(g) = \min \left(1, \frac{\gamma}{\lVert g \rVert}\right) g$$
 
 ### 自适应学习率
 不同层的梯度有不同的尺度，这使得单一的全局学习率不有效。朴素的想法是维护每层的学习率，但这很难实现。于是有自适应学习率。
@@ -178,12 +183,19 @@ $$
 
 $$\nabla\left(\hat{\mathcal R}(\theta) + \frac \lambda 2 \lVert\theta\rVert^2\right) = \nabla \hat{\mathcal R}(\theta) + \lambda \theta$$
 
-对 Adam 来说，它加上 $\ell_2$ 正则化不等价于 weight decay，为此，Decoupled weight decay (AdamW) 在自适应更新之外作用收缩：
+对 Adam 来说，它加上 $\ell_2$ 正则化不等价于 weight decay，为此使用解耦权重衰减（decoupled weight decay），AdamW 在自适应更新之外作用收缩：
 
 $$\theta_{t+1} = (1 - \eta\lambda) \theta_t - \eta \frac{\hat m_t}{\sqrt{\hat v_t + \varepsilon}}$$
 
 这现在是各种 LLM 的默认优化器。
 
-Dropout 与 Mean-Field Approximation 略去。数据增强（Data Argumentation）是说，通过添加略作修改的副本（如旋转、放缩、增加噪声、模糊等）来增加数据量。
+### 泛化
+Dropout 是说训练时随机屏蔽部分激活。在测试时可以用 Monte-Carlo 近似；更有效的是 Mean-Field 近似。
+
+数据增强（Data Argumentation）是说，通过添加略作修改的副本（如旋转、放缩、增加噪声、模糊等）来增加数据量。
+
+现代机器学习中认为，特定的算法只会收敛到一个特定的解，这称为隐式正则化（implicit regularization）。
+
+Early Stopping 是说，监控验证集表现，在验证误差开始变差前停止训练，避免过度拟合训练集。
 
 著名的 Flat Minima Hypothesis 认为，SGD 收敛到平坦的局部最小值、平坦的局部最小值收敛更好。
