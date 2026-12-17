@@ -141,27 +141,27 @@ $$\int_\Gamma f(z) \mathrm{d}z = \int_{|z-z_0|=\rho} f(z) \mathrm{d}z$$
 
 $$\frac{1}{2\pi\mathrm{i}} \int_{|z-z_0|=\rho} f(z)\mathrm{d}z = a_{-1}$$
 
-定义上式为 $f$ 在 $z_0$ 处的**留数**，记作 $\mathrm{Res}_{z=z_0} f(z)\mathrm{d}z$，另定义无穷处的留数为：
+定义上式为 $f$ 在 $z_0$ 处的**留数**，记作 $\mathrm{Res}_{z=z_0} f(z) \mathrm dz$，另定义无穷处的留数为：
 
-$$-\frac 1 {2\pi\mathrm{i}} \int_{|z| = \rho} f(z) \mathrm{d}z$$
+$$-\frac 1 {2\pi\mathrm i} \int_{|z| = \rho} f(z) \mathrm dz$$
 
-由于我们是对 $1$-形式 $f(z)\mathrm{d}z$ 定义的，这不依赖坐标选取。有时也省略 $\mathrm{d}z$.
+由于我们是对 $1$-形式 $f(z) \mathrm dz$ 定义的，这不依赖坐标选取。
 
 在 $z_0$ 为 $m$ 阶极点时，记 $g(z) = (z - z_0)^m f(z)$，使用 $g$ 在 $z_0$ 处的 Taylor 展开式有：
 
-$$\mathrm{Res}_{z = z_0} f(z)\mathrm{d}z = \frac 1 {(m - 1)!}g^{(m - 1)}(z_0)$$
+$$\mathrm{Res}_{z = z_0} f(z) \mathrm dz = \frac 1 {(m - 1)!}g^{(m - 1)}(z_0)$$
 
 {% <theorem title="留数定理"> %}
-$\Omega$ 是 $\bar{\Complex}$ 中以有限条逐段光滑曲线为边界的区域且 $\infty\notin\partial\Omega$，其内部有点 $z_1, z_2, \dots, z_n$，设 $f$ 在 $\Omega$ 中除这些点之外解析，在 $\bar{\Omega}$ 中除这些点之外连续，则：
+$\Omega$ 是 $\bar{\Complex}$ 中以有限条逐段光滑曲线为边界的区域且 $\infty \notin \partial \Omega$，其内部有点 $z_1, z_2, \dots, z_n$，设 $f$ 在 $\Omega$ 中除这些点之外解析，在 $\bar{\Omega}$ 中除这些点之外连续，则：
 
-$$\int_{\partial\Omega} f(z)\mathrm{d}z = 2\pi\mathrm{i}\sum_{i=1}^n\mathrm{Res}_{z=z_i}f(z)$$
+$$\int_{\partial\Omega} f(z) \mathrm dz = 2\pi\mathrm i \sum_{i=1}^n \mathrm{Res}_{z=z_i} f(z) \mathrm dz$$
 {% </theorem> %}
 
 可从 Cauchy 公式推出。
 
 一种补充情况是，若 $f$ 在 $\bar{\Complex}$ 内除 $z_1, z_2, \dots, z_n$ 外解析，则
 
-$$\sum_{i=1}^n\mathrm{Res}_ {z=z_i}f(z) + \mathrm{Res}_ {z=\infty}f(z) = 0$$
+$$\sum_{i=1}^n \mathrm{Res} _{z=z_i} f(z) \mathrm dz + \mathrm{Res} _{z=\infty} f(z) \mathrm dz = 0$$
 
 ### 定积分计算
 许多 $\R$ 上难以处理的定积分问题可以放到 $\Complex$ 上来算。
@@ -185,7 +185,7 @@ $$\int_0^{+\infty} \frac 1 {(1 + z^2)^{n + 1}} \mathrm dx$$
 
 令 $\gamma$ 是从 $R$ 顺时针转到 $-R$ 的路径，则：
 
-$$\int_{-R}^R f(z)\mathrm{d}z + \int_\gamma f(z)\mathrm dz = 2\pi\mathrm i \cdot \mathrm{Res}_{z = \mathrm i} f(z)\mathrm dz = \frac{(2n-1)!!}{(2n)!!} \pi$$
+$$\int_{-R}^R f(z) \mathrm dz + \int_\gamma f(z)\mathrm dz = 2\pi\mathrm i \cdot \mathrm{Res}_{z = \mathrm i} f(z) \mathrm dz = \frac{(2n-1)!!}{(2n)!!} \pi$$
 
 令 $R \to +\infty$ 有 $\int_\gamma f(z)\mathrm dz \to 0$，故结果为 $\pi (2n-1)!! / 2(2n)!!$.
 

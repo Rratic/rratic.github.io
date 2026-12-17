@@ -1,6 +1,6 @@
 +++
-title = "单复变（四）：解析延拓；共形映射"
-draft = true
+title = "单复变（四）：解析延拓与共形映射"
+date = 2026-12-17
 
 [extra]
 math = true
@@ -48,19 +48,15 @@ tags = ["分析学"]
 ## 共形映射
 我们的目标是 Riemann 映射定理，即在共形映射的意义下，$\bar \Complex$ 中单连通区域只有单位圆盘、复平面、扩充复平面三种等价类。
 
-易见单叶解析函数把单连通区域映到单连通区域。
+易见单叶解析函数把单连通区域映到单连通区域。我们这里再说明一下解析同胚是双全纯映射，这是因为，设 $f$ 的逆是 $g$，由于 $f'(z) \neq 0$，有 $g$ 连续并且我们可以作：
 
-{% <question> %}
-找到一个保角映射 $f: \mathrm{ann}(0; 0, 1) \to B(0; 1)$.
-{% </question> %}
-
-如果没有 $f'$ 处处非零的条件，取 $((2z + 1) / (z + 2))^2$ 即可。其中分式线性变换 $(2z + 1) / (z + 2)$ 将零点处的洞移到了 $1/2$.
-
-对于本题可以采用的构造是：
-
-$$f(z) = \frac{2z + 1}{z + 2} \exp \left(-\frac{3(1 + z)}{4(1 - z)}\right)$$
-
-只有它的满射性非平凡。看成 $\Complex \setminus \set{1, -2}$ 的函数，则 $z = 1$ 是本性奇点，且函数在 $1$ 的充分小去心邻域非零，故由 Picard 大定理，每个非零复数都在任意这样的邻域内被取到无穷多次。且 $|f(z)| < 1$ 当且仅当 $|z| < 1$，故得证。
+$$
+\begin{split} g'(w_0)
+&= \lim_{w \to w_0} \frac{g(w) - g(w_0)}{w - w_0} \\\\
+&= \lim_{z \to z_0} \frac{z - z_0}{f(z) - f(z_0)} \\\\
+&= \frac 1 {f'(z_0)}
+\end{split}
+$$
 
 ### 函数空间
 我们首先要考虑的是 $C(G, X)$，其中 $G$ 是 $\Complex$ 的区域，$(X, d)$ 是完备度量空间。
@@ -103,7 +99,87 @@ $$\rho(f, g) = \sum_{n=1}^{+\infty} \left(\frac 1 2\right)^n \frac{\rho_n(f, g)}
 $\mathscr F \subseteq C(G, X)$ 正规当且仅当对任意 $z \in G$，$\set{f(z) | f \in \mathscr F}$ 在 $X$ 中有紧闭包，且在每一点等度连续。
 {% </theorem> %}
 
-### 杂项
+证明略。
+
+### 解析函数空间
+现在我们特别考虑解析函数。令人欣喜的是我们有：
+
+{% <theorem> %}
+$\\{f_n\\}$ 是解析函数，在 $C(G, \Complex)$ 中收敛到 $f$，则 $f$ 也解析，且 $f_n^{(k)} \to f^{(k)}$.
+{% </theorem> %}
+
+使用 Morera 定理可知 $f$ 解析。对下式使用 Cauchy 估计即有 $f_n^{(k)}$ 的收敛结果：
+
+$$f_n^{(k)}(z) - f^{(k)}(z) = \frac{k!}{2\pi\mathrm i} \int_\gamma \frac{f_n(w) - f(w)}{(w - z)^{k+1}} \mathrm dz$$
+
+如果我们记区域 $G$ 上解析函数构成的空间为 $H(G)$，沿用 $C(G, \Complex)$ 的度量，则它也是完备的。
+
+{% <theorem title="Hurwitz 定理"> %}
+设 $H(G)$ 中 $\{f_n\} \to f$，设 $f$ 不恒为零，某个闭圆盘 $\overline{B(a, R)} \subset G$，$f$ 在其边界非零，则存在 $N$，对 $n > N$，$f$ 与 $f_n$ 在圆盘内部零点数相等。
+{% </theorem> %}
+
+设 $\delta = \inf \set{\vert f(z) \vert | \vert z - a \vert = R} > 0$，则存在 $N$ 使得对应 $f_n$ 在边界上绝对值大于 $\delta/2$，从而 $|f(z) - f_n(z)| \leq |f(z)| + |f_n(z)|$，使用 Rouché 定理得证。
+
+其推论是，如果 $f_n$ 在 $G$ 上从不消没，则 $f$ 恒为零或者从不消没。
+
+{% <definition title="局部有界"> %}
+集合 $\mathscr F \subseteq H(G)$ 称为局部有界的，如果对每个点 $a$ 存在常数 $M$ 与 $r > 0$，对 $f \in \mathscr F$ 与 $|z - a| < r$ 有 $|f(z)| \leq M$.
+{% </definition> %}
+
+{% <theorem title="Montel 定理"> %}
+设 $H(G)$ 中函数族 $\mathscr F$ 是正规的当且仅当它是局部有界的。
+{% </theorem> %}
+
+正规推局部有界反证易得；局部有界推正规使用 Arzola-Ascoli 定理。
+
+### Riemann 映射定理
+{% <theorem> %}
+设 $G$ 是单连通区域且不是全平面，则存在解析同胚 $f: G \to \mathrm{ann}(0; 1)$，且在差一个 Möbius 变换意义下唯一。
+{% </theorem> %}
+
+唯一性易见。对于存在性，设 $\mathscr F$ 是满足 $f(a) = 0$ 且 $f'(a) \in \R^+$ 且单且 $|f(z)| < 1$ 的函数构成的集合，易见它非空，故由 Montel 定理知正规。取前述一列含 $a$ 的紧集使得 $\bigcup_{n=1}^\infty K_n = G$，则 $\\{f(K_n)\\}$ 是一列单位圆盘的紧子集。
+
+我们将要考虑 $f'(a)$ 最大的函数。本定理唯一用到的单连通区域的性质是恒不为零的函数有平方根。
+
+通过琐碎的分析知 $\bar{\mathscr F} = \mathscr F \cup \set{\mathbf 0}$，接着考虑连续函数 $\Phi(f) = f'(a)$，由于 $\bar{\mathscr F}$ 是紧的，可以找到这样的 $f$ 且在 $\mathscr F$ 中。
+
+假设它取不到 $w \in \mathrm{ann}(0; 1)$，则由单连通，存在：
+
+$$h^2(z) = \frac{f(z) - w}{1 - \bar w f(z)}$$
+
+那么有满足 $g(a) = 0$，$|g(z)| < 1$ 且单的解析函数：
+
+$$g(z) = \frac{|h'(a)|}{h'(a)} \frac{h(z) - h(a)}{1 - \overline{h(a)} h(z)}$$
+
+$$
+\begin{split} g'(a)
+&= \frac{|h'(a)|}{1 - |h(a)|^2} \\\\
+&= f'(a) \left(\frac{1 + |w|}{2\sqrt{|w|}}\right) \\\\
+&> f'(a)
+\end{split}
+$$
+
+这与 $f$ 的选取矛盾，故 $f$ 取遍整个单位圆盘。
+
+### 解析同胚的构造
+{% <question> %}
+找到一个共形映射 $f: \mathrm{ann}(0; 1) \cap \set{\operatorname{Re} z > 0} \to \mathrm{ann}(0; 1)$.
+{% </question> %}
+
+最终会将边界映到边界。考虑使用 Möbius 变换，因为它保持圆（含无穷大圆）。希望将 $\mathrm i$ 与 $-\mathrm i$ 映到 $0, \infty$，考虑 $(z - \mathrm i) / (z + \mathrm i)$，这会映到第三象限的四分之一平面，然后就很好处理了。
+
+{% <question> %}
+找到一个保角映射 $f: \mathrm{ann}(0; 0, 1) \to \mathrm{ann}(0; 1)$.
+{% </question> %}
+
+如果没有 $f'$ 处处非零的要求，取分式线性变换 $(2z + 1) / (z + 2)$ 将 $0$ 处的洞移到 $1/2$，然后平方即可。
+
+对于本题可以采用的构造是：
+
+$$f(z) = \frac{2z + 1}{z + 2} \exp \left(-\frac{3(1 + z)}{4(1 - z)}\right)$$
+
+只有它的满射性非平凡。看成 $\Complex \setminus \set{1, -2}$ 的函数，则 $z = 1$ 是本性奇点，且函数在 $1$ 的充分小去心邻域非零，故由 Picard 大定理，每个非零复数都在任意这样的邻域内被取到无穷多次。且 $|f(z)| < 1$ 当且仅当 $|z| < 1$，故得证。
+
 {% <note title="Schwarz–Christoffel 公式"> %}
 设 $f$ 是上半平面到多边形内部的共形映射，其中多边形各顶点 $w_1, \dots, w_n$，对应内角 $\beta_i$，且顶点的原像是有限实数 $x_1 < \cdots < x_n$，则 $f$ 必形如：
 
