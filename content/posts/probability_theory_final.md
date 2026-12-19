@@ -1,6 +1,6 @@
 +++
 title = "《概率论》期末复习笔记"
-draft = true
+date = 2026-12-19
 
 [extra]
 math = true
@@ -306,4 +306,76 @@ $P(A_M) \leq P(N_t \leq M) \leq P(S_M > t)$，让 $t \to \infty$ 则有 $P(A_M) 
 $$\frac t {N_t(\omega)} \to \mathbb EX_1$$
 
 ### 中心极限定理
-若 $(S_n - \mathbb ES_n) / \sqrt{\mathrm{Var}(S_n)} \xrightarrow{d} Z \sim N(0, 1)$，则称中心极限定理。
+若 $X_n$ 的分布函数弱收敛到 $X$ 的分布函数，则称 $X_n$ 依分布收敛到 $X$，记作 $X_n \xrightarrow{d} X$；若 $(S_n - \mathbb ES_n) / \sqrt{\mathrm{Var}(S_n)} \xrightarrow{d} Z \sim N(0, 1)$，则称中心极限定理成立。
+
+{% <theorem> %}
+$X_1, \dots$ 独立同分布，期望与方差存在且有限，方差非零，则中心极限定理成立。
+{% </theorem> %}
+
+不妨设 $\mu = 0, \sigma^2 = 1$，记 $X$ 的特征函数 $f$，$S_n / \sqrt n$ 的特征函数 $f_n$ 为：
+
+$$f_n(t) = \mathbb Ee^{\mathrm itS_n/\sqrt n} = f\left(\frac t {\sqrt n}\right)^n$$
+
+我们希望证明 $\lim_{n \to \infty} f_n(t) = e^{-t^2/2}$，对 $s$ 令 $\varphi(s) \coloneqq f(s) - 1 + s^2/2$ 与 $\delta(s) \coloneqq |\varphi(s)| / (1 - s^2/2)$，则有 $\delta(s) \to 0$.
+
+我们令 $s = t/\sqrt n$，$g_n(t) = (1 - t^2/2n)^n$，则：
+
+$$
+\begin{split} \ln \left|\frac{f_n(t)}{g_n(t)}\right|
+&= n \ln \left|\frac{f(s)}{1 - s^2/2}\right| \\\\
+&\leq n \ln (1 + \delta(s)) \\\\
+&= n \cdot \frac{|\varphi(s)|}{1 - s^2/2} \cdot \frac{\ln (1 + \delta(s))}{\delta(s)} \\\\
+&= t^2 \cdot \frac 1 {1 - s^2/2} \cdot \frac{|\varphi(s)|}{s^2} \cdot \frac{\ln (1 + \delta(s))}{\delta(s)} \\\\
+&\to 0
+\end{split}
+$$
+
+### 收敛性
+{% <theorem title="有界收敛定理"> %}
+若 $X_n \xrightarrow{P} X$，且 $\\{X_n\\} \leq M$，则 $\lim_{n \to \infty} \mathbb EX_n = \mathbb EX$.
+{% </theorem> %}
+
+有 $P(|X| > M + \varepsilon) \leq P(|X - X_n| \geq \varepsilon)$，随 $\varepsilon \to 0$ 有 $P(|X| \leq M) = 1$；又，
+
+$$
+\begin{split} \mathbb E|X_n - X|
+&= \mathbb E|X_n - X| \cdot \mathbf 1_{\set{|X_n - X| > \varepsilon}} + \mathbb E|X_n - X| \cdot \mathbf 1_{\set{|X_n - X| \leq \varepsilon}} \\\\
+&\leq 2M \cdot P(|X_n - X| > \varepsilon) + \varepsilon
+\end{split}
+$$
+
+---
+
+一列事件的上极限 $\\{A_n \text{ i.o.}\\}$（i.o. 即 infinitely often）是指：
+
+$$\limsup_{n \to \infty} A_n \coloneqq \bigcap_{N=1}^\infty \bigcup_{n=N}^\infty A_n$$
+
+{% <theorem title="Borel-Cantelli 引理"> %}
+1. 若 $\sum_{n=1}^\infty P(A_n) < \infty$，则 $P(A_n \text{ i.o.}) = 0$
+2. 若 $\sum_{n=1}^\infty P(A_n) = \infty$ 且 $A_1, \dots$ 相互独立，则 $P(A_n \text{ i.o.}) = 1$
+{% </theorem> %}
+
+计算即可。其推论是，若 $A_1, \dots$ 相互独立，则 $P(A_n \text{ i.o.})$ 要么是零要么是一。
+
+{% <theorem> %}
+记 $A_{n, \varepsilon} \coloneqq \set{|X_n - X| > \varepsilon}$，则 $X_n \xrightarrow{\text{a.s.}} X$ 当且仅当对任意 $\varepsilon > 0$ 有 $P(A_{n, \varepsilon} \text{ i.o.}) = 0$.
+{% </theorem> %}
+
+{% <theorem> %}
+若 $X_n \xrightarrow{\text{a.s.}} X$，则 $X_n \xrightarrow{P} X$（反之不一定成立）。
+{% </theorem> %}
+
+{% <theorem> %}
+1. 若 $X_n \xrightarrow{P} X$，则 $X_n \xrightarrow{d} X$
+2. 若 $X_n \xrightarrow{d} X$ 且 $X$ 退化，则 $X_n \xrightarrow{P} X$
+{% </theorem> %}
+
+对于第一点，对 $F_X$ 的连续点 $x$，考虑 $P(X_n \leq x) \leq P(X \leq x + \varepsilon) + P(|X_n - X| > \varepsilon)$，先令 $n \to \infty$ 再令 $\varepsilon \to 0$，就有下式，另一边同理：
+
+$$\limsup_{n \to \infty} F_{X_n}(x) \leq \lim_{\varepsilon \to 0} P(X \leq x + \varepsilon) = F_X(x)$$
+
+{% <theorem> %}
+$X_n \xrightarrow{d} X$ 的充要条件是对任意有界、连续的函数 $f$，
+
+$$\lim_{n \to \infty} \mathbb Ef(X_n) = \mathbb Ef(X)$$
+{% </theorem> %}
