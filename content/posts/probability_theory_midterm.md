@@ -199,6 +199,17 @@ $$P(X_1 \leq x_1, \dots, X_n \leq x_n) = P(X_1 \leq x_1) \cdots P(X_n \leq x_n)$
 
 $$X_i \stackrel {\text{iid}} \sim X_1$$
 
+{% <example title="Box-Muller 变换"> %}
+若 $U_1, U_2$ 独立同分布于 $U[0, 1]$，则以下 $Z, W$ 独立同分布于标准正态分布。可以采用旋转对称的看法。
+
+$$
+\begin{align*}
+Z &= \sqrt{-2 \ln U_1} \cos(2\pi U_2) \\\\
+W &= \sqrt{-2 \ln U_1} \sin(2\pi U_2)
+\end{align*}
+$$
+{% </example> %}
+
 ### 条件分布
 对连续型随机向量，我们通过极限来给出定义：
 
