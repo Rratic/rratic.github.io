@@ -1,6 +1,7 @@
 +++
 title = "单复变（四）：解析延拓与共形映射"
 date = 2026-12-17
+updated = 2026-12-20
 
 [extra]
 math = true
@@ -189,3 +190,59 @@ $$f(z) = C \int_{z_0}^z \prod_{i=1}^n (w - x_i)^{\beta_i/\pi - 1} \mathrm dw + C
 例如对于正方形，取 $-1, 0, 1, \infty$，有：
 
 $$f(z) = \mathrm i \int_0^z \frac{\mathrm dz}{\sqrt{w(w - 1)(w + 1)}}$$
+
+## 无穷乘积
+### Weierstrass 分解定理
+{% <definition title="无穷乘积"> %}
+在如下极限存在时，定义无穷乘积（有时定义它为零时不算收敛）：
+
+$$\prod_{k=1}^\infty z_k \coloneqq \lim_{n \to \infty} \prod_{k=1}^n z_k$$
+{% </definition> %}
+
+在恒有 $\operatorname{Re} z_n > 0$ 时，可见 $\prod_{k=1}^\infty z_k$ 收敛到非零值当且仅当 $\sum_{k=1}^\infty \log z_k$ 收敛。又，在恒有 $\operatorname{Re} z_n > -1$ 时，$\sum_{k=1}^\infty \log (1 + z_k)$ 绝对收敛当且仅当 $\sum_{k=1}^\infty z_k$ 绝对收敛。
+
+{% <definition title="初等因子"> %}
+一个初等因子是指如下的 $E_p(z)$：
+
+$$
+\begin{align*}
+E_0(z) &= 1 - z \\\\
+E_p(z) &= (1 - z) \exp \left(z + \frac{z^2} 2 + \cdots + \frac{z^p} p\right) \ (p \geq 1)
+\end{align*}
+$$
+{% </definition> %}
+
+{% <theorem title="Weierstrass 分解定理"> %}
+设 $f$ 整函数，非零零点按重数排列为 $\\{a_n\\}$，在零处零点阶数 $m$，则存在整函数 $g$ 与整数序列 $\\{p_n\\}$，使得：
+
+$$f(z) = z^m e^{g(z)} \prod_{n=1}^\infty E_{p_n}\left(\frac z {a_n}\right)$$
+{% </theorem> %}
+
+考虑在 $\sin \pi z$ 上的应用，可以得到：
+
+$$\sin(\pi z) = \pi z \prod_{n=1}^\infty \left(1 - \frac{z^2}{n^2}\right)$$
+
+其推论是，对开集 $G$ 上的亚纯函数 $f$，存在解析函数 $g, h$，使得 $f = g/h$.
+
+### Riemann ζ 函数
+{% <definition title="Γ 函数"> %}
+$\Gamma(z)$ 是 $\Complex$ 上有极点 $z = 0, -1, -2, \dots$ 的亚纯函数，定义为（其中 $\gamma$ 选取使得 $\Gamma(1) = 1$）：
+
+$$\Gamma(z) = \frac{e^{-\gamma z}} z \prod_{n=1}^\infty \left(1 + \frac z n\right)^{-1} e^{z/n}$$
+{% </definition> %}
+
+实际上 $\gamma$ 就是 Euler 常数。
+
+{% <definition title="ζ 函数"> %}
+对于 $\operatorname{Re} z_n > 1$，定义 Riemann $\zeta$ 函数是：
+
+$$\zeta(z) = \sum_{n=1}^\infty n^{-z}$$
+
+$\zeta$ 函数定义为平面上的全纯函数，只在 $z = 1$ 处有孤立极点，且 $\mathrm{Res}(\zeta; 1) = 1$，且在 $z \neq 1$ 处满足 Riemann 函数方程。
+{% </definition> %}
+
+称 $-2, -4, -6, \cdots$ 是 $\zeta$ 的平凡零点。
+
+{% <theorem title="Riemann 定理"> %}
+若 $z$ 是 $\zeta$ 函数的零点，且 $0 \leq \operatorname{Re} z \leq 1$，则有 $\operatorname{Re} z = 1/2$.
+{% </theorem> %}
