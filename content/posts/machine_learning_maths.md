@@ -11,7 +11,7 @@ categories = ["数学"]
 
 定义矩阵 $A$ 的 $1$-范数是 $\max_j \sum |a_{ij}|$，对于 $n \times 1$ 维，这就是向量的 $1$-范数。矩阵 $A$ 的 $2$-范数是最大奇异值，也就是 $\sqrt{\lambda_{\text{max}} (A^\top A)}$，对于 $n \times 1$ 维，这就是向量的 $2$-范数（即默认的范数）。
 
-定义矩阵 $A$ 的 Frobenius 范数是 $\sqrt{\mathrm{tr}(A^\top A)}$，对于 $n \times 1$ 维，这和 $2$-范数是一致的。
+定义矩阵 $A$ 的 Frobenius 范数是 $\sqrt{\mathrm{tr}(A^\top A)}$，对于方阵这就是特征值的平方和的平方根；对于 $n \times 1$ 维，这和 $2$-范数是一致的。
 
 对于 $A, B \in F^{n \times m}$，定义其 **Hadamard 积** $A \odot B$ 是指逐点的乘积。
 
@@ -89,8 +89,6 @@ $\nabla_\beta L = 0$ 给出 $\beta = X^\top \lambda$，代入得 $XX^\top \lambd
 {% </theorem> %}
 
 设 $A_{ij} = \braket{u_i, u_j}$，$B_{ij} = \braket{v_i, v_j}$，则有 $(A \odot B)_{ij} = \braket{u_i \otimes v_i, u_j \otimes u_j}$.
-
----
 
 {% <theorem title="下降引理"> %}
 对于 $L$-光滑函数 $f$ 有：
