@@ -162,6 +162,16 @@ $$
 
 这与 $f$ 的选取矛盾，故 $f$ 取遍整个单位圆盘。
 
+{% <question title="共形模"> %}
+区域 $\mathrm{ann}(0; r_1, R_1)$ 与 $\mathrm{ann}(0; r_2, R_2)$ 存在共形映射当且仅当 $R_1 / r_1 = R_2 / r_2$.
+{% </question> %}
+
+不妨设它们是 $\mathrm{ann}(0; r, 1)$ 与 $\mathrm{ann}(0; s, 1)$，首先易知边界被映到边界，不妨设 $|z| = r \iff |f(z)| = s$，使用圆周形式的 Schwarz 反射原理，即 $J_r(z) = r^2 / \bar z$，
+
+$$F = J_s \circ f \circ J_r$$
+
+从而延拓到了 $\mathrm{ann}(0; r^2, 1) \to \mathrm{ann}(0; s^2, 1)$，可以反复进行，得到 $\mathrm{ann}(0; 0, 1) \to \mathrm{ann}(0; 0, 1)$，又 $0$ 是可去奇点，有 $f(0) = 0$，给出的 $B(0, 1) \to B(0, 1)$ 是解析同胚。这只能是旋转，故 $r = s$，原命题得证。
+
 ### 解析同胚的构造
 {% <question> %}
 找到一个共形映射 $f: \mathrm{ann}(0; 1) \cap \set{\operatorname{Re} z > 0} \to \mathrm{ann}(0; 1)$.
