@@ -1,6 +1,7 @@
 +++
 title = "《概率论》期中复习笔记"
 date = 2026-11-01
+updated = 2026-12-25
 
 [extra]
 math = true
@@ -66,13 +67,13 @@ $$P(B|A) = P_A(B) \coloneqq \frac{P(AB)}{P(A)}$$
 
 $$P(b, r) = \sum_{j=1}^b P(b-j, r) \cdot \frac{A_b^j}{A_{b+r}^j} \cdot \frac{r}{b+r-j} + \sum_{j=1}^r P(b, r-j) \cdots$$
 
-我们想要说明的是下式，因此可以简化只讨论是否 $j = b, j = r$，并归纳：
+我们想要说明的是下式，因此可以简化只讨论是否 $j = b, j = r$，并归纳得到：
 
 $$
 P(b, r) = \begin{cases}
     1 & r = 0 \\\\
     0 & b = 0 \\\\
-    \frac 1 2 & \text{otherwise}
+    1 / 2 & \text{otherwise}
 \end{cases}
 $$
 
@@ -89,7 +90,9 @@ A_i \downarrow A \implies P(A_i) \downarrow P(A)
 $$
 
 {% <theorem title="一维的测度"> %}
-每个 Stieltjes 测度函数（不降、右连续）$F$ 对应唯一的一个 $(R, \mathcal R)$ 上的测度 $\mu((a, b]) = F(b) - F(a)$.
+每个 Stieltjes 测度函数（不降、右连续）$F$ 对应唯一的一个 $(\R, \mathcal R)$ 上的测度：
+
+$$\mu((a, b]) = F(b) - F(a)$$
 {% </theorem> %}
 
 证明略。在 $F(x) = x$ 时对应的就是 Lebesgue 测度。
@@ -115,53 +118,48 @@ $X: \Omega \to \R$ 称为**随机变量**，如果对任意 $B \in \mathcal R$ �
 
 我们说 $X, Y$ **同分布** $X \stackrel d = Y$ 或 $X \sim Y$，如果它们诱导的分布函数相同。若 $P(\set{\omega | X(\omega) = Y(\omega)}) = 1$，则称它们几乎必然（almost surely）相等 $X = Y \text{ a.s.}$，这是概率论风格的“几乎处处（almost everywhere）”。其它的“依测度 $\mu$ 某某”亦类似此理解。
 
-对概率分布 $Y$，称 $X$ 服从于分布 $Y$（$X \sim Y$），如果 $X$ 的分布等于 $Y$.
+对概率分布 $Y$，称 $X$ 服从于分布 $Y$，如果 $X$ 的分布等于 $Y$，也用 $X \sim Y$ 表示。
 
-### 离散型与连续型
-**离散型随机变量**要求 $X$ 只有可数的取值。分布的例子如下：
+### 离散型随机变量
+**离散型随机变量**要求 $X$ 只有可数的取值。如，“退化的”分布是指单点分布。常把那些有 $P(X = x_i) = p_i$ 列表称为分布列。常见离散型随机变量的例子如下：
 
-| 分布名称 | 记号 | $P(X = k)$ 表达式 |
-| :-----: | :--: | :--------------: |
-| 超几何分布[^hypergeometric] | $H(N, M, n)$ | $\binom{M}{k} \binom{N-M}{n-k} / \binom{N}{n}$ |
+| 分布名称 | 记号 | 分布列 |
+| :---: | :---: | :---: |
 | 二项分布[^binomial] | $B(n, p)$ | $C_n^k p^k (1-p)^{n-k}$ |
-| 几何分布[^geometric] | $G(p)$ | $(1-p)^{k-1} p$ |
+| 几何分布[^geometric] | $G(p)$ | $(1-p)^{k-1} p \quad (k \geq 1)$ |
+| Poisson 分布[^poisson] | $P(\lambda)$ | $\lambda^k e^{-\lambda} / k!$ |
+| 超几何分布[^hypergeometric] | $H(N, M, n)$ | $C_M^k C_{N-M}^{n-k} / C_N^n$ |
 | 负二项分布[^negative-binomial] | $NB(r, p)$ | $C_{r+k-1}^k (1-p)^k p^r$ |
-| Poisson 分布 | $P(\lambda)$ | $\lambda^k e^{-\lambda} / k!$ |
 
-**连续型随机变量**要求分布函数有如下形式。此时称 $X$ 有**密度函数** $f$：
+### 连续型随机变量
+**连续型随机变量**要求分布函数有如下积分形式，其中 $f$ 非负，连续或分段连续。此时称 $f$（常被更清晰地写成 $p_X(x)$）是 $X$ 的**密度函数**。
 
 $$F(x) = \int_{-\infty}^x f(t) \mathrm dt$$
 
-$f$ 也常被更清晰地写成 $p_X(x)$. 例子如下：
+常见连续型随机变量的例子如下：
 
-| 分布名称 | 记号 | $p_X(x)$ 表达式 |
-| :-----: | :--: | :--------------: |
+| 分布名称 | 记号 | 密度函数 |
+| :---: | :---: | :---: |
 | 均匀分布 | $U(a, b)$ | $\begin{cases} 1 / (b-a) & x \in [a, b] \\\\ 0 & \text{otherwise} \end{cases}$ |
-| 指数分布 | $\mathrm{Exp}(\lambda)$ | $\begin{cases} \lambda e^{-\lambda x} & x > 0 \\\\ 0 & x \leq 0 \end{cases}$ |
-| 正态分布 | $N(\mu, \sigma^2)$ | $e^{- (x - \mu)^2 / 2 \sigma^2} / \sqrt{2\pi \sigma^2}$ |
-| $\Gamma$ 分布 | $\Gamma(\alpha, \lambda)$ | $\begin{cases} \frac{\lambda^\alpha}{\Gamma(\alpha)} x^{\alpha-1} e^{-\lambda x} & x > 0 \\\\ 0 & \text{otherwise} \end{cases}$ |
+| 指数分布[^exponential] | $\mathrm{Exp}(\lambda)$ | $\begin{cases} \lambda e^{-\lambda x} & x > 0 \\\\ 0 & x \leq 0 \end{cases}$ |
+| 正态分布 | $N(\mu, \sigma^2)$ | $1 / \sqrt{2\pi \sigma^2} \cdot \mathrm{exp}\\{- (x - \mu)^2 / 2 \sigma^2\\}$ |
+| $\Gamma$ 分布[^gamma] | $\Gamma(\alpha, \lambda)$ | $\begin{cases} \lambda^\alpha x^{\alpha-1} e^{-\lambda x} / \Gamma(\alpha) & x > 0 \\\\ 0 & \text{otherwise} \end{cases}$ |
 | Cauchy 分布[^cauchy] | $C(\mu, \alpha)$ | $\alpha / \pi((x - \mu^2)^2 + \alpha^2)$ |
 
 当我们有 $X$ 的密度函数，对变换 $Y = f(X)$，如果 $f$ 分段严格单调且可微，则在 $Y$ 的取值范围内有密度函数：
 
 $$p_Y(y) = \sum_{f(x_i) = y} \frac{p_X(x_i)}{|f'(x_i)|}$$
 
----
-
+{% <note> %}
 注意存在既不是离散型也不是连续型的随机变量。实际上可以非常奇怪：称一个分布函数奇异，如果对应的测度关于 Lebesgue 测度奇异（称两个测度奇异 $\mu \perp \lambda$，如果存在集合 $N$ 使得 $\lambda(N) = \mu(N^\complement) = 0$）。奇异分布的例子如：
 
 {% <example title="Cantor 集上的均匀分布"> %}
 考虑 Cantor 集，让 $F(x)$ 在 $[1/3, 2/3]$ 是 $1/2$；在 $[1/9, 2/9]$ 是 $1/4$，在 $[7/9, 8/9]$ 是 $3/4$；以此类推，然后用单调性定义。
 {% </example> %}
+{% </note> %}
 
 ### 可测映射
-稍微扩展一下随机变量的定义，考虑一般的 $X: \Omega \to S$，称为可测映射。后者是 $(\R^d, \mathcal R^d)$ 时，称它是**随机向量**。后者是扩展实数系时，称为广义随机变量。
-
-可测映射的复合是可测映射。
-
-{% <note> %}
-或许我们采取范畴看法会更舒服。
-{% </note> %}
+稍微扩展一下随机变量的定义，考虑一般的 $X: \Omega \to S$，称为可测映射。可测映射的复合是可测映射。当 $S$ 是 $(\R^d, \mathcal R^d)$ 时，称它是**随机向量**；$S$ 是扩展实数系时，称为广义随机变量。
 
 {% <example> %}
 对随机变量 $X_1, \dots, X_n$，有 $X_1 + \cdots + X_n$ 是随机变量。
@@ -169,14 +167,10 @@ $$p_Y(y) = \sum_{f(x_i) = y} \frac{p_X(x_i)}{|f'(x_i)|}$$
 首先，$(X_1, \dots, X_n)$ 是随机向量。而 $f(x_1, \dots, x_n) = x_1 + \cdots + x_n$ 是可测映射，这里只需验证 $(-\infty, a)$ 的原像，而这个原像一定是开集。
 {% </example> %}
 
-同理知 $\inf X_n, \sup X_n, \liminf X_n, \limsup X_n$ 也是随机变量。
-
-我们称 $X_n$ 几乎必然收敛，如果：
-
-$$P(\set{\omega | \exists \lim_{n \to \infty} X_n}) = 1$$
+同理知 $\inf X_n$，$\sup X_n$，$\liminf X_n$ 与 $\limsup X_n$ 也是随机变量。
 
 ## 随机向量
-### 基本定义
+### 联合分布
 对离散型随机向量我们称“联合分布列”，记作：
 
 $$p_{ij} = P(X = i, Y = j)$$
@@ -184,10 +178,6 @@ $$p_{ij} = P(X = i, Y = j)$$
 对连续性随机向量我们称“联合密度函数”，对可测区域有：
 
 $$P((X, Y) \in D) = \iint p_{X, Y}(x, y) \mathrm d\mu$$
-
-二维正态分布 $(X, Y) \sim N(\mu_1, \mu_2, \sigma_1^2, \sigma_2^2, \rho)$ 的联合密度函数：
-
-$$\frac 1 {2\pi \sigma_1 \sigma_2 \sqrt{1 - \rho^2}} \exp \left[- \frac {(x - \mu_1)^2 - 2\rho(x - \mu_1)(y - \mu_2) + (y - \mu_2)^2} {2 (1 - \rho^2) \sigma_1^2 \sigma_2^2}\right]$$
 
 对 $\vec X = (X_1, \dots, X_n)$，对 $m < n$ 称 $\vec Y = (X_{i_1}, \dots, X_{i_m})$ 是 $\vec X$ 的**边缘**。对应分布/密度称边缘（联合）分布/密度。对两个概率分布 $\mu_1, \mu_2$，若 $\mu$ 是联合分布，以 $\mu_1, \mu_2$ 为边缘分布，则称 $\mu$ 是 $\mu_1, \mu_2$ 的耦合。
 
@@ -199,8 +189,12 @@ $$P(X_1 \leq x_1, \dots, X_n \leq x_n) = P(X_1 \leq x_1) \cdots P(X_n \leq x_n)$
 
 $$X_i \stackrel {\text{iid}} \sim X_1$$
 
-{% <example title="Box-Muller 变换"> %}
-若 $U_1, U_2$ 独立同分布于 $U[0, 1]$，则以下 $Z, W$ 独立同分布于标准正态分布。可以采用旋转对称的看法。
+{% <example title="二维正态分布"> %}
+二维正态分布 $(X, Y) \sim N(\mu_1, \mu_2, \sigma_1^2, \sigma_2^2, \rho)$ 的联合密度函数定义为：
+
+$$\small{\frac 1 {2\pi \sigma_1 \sigma_2 \sqrt{1 - \rho^2}} \exp \left[- \frac 1 {2 (1 - \rho^2)} \left(\frac{(x - \mu_1)^2}{\sigma_1^2} - 2\rho\frac{(x - \mu_1)(y - \mu_2)}{\sigma_1 \sigma_2} + \frac{(y - \mu_2)^2}{\sigma_2^2}\right)\right]}$$
+
+对于 $\rho = 0$ 且 $\sigma_1 = \sigma_2$，它是旋转对称的。故我们有 Box-Muller 变换：若 $U_1, U_2$ 独立同分布于 $U(0, 1)$，则以下 $Z, W$ 独立同分布于标准正态分布：
 
 $$
 \begin{align*}
@@ -211,7 +205,7 @@ $$
 {% </example> %}
 
 ### 条件分布
-对连续型随机向量，我们通过极限来给出定义：
+对离散型随机向量，容易定义其条件分布列。对连续型随机向量，我们通过极限定义：
 
 $$F_{Y|X}(y|x) \coloneqq \lim_{\varepsilon \to 0^+} P(Y \leq y | x - \varepsilon < X \leq x + \varepsilon)$$
 
@@ -231,13 +225,9 @@ $$F_{Y|X}(y|x) \coloneqq \lim_{z \to y^+} F_{Y|X}(z|x)$$
 
 取与 $\xi_1, \xi_2, \xi_3$ 相互独立的随机变量 $W_1, W_2, W_3$ 是 $P(W_i = 1) = P(W_i = -1) = 1/2$，令 $\eta_i = W_i\xi_i$，$B = \set{\xi_4 \in \Delta_{\eta_1, \eta_2, \eta_3}}$，由同分布 $P(A) = P(B)$.
 
-对固定点 $\alpha_1, \alpha_2, \alpha_3$，有：
+对固定点 $\alpha_1, \alpha_2, \alpha_3$，有 $P(B|\xi_1 = \alpha_1, \xi_2 = \alpha_2, \xi_3 = \alpha_3) = 1/8$，用全概率公式，就有 $P(B) = 1/8$，即为所求。
 
-$$P(B|\xi_1 = \alpha_1, \xi_2 = \alpha_2, \xi_3 = \alpha_3) = 1/8$$
-
-用全概率公式，就有 $P(B) = 1/8$，即为所求。
-
-### 变换
+### 随机变量的变换
 定义分布函数 $F: \R \to [0, 1]$ 的广义反函数：
 
 $$
@@ -275,7 +265,7 @@ Borel 函数是指 $\R^n \to \R^m$ 的可测映射。对于 $n$ 维随机向量 
 
 一个常见的问题是对 $\vec Y = f(\vec X) \in \R^n$，用 $\vec X$ 的联合密度求 $Y$ 的联合密度。若某个邻域上 $f: D \to D'$ 一一且 Jacobi 行列式处处非零，则对 $y \in D'$，
 
-$$p_{\vec Y}(y) = p_{\vec X}(f^{-1}(y)) \cdot |\det J(f^{-1})|$$
+$$p_{\vec Y}(y) = p_{\vec X}(f^{-1}(y)) \cdot \lvert\det J(f^{-1})\rvert$$
 
 若 $f: D \to D'$ 是多对一的，则只需要把各个反函数对应的结果加起来。
 
@@ -286,7 +276,7 @@ $$p_{\vec Y}(y) = p_{\vec X}(f^{-1}(y)) \cdot |\det J(f^{-1})|$$
 
 分解 $\set{X_{(i)} \leq x_i}$ 为 $\set{X_{(i)} \leq x_{i-1}} \cup \set{x_{i-1} < X_{(i)} \leq x_i}$，讨论可知：
 
-$$p(\vec x) = n! p(x_1) \cdots p(x_n) \mathbf 1_{\set{x_1 < \cdots < x_n}}$$
+$$p(\vec x) = n! \cdot p(x_1) \cdots p(x_n) \mathbf 1_{\set{x_1 < \cdots < x_n}}$$
 {% </example> %}
 
 ### 随机变量序列
@@ -300,8 +290,11 @@ $$p(\vec x) = n! p(x_1) \cdots p(x_n) \mathbf 1_{\set{x_1 < \cdots < x_n}}$$
 
 ---
 
-[^hypergeometric]: $N$ 个产品中 $N$ 个次品，随机选出 $n$ 个，次品数 $X$.
 [^binomial]: 硬币正面概率 $p$，抛 $n$ 次正面数 $X$.
 [^geometric]: 硬币正面概率 $p > 0$，首次正面时抛的次数 $X$.
+[^poisson]: 设某放射性物质每经过一段时间放出一个粒子，在单位时间内放出粒子个数 $X$，可以通过细分空间来看，每一小块单位时间内放出两个粒子概率近似零，放出一个粒子概率正比于体积，不同块之间独立，有 $X$ 近似为 $B(n, \lambda/n)$，令 $n \to \infty$ 可得。细分时间来看同理。
+[^hypergeometric]: $N$ 个产品中 $N$ 个次品，随机选出 $n$ 个，次品数 $X$.
 [^negative-binomial]: 硬币正面概率 $p > 0$，$r$ 此正面时抛过反面次数 $X$.
+[^exponential]: 其含义是，若 $X \sim \mathrm{Exp}(\lambda)$，则 $P(X > x) = e^{-\lambda x}$，适用于设备寿命等。
+[^gamma]: 这满足 $\Gamma(1, \lambda) = \mathrm{Exp}(\lambda)$.
 [^cauchy]: 对于独立的 $X \sim N(\mu, \sigma_1^2)$，$Y \sim N(\mu, \sigma_2^2)$，有 $X/Y \sim C(\mu, \sigma_1/\sigma_2)$.
