@@ -1,0 +1,512 @@
+<!doctype html>
+<html class="not-ready lg:text-base overflow-y-scroll scroll-pt-14 scheme-light dark:scheme-dark" lang="zh">
+
+<head prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="generator" content="Zola v0.23.6" />
+  <title>单复变（四）：解析延拓与共形映射 | 错行</title>
+  <meta property="og:site_name" content="错行" />
+  <meta property="og:title" content="单复变（四）：解析延拓与共形映射" />
+  <meta property="og:url" content="https://rratic.top/posts/complex-analysis-4/" />
+  <link rel="canonical" href="https://rratic.top/posts/complex-analysis-4/" />
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-12-17T00:00:00+00:00" />
+  <meta property="article:modified_time" content="2026-12-20T00:00:00+00:00" />
+  <meta property="article:tag" content="分析学" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="msvalidate.01" content="9BE559916FDB06A7A09EA17370F0ED09" />
+<link rel="icon" type="image/svg+xml" href="https://rratic.top/favicon.svg" />
+<link rel="stylesheet" href="https://rratic.top/style/shared.css?h=2dac71ecd418f5165c3d" />
+
+  <link rel="stylesheet" href="https://rratic.top/giallo-light.css?h=396eaa20499714fdb600" media="(prefers-color-scheme: light)" />
+  <link rel="stylesheet" href="https://rratic.top/giallo-dark.css?h=536598ee42e9e9a795bc" media="(prefers-color-scheme: dark)" />
+  <link rel="stylesheet" href="https://rratic.top/main.min.css?h=b541a0c002554175ad82" />
+  <link rel="stylesheet" href="https://rratic.top/icons.css?h=7dd5ab449fa840fc01e2" />
+  <link rel="stylesheet" href="https://rratic.top/admonition.css?h=78eb69fa9d4a0eea7f15" />
+  <style>:root{--bg: white; --header: #e6f4ff;} :root.dark{--bg: #424242; --header: #333333;}</style>
+  <meta name="theme-color" data-light="#e6f4ff" data-dark="#333333" content="#e6f4ff" />
+  <script src="https://rratic.top/js/zola-theme.min.js?h=3ec183057d71fe947ecd"></script>
+  
+<script src="/scripts/sync_highlight.js"></script>
+</head>
+
+<body class="text-black duration-100 ease-out dark:text-white">
+  <!-- Header -->
+<header class="header fixed top-0 z-40 mx-auto min-h-13 w-full">
+  <div class="mx-auto w-full max-w-4xl p-2.5 lg:flex lg:justify-between">
+    <div class="flex justify-between">
+      <div class="flex items-center min-h-8 overflow-hidden">
+        <a title="转到主页 [Alt + !]" accesskey="!"
+          href="https://rratic.top/"
+          class="text-2xl font-semibold truncate">错行</a>
+        <button type="button" title="切换颜色方案 [Alt + $]" accesskey="$"
+          onclick="window.zolaTheme.color.toggle();"
+          class="btn-dark ml-4 h-6 w-6 shrink-0 cursor-pointer text-[0px]
+            bg-center bg-no-repeat bg-cover [background-image:var(--icons-btn-dark,url(icons/btn-dark.svg))]
+            dark:[background-image:var(--icons-btn-light,url(icons/btn-light.svg))] dark:invert"
+        ></button>
+      </div>
+      <div title="导航 [Alt + `+`]" role="button" accesskey="+" tabindex="0"
+        class="btn-menu relative z-50 flex h-8 w-8 shrink-0 cursor-pointer select-none flex-col items-center justify-center gap-2.5 lg:hidden"
+        onclick="window.zolaTheme.menu.toggleHeader();"
+        onkeydown="(event.keyCode == 13 || event.keyCode == 32) ? event.preventDefault() || window.zolaTheme.menu.toggleHeader() : true;"
+      ></div>
+    </div>
+    <nav class="flex w-full items-center lg:w-auto">
+      
+<menu
+  class="nav-wrapper flex w-full flex-col py-2 lg:w-auto lg:flex-row lg:self-center lg:py-0">
+  <li>
+    <a
+      class="primary-link block py-2 text-center text-lg font-medium lg:px-3 lg:py-0"
+      href="https://rratic.top/archive/"
+    >归档</a>
+  </li>
+  <li>
+    <a
+      class="primary-link block py-2 text-center text-lg font-medium lg:px-3 lg:py-0"
+      href="https://rratic.top/tags/"
+    >标签</a>
+  </li>
+  <li>
+    <a
+      class="primary-link block py-2 text-center text-lg font-medium lg:px-3 lg:py-0"
+      href="https://rratic.top/_meta/friend-links/"
+    >友链</a>
+  </li>
+</menu>
+
+      <!-- header_nav inject -->
+
+    </nav>
+  </div>
+</header>
+
+  <main class="prose prose-neutral dark:prose-invert prose-pre:rounded-lg prose-img:rounded-lg
+    relative mx-auto min-h-[calc(100vh-4rem)] max-w-3xl px-4 pt-28 lg:pt-32 pb-12 wrap-break-word">
+    <!-- body_start inject -->
+
+    
+<article>
+  <!-- page_start inject -->
+
+  <header class="mb-16">
+    <h1 class="my-0! pb-3">单复变（四）：解析延拓与共形映射</h1>
+    <div class="text-sm antialiased opacity-80"><time
+      datetime="2026-12-17T00:00:00+00:00">2026-12-17</time><span
+        class="middot"></span><time
+    datetime="PT0H12M0S">12&nbsp;分钟</time><span
+      class="middot"></span><span>Rratic</span>
+</div>
+  </header>
+  
+  
+<nav class="block-bg prose-a:secondary-link mb-12 rounded-lg p-2 text-lg">
+  <details>
+    <summary class="select-none py-0.5 lg:py-1 pl-3.5" title="[Alt + =]" accesskey="=">
+      <span class="cursor-pointer ml-0.5">目录</span>
+    </summary>
+    <ul class="ps-8">
+      <li class="ps-0.5">
+        <a class="no-underline hover:underline" href="#jie-xi-yan-tuo">解析延拓</a>
+        <ul>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#yan-zhao-dao-lu-de-yan-tuo">沿着道路的延拓</a>
+          </li>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#fan-she-yuan-li">反射原理</a>
+          </li>
+        </ul>
+      </li>
+      <li class="ps-0.5">
+        <a class="no-underline hover:underline" href="#gong-xing-ying-she">共形映射</a>
+        <ul>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#han-shu-kong-jian">函数空间</a>
+          </li>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#jie-xi-han-shu-kong-jian">解析函数空间</a>
+          </li>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#riemann-ying-she-ding-li">Riemann 映射定理</a>
+          </li>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#jie-xi-tong-pei-de-gou-zao">解析同胚的构造</a>
+          </li>
+        </ul>
+      </li>
+      <li class="ps-0.5">
+        <a class="no-underline hover:underline" href="#wu-qiong-cheng-ji">无穷乘积</a>
+        <ul>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#weierstrass-fen-jie-ding-li">Weierstrass 分解定理</a>
+          </li>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#riemann-z-han-shu">Riemann ζ 函数</a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </details>
+</nav>
+  <!-- Content -->
+  <section><h2 id="jie-xi-yan-tuo">解析延拓</h2>
+<p>我们考虑<strong>解析延拓</strong>，即对区域 $D$ 上的解析函数 $f$，将它延拓到某个区域 $\Omega \supset D$ 上。</p>
+<h3 id="yan-zhao-dao-lu-de-yan-tuo">沿着道路的延拓</h3>
+<p>为了方便表述，定义解析元素 $(f, D)$ 是区域 $D$ 与解析函数 $f: D \to \Complex$ 构成的对。用 $[f]_a$ 表示 $f$ 在 $a$ 处的<a href="https://rratic.top/posts/sheaf-theory-1/">芽</a>，对于 $(f, D), (g, B)$，$[f]_a = [g]_a$ 即存在 $a$ 的一个邻域，其中 $f, g$ 恒等。</p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-definition);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/definition.svg)">definition</div>
+    <span><strong>沿着道路的解析延拓</strong></span>
+  </div>
+  <div class="pl-4"><p>路径 $\gamma: [0, 1] \to \Complex$，若对每一 $t \in [0, 1]$ 有解析元素 $(f_t, D_t)$ 满足 $\gamma(t) \in D_t$，且对任意 $t$ 存在 $\delta &gt; 0$ 使得 $|s - t| &lt; \delta$ 时 $\gamma(s) \in D_t$ 且 $[f _s] _{\gamma(s)} = [f _t] _{\gamma(s)}$，则称 $f_1$ 是 $f_0$ 沿着 $\gamma$ 的解析延拓。</p>
+</div>
+</div>
+<p>易见，若 $\gamma$ 是 $a$ 到 $b$ 的道路，$f_0$ 与 $g_0$ 在 $a$ 某个邻域恒等，则其沿着 $\gamma$ 解析延拓得到的 $f_1$ 与 $g_1$ 在 $b$ 某个邻域恒等。</p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-theorem);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/theorem.svg)">theorem</div>
+    <span><strong>单值化定理</strong></span>
+  </div>
+  <div class="pl-4"><p>设解析元素 $(f, D)$，区域 $G \supset D$，若 $f$ 以 $D$ 中点为起点沿着任意 $G$ 中路径存在解析延拓，则对以 $a \in D, b \in G$ 为端点定端同伦的 $\gamma_1, \gamma_2$，$f$ 分别沿两条路径解析延拓的结果在 $b$ 的芽相同。</p>
+</div>
+</div>
+<p>设 $f_0$ 沿着 $\gamma$ 延拓，$R(t)$ 是 $f_t$ 在 $\gamma(t)$ 处幂级数展开的收敛半径，则 $R(t)$ 要么恒为无穷，要么作为 $[0, 1] \to (0, +\infty)$ 函数是连续的。一方面如果在某一点 $R(t) = \infty$，则 $f_t$ 可延拓成整函数，得证；另一方面讨论收敛圆即可得连续。</p>
+<p>对沿从 $a$ 到 $b$ 道路的解析延拓 $(f_t, D_t)$，存在 $\varepsilon &gt; 0$ 使得对从 $a$ 到 $b$、满足 $|\gamma(t) - \sigma(t)| &lt; \varepsilon$ 的道路 $\sigma$，沿 $\sigma$ 的解析延拓 $(g_t, B_t)$ 有 $[f_1] _b = [g_1] _b$. 不妨设 $D_t$ 是半径 $R(t)$ 的圆，取 $\varepsilon &lt; \inf R(t) / 2$，令 $T = \set{t \in [0, 1] | f_t(z) = g_t(z), z \in B_t \cap D_t}$，则有 $t$ 既开又闭且非空。</p>
+<p>对原命题，将同伦写出，讨论易完成证明。其推论是，这个条件下若 $G$ 是单连通区域则可以延拓到 $G$.</p>
+<h3 id="fan-she-yuan-li">反射原理</h3>
+<p>对区域 $\Omega$，记 $\Omega_+ = \Omega \cap \set{z | \operatorname{Im} z &gt; 0}$，$\Omega_0, \Omega_-$ 同理，$\Omega^\ast = \set{\bar z | z \in \Omega}$；记 $\Omega_D$ 是 $\Omega \cap D$，</p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-theorem);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/theorem.svg)">theorem</div>
+    <span><strong>Schwarz 反射原理</strong></span>
+  </div>
+  <div class="pl-4"><p>设区域 $\Omega = \Omega^\ast$，$f: \Omega_+ \cup \Omega_0 \to \Complex$ 连续，且在 $\Omega_+$ 解析，若 $f(\Omega_0) \subseteq \R$，则 $f$ 可被延拓至 $\Omega$.</p>
+</div>
+</div>
+<p>令 $z \in \Omega_-$ 时 $F(z) = \overline{f(\bar z)}$，易见 $F$ 在 $\Omega_-$ 解析，在任一点 $x \in \Omega_0$ 连续。然后使用 Morera 定理即可。</p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-theorem);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/theorem.svg)">theorem</div>
+    <span><strong>定理</strong></span>
+  </div>
+  <div class="pl-4"><p>设 $D = B(a, r)$，$D' = B(b, R)$，区域 $\Omega = \Omega_D^\ast$，设 $f: \Omega_D \cup \Omega_{\partial D} \to \Complex$ 连续，在 $\Omega_D$ 解析，且 $f(\Omega_{\partial D}) \subseteq \partial D'$，若 $b \notin f(\Omega_D)$，则 $f$ 可解析延拓到 $\Omega$，否则可亚纯延拓到 $\Omega$.</p>
+</div>
+</div>
+<h2 id="gong-xing-ying-she">共形映射</h2>
+<p>我们的目标是 Riemann 映射定理，即在共形映射的意义下，$\bar \Complex$ 中单连通区域只有单位圆盘、复平面、扩充复平面三种等价类。</p>
+<p>易见单叶解析函数把单连通区域映到单连通区域。我们这里再说明一下解析同胚是双全纯映射，这是因为，设 $f$ 的逆是 $g$，由于 $f'(z) \neq 0$，有 $g$ 连续并且我们可以作：</p>
+<p>$$
+\begin{split} g'(w_0)
+&amp;= \lim_{w \to w_0} \frac{g(w) - g(w_0)}{w - w_0} \\
+&amp;= \lim_{z \to z_0} \frac{z - z_0}{f(z) - f(z_0)} \\
+&amp;= \frac 1 {f'(z_0)}
+\end{split}
+$$</p>
+<h3 id="han-shu-kong-jian">函数空间</h3>
+<p>我们首先要考虑的是 $C(G, X)$，其中 $G$ 是 $\Complex$ 的区域，$(X, d)$ 是完备度量空间。</p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-theorem);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/theorem.svg)">theorem</div>
+    <span><strong>引理</strong></span>
+  </div>
+  <div class="pl-4"><p>存在一族紧集 $\{K_i\}$，使得：</p>
+<ol>
+<li>$\bigcup_{i=1}^\infty K_i = G$</li>
+<li>$K_n \subseteq \operatorname{int} K_{n+1}$</li>
+<li>若 $K \subseteq G$ 紧，则 $K$ 在某个 $K_n$ 中</li>
+<li>$\hat \Complex \setminus K_n$ 每个连通分支都包含 $\hat \Complex \setminus G$ 某个连通分支</li>
+</ol>
+</div>
+</div>
+<p>我们取下式即可，验证略去。</p>
+<p>$$K_n = \set{z | |z| \leq n} \cap \set{z | d(z, C\setminus G) \geq \frac 1 n}$$</p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-theorem);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/theorem.svg)">theorem</div>
+    <span><strong>$C(G, X)$ 空间</strong></span>
+  </div>
+  <div class="pl-4"><p>如下度量使得 $(C(G, X), \rho)$ 是完备度量空间，其拓扑与 $K_n$ 选取无关。</p>
+<p>$$\rho_n(f, g) = \sup \set{d(f(z), g(z)) | z \in K_n}$$</p>
+<p>$$\rho(f, g) = \sum_{n=1}^{+\infty} \left(\frac 1 2\right)^n \frac{\rho_n(f, g)}{1 + \rho_n(f, g)}$$</p>
+</div>
+</div>
+<p>这个度量的含义是，对 $\varepsilon &gt; 0$，存在 $\delta &gt; 0$ 与 $G$ 的紧子集 $K$，使得 $\sup \set{d(f(z), g(z)) | z \in K} &lt; \delta$ 可推出 $\rho(f, g) &lt; \varepsilon$，反之亦然。故序列 $\{f_n\}$ 收敛到 $f$ 当且仅当其内闭一致收敛。</p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-definition);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/definition.svg)">definition</div>
+    <span><strong>正规</strong></span>
+  </div>
+  <div class="pl-4"><p>定义 $\mathscr F \subseteq C(G, X)$ 正规，如果对其中每个序列 $\{f_n\}$，存在子列收敛到某个 $f \in C(G, X)$.</p>
+</div>
+</div>
+<p>易见 $\mathscr F$ 正规当且仅当它的闭包是紧的。</p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-definition);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/definition.svg)">definition</div>
+    <span><strong>等度连续</strong></span>
+  </div>
+  <div class="pl-4"><p>定义 $\mathscr F \subseteq C(G, X)$ 在点 $z$ 处等度连续，若对任意 $\varepsilon &gt; 0$ 存在 $\delta &gt; 0$ 使得对任意 $|z - z'| &lt; \delta$ 及 $f \in \mathscr F$，有 $|f(z) - f(z')| &lt; \varepsilon$. 在 $E \subseteq G$ 上等度连续即在 $E$ 中取点 $z, z'$ 对应结论。</p>
+</div>
+</div>
+<p>易见，若 $\mathscr F$ 在每点等度连续，则它在所有紧子集上等度连续。</p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-theorem);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/theorem.svg)">theorem</div>
+    <span><strong>Arzola-Ascoli 定理</strong></span>
+  </div>
+  <div class="pl-4"><p>$\mathscr F \subseteq C(G, X)$ 正规当且仅当对任意 $z \in G$，$\set{f(z) | f \in \mathscr F}$ 在 $X$ 中有紧闭包，且在每一点等度连续。</p>
+</div>
+</div>
+<p>证明略。</p>
+<h3 id="jie-xi-han-shu-kong-jian">解析函数空间</h3>
+<p>现在我们特别考虑解析函数。令人欣喜的是我们有：</p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-theorem);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/theorem.svg)">theorem</div>
+    <span><strong>定理</strong></span>
+  </div>
+  <div class="pl-4"><p>$\{f_n\}$ 是解析函数，在 $C(G, \Complex)$ 中收敛到 $f$，则 $f$ 也解析，且 $f_n^{(k)} \to f^{(k)}$.</p>
+</div>
+</div>
+<p>使用 Morera 定理可知 $f$ 解析。对下式使用 Cauchy 估计即有 $f_n^{(k)}$ 的收敛结果：</p>
+<p>$$f_n^{(k)}(z) - f^{(k)}(z) = \frac{k!}{2\pi\mathrm i} \int_\gamma \frac{f_n(w) - f(w)}{(w - z)^{k+1}} \mathrm dz$$</p>
+<p>如果我们记区域 $G$ 上解析函数构成的空间为 $H(G)$，沿用 $C(G, \Complex)$ 的度量，则它也是完备的。</p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-theorem);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/theorem.svg)">theorem</div>
+    <span><strong>Hurwitz 定理</strong></span>
+  </div>
+  <div class="pl-4"><p>设 $H(G)$ 中 ${f_n} \to f$，设 $f$ 不恒为零，某个闭圆盘 $\overline{B(a, R)} \subset G$，$f$ 在其边界非零，则存在 $N$，对 $n &gt; N$，$f$ 与 $f_n$ 在圆盘内部零点数相等。</p>
+</div>
+</div>
+<p>设 $\delta = \inf \set{\vert f(z) \vert | \vert z - a \vert = R} &gt; 0$，则存在 $N$ 使得对应 $f_n$ 在边界上绝对值大于 $\delta/2$，从而 $|f(z) - f_n(z)| \leq |f(z)| + |f_n(z)|$，使用 Rouché 定理得证。</p>
+<p>其推论是，如果 $f_n$ 在 $G$ 上从不消没，则 $f$ 恒为零或者从不消没。</p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-definition);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/definition.svg)">definition</div>
+    <span><strong>局部有界</strong></span>
+  </div>
+  <div class="pl-4"><p>集合 $\mathscr F \subseteq H(G)$ 称为局部有界的，如果对每个点 $a$ 存在常数 $M$ 与 $r &gt; 0$，对 $f \in \mathscr F$ 与 $|z - a| &lt; r$ 有 $|f(z)| \leq M$.</p>
+</div>
+</div>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-theorem);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/theorem.svg)">theorem</div>
+    <span><strong>Montel 定理</strong></span>
+  </div>
+  <div class="pl-4"><p>设 $H(G)$ 中函数族 $\mathscr F$ 是正规的当且仅当它是局部有界的。</p>
+</div>
+</div>
+<p>正规推局部有界反证易得；局部有界推正规使用 Arzola-Ascoli 定理。</p>
+<h3 id="riemann-ying-she-ding-li">Riemann 映射定理</h3>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-theorem);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/theorem.svg)">theorem</div>
+    <span><strong>定理</strong></span>
+  </div>
+  <div class="pl-4"><p>设 $G$ 是单连通区域且不是全平面，则存在解析同胚 $f: G \to \mathrm{ann}(0; 1)$，且在差一个 Möbius 变换意义下唯一。</p>
+</div>
+</div>
+<p>唯一性易见。对于存在性，设 $\mathscr F$ 是满足 $f(a) = 0$ 且 $f'(a) \in \R^+$ 且单且 $|f(z)| &lt; 1$ 的函数构成的集合，易见它非空，故由 Montel 定理知正规。取前述一列含 $a$ 的紧集使得 $\bigcup_{n=1}^\infty K_n = G$，则 $\{f(K_n)\}$ 是一列单位圆盘的紧子集。</p>
+<p>我们将要考虑 $f'(a)$ 最大的函数。本定理唯一用到的单连通区域的性质是恒不为零的函数有平方根。</p>
+<p>通过琐碎的分析知 $\bar{\mathscr F} = \mathscr F \cup \set{\mathbf 0}$，接着考虑连续函数 $\Phi(f) = f'(a)$，由于 $\bar{\mathscr F}$ 是紧的，可以找到这样的 $f$ 且在 $\mathscr F$ 中。</p>
+<p>假设它取不到 $w \in \mathrm{ann}(0; 1)$，则由单连通，存在：</p>
+<p>$$h^2(z) = \frac{f(z) - w}{1 - \bar w f(z)}$$</p>
+<p>那么有满足 $g(a) = 0$，$|g(z)| &lt; 1$ 且单的解析函数：</p>
+<p>$$g(z) = \frac{|h'(a)|}{h'(a)} \frac{h(z) - h(a)}{1 - \overline{h(a)} h(z)}$$</p>
+<p>$$
+\begin{split} g'(a)
+&amp;= \frac{|h'(a)|}{1 - |h(a)|^2} \\
+&amp;= f'(a) \left(\frac{1 + |w|}{2\sqrt{|w|}}\right) \\
+&amp;&gt; f'(a)
+\end{split}
+$$</p>
+<p>这与 $f$ 的选取矛盾，故 $f$ 取遍整个单位圆盘。</p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-question);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/question.svg)">question</div>
+    <span><strong>共形模</strong></span>
+  </div>
+  <div class="pl-4"><p>区域 $\mathrm{ann}(0; r_1, R_1)$ 与 $\mathrm{ann}(0; r_2, R_2)$ 存在共形映射当且仅当 $R_1 / r_1 = R_2 / r_2$.</p>
+</div>
+</div>
+<p>不妨设它们是 $\mathrm{ann}(0; r, 1)$ 与 $\mathrm{ann}(0; s, 1)$，首先易知边界被映到边界，不妨设 $|z| = r \iff |f(z)| = s$，使用圆周形式的 Schwarz 反射原理，即 $J_r(z) = r^2 / \bar z$，</p>
+<p>$$F = J_s \circ f \circ J_r$$</p>
+<p>从而延拓到了 $\mathrm{ann}(0; r^2, 1) \to \mathrm{ann}(0; s^2, 1)$，可以反复进行，得到 $\mathrm{ann}(0; 0, 1) \to \mathrm{ann}(0; 0, 1)$，又 $0$ 是可去奇点，有 $f(0) = 0$，给出的 $B(0, 1) \to B(0, 1)$ 是解析同胚。这只能是旋转，故 $r = s$，原命题得证。</p>
+<h3 id="jie-xi-tong-pei-de-gou-zao">解析同胚的构造</h3>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-question);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/question.svg)">question</div>
+    <span><strong>问题</strong></span>
+  </div>
+  <div class="pl-4"><p>找到一个共形映射 $f: \mathrm{ann}(0; 1) \cap \set{\operatorname{Re} z &gt; 0} \to \mathrm{ann}(0; 1)$.</p>
+</div>
+</div>
+<p>最终会将边界映到边界。考虑使用 Möbius 变换，因为它保持圆（含无穷大圆）。希望将 $\mathrm i$ 与 $-\mathrm i$ 映到 $0, \infty$，考虑 $(z - \mathrm i) / (z + \mathrm i)$，这会映到第三象限的四分之一平面，然后就很好处理了。</p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-question);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/question.svg)">question</div>
+    <span><strong>问题</strong></span>
+  </div>
+  <div class="pl-4"><p>找到一个保角映射 $f: \mathrm{ann}(0; 0, 1) \to \mathrm{ann}(0; 1)$.</p>
+</div>
+</div>
+<p>如果没有 $f'$ 处处非零的要求，取分式线性变换 $(2z + 1) / (z + 2)$ 将 $0$ 处的洞移到 $1/2$，然后平方即可。</p>
+<p>对于本题可以采用的构造是：</p>
+<p>$$f(z) = \frac{2z + 1}{z + 2} \exp \left(-\frac{3(1 + z)}{4(1 - z)}\right)$$</p>
+<p>只有它的满射性非平凡。看成 $\Complex \setminus \set{1, -2}$ 的函数，则 $z = 1$ 是本性奇点，且函数在 $1$ 的充分小去心邻域非零，故由 Picard 大定理，每个非零复数都在任意这样的邻域内被取到无穷多次。且 $|f(z)| &lt; 1$ 当且仅当 $|z| &lt; 1$，故得证。</p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-note);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/note.svg)">note</div>
+    <span><strong>Schwarz–Christoffel 公式</strong></span>
+  </div>
+  <div class="pl-4"><p>设 $f$ 是上半平面到多边形内部的共形映射，其中多边形各顶点 $w_1, \dots, w_n$，对应内角 $\beta_i$，且顶点的原像是有限实数 $x_1 &lt; \cdots &lt; x_n$，则 $f$ 必形如：</p>
+<p>$$f(z) = C \int_{z_0}^z \prod_{i=1}^n (w - x_i)^{\beta_i/\pi - 1} \mathrm dw + C_1$$</p>
+</div>
+</div>
+<p>例如对于正方形，取 $-1, 0, 1, \infty$，有：</p>
+<p>$$f(z) = \mathrm i \int_0^z \frac{\mathrm dz}{\sqrt{w(w - 1)(w + 1)}}$$</p>
+<h2 id="wu-qiong-cheng-ji">无穷乘积</h2>
+<h3 id="weierstrass-fen-jie-ding-li">Weierstrass 分解定理</h3>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-definition);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/definition.svg)">definition</div>
+    <span><strong>无穷乘积</strong></span>
+  </div>
+  <div class="pl-4"><p>在如下极限存在时，定义无穷乘积（有时定义它为零时不算收敛）：</p>
+<p>$$\prod_{k=1}^\infty z_k \coloneqq \lim_{n \to \infty} \prod_{k=1}^n z_k$$</p>
+</div>
+</div>
+<p>在恒有 $\operatorname{Re} z_n &gt; 0$ 时，可见 $\prod_{k=1}^\infty z_k$ 收敛到非零值当且仅当 $\sum_{k=1}^\infty \log z_k$ 收敛。又，在恒有 $\operatorname{Re} z_n &gt; -1$ 时，$\sum_{k=1}^\infty \log (1 + z_k)$ 绝对收敛当且仅当 $\sum_{k=1}^\infty z_k$ 绝对收敛。</p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-definition);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/definition.svg)">definition</div>
+    <span><strong>初等因子</strong></span>
+  </div>
+  <div class="pl-4"><p>一个初等因子是指如下的 $E_p(z)$：</p>
+<p>$$
+\begin{align*}
+E_0(z) &amp;= 1 - z \\
+E_p(z) &amp;= (1 - z) \exp \left(z + \frac{z^2} 2 + \cdots + \frac{z^p} p\right) \ (p \geq 1)
+\end{align*}
+$$</p>
+</div>
+</div>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-theorem);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/theorem.svg)">theorem</div>
+    <span><strong>Weierstrass 分解定理</strong></span>
+  </div>
+  <div class="pl-4"><p>设 $f$ 整函数，非零零点按重数排列为 $\{a_n\}$，在零处零点阶数 $m$，则存在整函数 $g$ 与整数序列 $\{p_n\}$，使得：</p>
+<p>$$f(z) = z^m e^{g(z)} \prod_{n=1}^\infty E_{p_n}\left(\frac z {a_n}\right)$$</p>
+</div>
+</div>
+<p>考虑在 $\sin \pi z$ 上的应用，可以得到：</p>
+<p>$$\sin(\pi z) = \pi z \prod_{n=1}^\infty \left(1 - \frac{z^2}{n^2}\right)$$</p>
+<p>其推论是，对开集 $G$ 上的亚纯函数 $f$，存在解析函数 $g, h$，使得 $f = g/h$.</p>
+<h3 id="riemann-z-han-shu">Riemann ζ 函数</h3>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-definition);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/definition.svg)">definition</div>
+    <span><strong>Γ 函数</strong></span>
+  </div>
+  <div class="pl-4"><p>$\Gamma(z)$ 是 $\Complex$ 上有极点 $z = 0, -1, -2, \dots$ 的亚纯函数，定义为（其中 $\gamma$ 选取使得 $\Gamma(1) = 1$）：</p>
+<p>$$\Gamma(z) = \frac{e^{-\gamma z}} z \prod_{n=1}^\infty \left(1 + \frac z n\right)^{-1} e^{z/n}$$</p>
+</div>
+</div>
+<p>实际上 $\gamma$ 就是 Euler 常数。</p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-definition);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/definition.svg)">definition</div>
+    <span><strong>ζ 函数</strong></span>
+  </div>
+  <div class="pl-4"><p>对于 $\operatorname{Re} z_n &gt; 1$，定义 Riemann $\zeta$ 函数是：</p>
+<p>$$\zeta(z) = \sum_{n=1}^\infty n^{-z}$$</p>
+<p>$\zeta$ 函数定义为平面上的全纯函数，只在 $z = 1$ 处有孤立极点，且 $\mathrm{Res}(\zeta; 1) = 1$，且在 $z \neq 1$ 处满足 Riemann 函数方程。</p>
+</div>
+</div>
+<p>称 $-2, -4, -6, \cdots$ 是 $\zeta$ 的平凡零点。</p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-theorem);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/theorem.svg)">theorem</div>
+    <span><strong>Riemann 定理</strong></span>
+  </div>
+  <div class="pl-4"><p>若 $z$ 是 $\zeta$ 函数的零点，且 $0 \leq \operatorname{Re} z \leq 1$，则有 $\operatorname{Re} z = 1/2$.</p>
+</div>
+</div>
+</section>
+  <hr />
+  
+<footer class="mt-12 flex flex-col" tabindex="-1" accesskey="_">
+  <div class="mb-2 flex flex-wrap">
+    <span class="block-bg mr-1.5 mb-1.5 rounded-lg px-5 py-1.5">分类</span>
+        
+    <a
+      class="block-bg block-hover mr-1.5 mb-1.5 rounded-lg px-5 py-1.5 no-underline"
+      href="https://rratic.top/categories/数学/">数学</a>
+        
+  </div>
+  <div class="mb-2 flex flex-wrap">
+    <span class="block-bg mr-1.5 mb-1.5 rounded-lg px-5 py-1.5">标签</span>
+        
+    <a
+      class="block-bg block-hover mr-1.5 mb-1.5 rounded-lg px-5 py-1.5 no-underline"
+      href="https://rratic.top/tags/分析学/">分析学</a>
+        
+  </div>
+</footer>
+
+  
+<div class="giscus mt-12"></div>
+<script
+  src="https://giscus.app/client.js"
+  data-repo="Rratic/rratic.github.io"
+  data-repo-id="MDEwOlJlcG9zaXRvcnkzMzAxOTc5OTQ="
+  data-category="General"
+  data-category-id="DIC_kwDOE65r6s4CoFkL"
+  data-mapping="og:title"
+  data-strict="1"
+  data-reactions-enabled="1"
+  data-emit-metadata="0"
+  data-input-position="top"
+  data-theme="preferred_color_scheme"
+  data-lang="zh-CN"
+  data-loading="lazy"
+  crossorigin="anonymous"
+  async
+></script>
+
+  <!-- page_end inject -->
+
+</article>
+
+  </main>
+  <footer class="mx-auto flex lg:mt-5 max-w-3xl flex-wrap items-center px-4 py-3 text-sm opacity-60">
+    <div class="mr-auto basis-full lg:basis-1/2">
+      © 2025–2026 Rratic | <a rel="external" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+    </div>
+    <div class="flex basis-full lg:basis-1/2 lg:justify-end">
+      
+  <span class="mr-6 lg:ml-6">
+    <a class="link" href="https://www.getzola.org/" target="_blank">基于 Zola 制作</a>
+  </span>
+  <a class="link" href="https://www.getzola.org/themes/linkita/" target="_blank">&#9998; Linkita</a>
+
+    </div>
+  <!-- footer inject -->
+
+  </footer>
+  
+  <link rel="stylesheet" href="https://rratic.top/katex/katex.min.css?h=00e0b094171b07f58422" />
+  <script defer src="https://rratic.top/katex/katex.min.js?h=fa140498b8cfc8302cbe"></script>
+  <script defer src="https://rratic.top/katex/contrib/auto-render.min.js?h=e5372d199bcdae8b4de7"></script>
+  <script>document.addEventListener("DOMContentLoaded", window.zolaTheme.katex.init);</script>
+  
+
+  
+</body>
+
+</html>

@@ -1,0 +1,325 @@
+<!doctype html>
+<html class="not-ready lg:text-base overflow-y-scroll scroll-pt-14 scheme-light dark:scheme-dark" lang="zh">
+
+<head prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="generator" content="Zola v0.23.6" />
+  <title>机器学习（五）：生成模型与扩散模型 | 错行</title>
+  <meta property="og:site_name" content="错行" />
+  <meta property="og:title" content="机器学习（五）：生成模型与扩散模型" />
+  <meta name="description" content="对应于教师 Lecture Notes 的 Lecture 10, 11" />
+  <meta property="og:description" content="对应于教师 Lecture Notes 的 Lecture 10, 11" />
+  <meta property="og:url" content="https://rratic.top/posts/machine-learning-5/" />
+  <link rel="canonical" href="https://rratic.top/posts/machine-learning-5/" />
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-12-18T00:00:00+00:00" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="msvalidate.01" content="9BE559916FDB06A7A09EA17370F0ED09" />
+<link rel="icon" type="image/svg+xml" href="https://rratic.top/favicon.svg" />
+<link rel="stylesheet" href="https://rratic.top/style/shared.css?h=2dac71ecd418f5165c3d" />
+
+  <link rel="stylesheet" href="https://rratic.top/giallo-light.css?h=396eaa20499714fdb600" media="(prefers-color-scheme: light)" />
+  <link rel="stylesheet" href="https://rratic.top/giallo-dark.css?h=536598ee42e9e9a795bc" media="(prefers-color-scheme: dark)" />
+  <link rel="stylesheet" href="https://rratic.top/main.min.css?h=b541a0c002554175ad82" />
+  <link rel="stylesheet" href="https://rratic.top/icons.css?h=7dd5ab449fa840fc01e2" />
+  <link rel="stylesheet" href="https://rratic.top/admonition.css?h=78eb69fa9d4a0eea7f15" />
+  <style>:root{--bg: white; --header: #e6f4ff;} :root.dark{--bg: #424242; --header: #333333;}</style>
+  <meta name="theme-color" data-light="#e6f4ff" data-dark="#333333" content="#e6f4ff" />
+  <script src="https://rratic.top/js/zola-theme.min.js?h=3ec183057d71fe947ecd"></script>
+  
+<script src="/scripts/sync_highlight.js"></script>
+</head>
+
+<body class="text-black duration-100 ease-out dark:text-white">
+  <!-- Header -->
+<header class="header fixed top-0 z-40 mx-auto min-h-13 w-full">
+  <div class="mx-auto w-full max-w-4xl p-2.5 lg:flex lg:justify-between">
+    <div class="flex justify-between">
+      <div class="flex items-center min-h-8 overflow-hidden">
+        <a title="转到主页 [Alt + !]" accesskey="!"
+          href="https://rratic.top/"
+          class="text-2xl font-semibold truncate">错行</a>
+        <button type="button" title="切换颜色方案 [Alt + $]" accesskey="$"
+          onclick="window.zolaTheme.color.toggle();"
+          class="btn-dark ml-4 h-6 w-6 shrink-0 cursor-pointer text-[0px]
+            bg-center bg-no-repeat bg-cover [background-image:var(--icons-btn-dark,url(icons/btn-dark.svg))]
+            dark:[background-image:var(--icons-btn-light,url(icons/btn-light.svg))] dark:invert"
+        ></button>
+      </div>
+      <div title="导航 [Alt + `+`]" role="button" accesskey="+" tabindex="0"
+        class="btn-menu relative z-50 flex h-8 w-8 shrink-0 cursor-pointer select-none flex-col items-center justify-center gap-2.5 lg:hidden"
+        onclick="window.zolaTheme.menu.toggleHeader();"
+        onkeydown="(event.keyCode == 13 || event.keyCode == 32) ? event.preventDefault() || window.zolaTheme.menu.toggleHeader() : true;"
+      ></div>
+    </div>
+    <nav class="flex w-full items-center lg:w-auto">
+      
+<menu
+  class="nav-wrapper flex w-full flex-col py-2 lg:w-auto lg:flex-row lg:self-center lg:py-0">
+  <li>
+    <a
+      class="primary-link block py-2 text-center text-lg font-medium lg:px-3 lg:py-0"
+      href="https://rratic.top/archive/"
+    >归档</a>
+  </li>
+  <li>
+    <a
+      class="primary-link block py-2 text-center text-lg font-medium lg:px-3 lg:py-0"
+      href="https://rratic.top/tags/"
+    >标签</a>
+  </li>
+  <li>
+    <a
+      class="primary-link block py-2 text-center text-lg font-medium lg:px-3 lg:py-0"
+      href="https://rratic.top/_meta/friend-links/"
+    >友链</a>
+  </li>
+</menu>
+
+      <!-- header_nav inject -->
+
+    </nav>
+  </div>
+</header>
+
+  <main class="prose prose-neutral dark:prose-invert prose-pre:rounded-lg prose-img:rounded-lg
+    relative mx-auto min-h-[calc(100vh-4rem)] max-w-3xl px-4 pt-28 lg:pt-32 pb-12 wrap-break-word">
+    <!-- body_start inject -->
+
+    
+<article>
+  <!-- page_start inject -->
+
+  <header class="mb-16">
+    <h1 class="my-0! pb-3">机器学习（五）：生成模型与扩散模型</h1>
+    <div class="text-sm antialiased opacity-80"><time
+      datetime="2026-12-18T00:00:00+00:00">2026-12-18</time><span
+        class="middot"></span><time
+    datetime="PT0H8M0S">8&nbsp;分钟</time><span
+      class="middot"></span><span>Rratic</span>
+</div>
+  </header>
+  
+  
+<nav class="block-bg prose-a:secondary-link mb-12 rounded-lg p-2 text-lg">
+  <details>
+    <summary class="select-none py-0.5 lg:py-1 pl-3.5" title="[Alt + =]" accesskey="=">
+      <span class="cursor-pointer ml-0.5">目录</span>
+    </summary>
+    <ul class="ps-8">
+      <li class="ps-0.5">
+        <a class="no-underline hover:underline" href="#sheng-cheng-mo-xing">生成模型</a>
+        <ul>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#ji-yu-neng-liang-de-mo-xing">基于能量的模型</a>
+          </li>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#ji-yu-bian-huan-de-mo-xing">基于变换的模型</a>
+          </li>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#ji-yu-liu-de-mo-xing">基于流的模型</a>
+          </li>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#sun-shi-han-shu-de-xuan-ze">损失函数的选择</a>
+          </li>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#sheng-cheng-dui-kang-wang-luo">生成对抗网络</a>
+          </li>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#sheng-cheng-mo-xing-de-ping-gu">生成模型的评估</a>
+          </li>
+        </ul>
+      </li>
+      <li class="ps-0.5">
+        <a class="no-underline hover:underline" href="#kuo-san-mo-xing">扩散模型</a>
+        <ul>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#kuo-san-guo-cheng">扩散过程</a>
+          </li>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#kuo-san-mo-xing-1">扩散模型</a>
+          </li>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#de-fen-pi-pei">得分匹配</a>
+          </li>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#ke-kong-sheng-cheng">可控生成</a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </details>
+</nav>
+  <!-- Content -->
+  <section><p>对应于<a rel="external" href="https://leiwu0.github.io/courses/mi2ml/index.html">教师 Lecture Notes</a> 的 Lecture 10, 11.</p>
+<span id="continue-reading"></span><h2 id="sheng-cheng-mo-xing">生成模型</h2>
+<p>分布学习（Distribution Learning）的一般目标是，对 $\{x_i\}_{i=1}^n \sim \rho^\ast$，从中学习一个好的近似，一种基础任务是密度估计，我们之前在<a href="https://rratic.top/posts/machine-learning-2/">无监督学习</a>中讨论过，另一种就是生成模型。</p>
+<h3 id="ji-yu-neng-liang-de-mo-xing">基于能量的模型</h3>
+<p>Energy-based Model 的密度表达方式是，设 $V_\theta: \mathcal X \to \R$ 是带参数的潜在能量函数，取相应的 Gibbs 分布：</p>
+<p>$$p_\theta(x) = \frac{e^{-V_\theta(x)}}{Z_\theta \coloneqq \int e^{-V_\theta(x)} \mathrm dx}$$</p>
+<p>这样一来，学习分布的问题转化成了学习能量函数的问题。可以使用 Markov Chain Monte Carlo (MCMC) 方法从 $p_\theta$ 采样，但这在高维时可能非常慢。</p>
+<h3 id="ji-yu-bian-huan-de-mo-xing">基于变换的模型</h3>
+<p>设 $Q$ 是某个简单分布（如 $Q = \mathcal N(0, I_D)$ 或 $\mathrm{Unit}([0, 1]^D)$），$Z \sim Q$，设某个变换 $G: \R^D \to \R^d$，那么用它生成某个 push-forward 分布 $P$：</p>
+<p>$$P = \mathrm{Law}(X), \quad X = G_\theta(Z)$$</p>
+<p>学习分布的问题转化成了学习变换 $G$ 的问题，我们可以用神经网络来参数化它。</p>
+<p>我们可能选取 $D \ll d$，此时 $P$ 是退化的，也就是集中在一个 $D$ 维子流形上：</p>
+<p>$$\mathrm{Supp}(P) = \mathrm{Range}(G)$$</p>
+<p>如果 $d = D$，那么 $X$ 的密度函数是：</p>
+<p>$$P(x) = Q(G^{-1}(x)) |\det (\nabla G^{-1}(x))|$$</p>
+<p>这是因为我们可以选取一个测试函数 $h$，然后推导：</p>
+<p>$$
+\begin{split} \int h(x) P(x) \mathrm dx
+&amp;= \int h(G(z)) Q(z) \mathrm dz \\
+&amp;= \int h(y) Q(G^{-1}(y)) \frac{\mathrm dz}{\mathrm dy} \mathrm dy \\
+&amp;= \int h(y) Q(G^{-1}(y)) |\det (\nabla G^{-1}(y))| \mathrm dy
+\end{split}
+$$</p>
+<h3 id="ji-yu-liu-de-mo-xing">基于流的模型</h3>
+<p>我们希望构造出来的 $G$ 使得 $G^{-1}(x)$ 与 $\nabla G^{-1}(x)$ 能被高效计算。Flow-based Model 将 $G_\theta: \R^d \to \R^d$ 构造为：</p>
+<p>$$G_\theta = f_{w_k} \circ \cdots \circ f_{w_1}$$</p>
+<p>$$\log |\det \nabla_z G_\theta(z)| = \sum_{t=0}^{L-1} \log |\nabla f_{w_t}(z_{t-1})|$$</p>
+<p>我们希望降低 $|\det \nabla f_w|$ 的计算成本，产生了许多变体，如 Normalizing flow、NICE、Real-NVP、Masked autogressive flow、Inverse autogressive flow、Continuous normalizing flow 等，如 NICE 与 Real-NVP 将 $\nabla f_w$ 变成下三角阵，这里略去。</p>
+<h3 id="sun-shi-han-shu-de-xuan-ze">损失函数的选择</h3>
+<p>我们希望用一个函数 $L(P, P^\ast)$ 衡量两个分布的区别，并期望 $\min_\theta L(P_\theta, P^\ast)$，但我们只能做的是：</p>
+<p>$$
+\min_\theta L(P_\theta, \hat P_n) + \lambda_n R(\theta) \\
+\hat P_n(x) = \frac 1 n \sum_{i=1}^n \delta(x - x_i)
+$$</p>
+<p>$L$ 的选取是非常非平凡的。朴素的想法是用 $L^p$ 距离，但我们只有样本 $x_1, \dots, x_n$，无法进行：</p>
+<p>$$\int |P_\theta(x) - \hat P_n(x)|^p \mathrm dx$$</p>
+<p>在 $P_\theta$ 有密度函数时，Strong Form 等价于最大化似然，是：</p>
+<p>$$
+\begin{split} \mathrm{KL}(\hat P_n || P_\theta)
+&amp;= \int \log \frac{\hat P_n(x)}{P_\theta(x)} \mathrm d\hat P_n(x) \\
+&amp;= C - \mathbb E_{\hat P_n(x)} [\log P_\theta(x)] \\
+&amp;= C - \frac 1 n \sum_{i=1}^n \log P_\theta(x_i)
+\end{split}
+$$</p>
+<p>Weak Form 是准备一组测试函数的集合 $\mathcal F$，计算：</p>
+<p>$$L(P, P') = \sup_{f \in \mathcal F} (\mathbb E_P[f] - \mathbb E_{P'}[f])$$</p>
+<p>$\mathcal F$ 有许多选择，如：</p>
+<ul>
+<li>$\set{x, x^2, x^3, \dots}$</li>
+<li>$\set{\lVert f \rVert_{L^\infty} \leq 1}$</li>
+<li>$\set{\lVert f \rVert_{\mathrm{Lip}} \leq 1}$</li>
+<li>再生 Hilbert 空间中的单位球</li>
+<li>有特定约束的神经网络</li>
+</ul>
+<p>损失函数的选择与模型基于能量/变换的选择的不同组合可以导出不同的模型。</p>
+<h3 id="sheng-cheng-dui-kang-wang-luo">生成对抗网络</h3>
+<p>Generative Adversarial Network (GAN) 使用弱形式的 Jensen-Shannon 散度（对称化的 KL 散度）：</p>
+<p>$$
+\begin{split} \mathrm{JS}(P, P')
+&amp;= \frac 1 2 D_{\mathrm{KL}}\left(P || \frac{P + P'} 2\right) + \frac 1 2 D_{\mathrm{KL}}\left(P' || \frac{P + P'} 2\right) \\
+&amp;= \sup_q (\mathbb E_P[\log q(x)] + \mathbb E_{P'}[\log q(x)])
+\end{split}
+$$</p>
+<p>其中的 $q$ 是 $\R^d \to [0, 1]$ 的可测函数。将它重命名成 $D$，使用神经网络，我们建立的是：</p>
+<p>$$L(P, P') = \sup_D (\mathbb E_P[\log (1 - D(x))] + \mathbb E_{P'}[\log D(x)])$$</p>
+<p>考虑生成模型 $P = G\#Q$，那么就变成了最小化最大值问题。GAN 的动机是，假设有 Discriminator 与 Generator 两者之间的博弈，前者区分虚假与真实信息，后者生成与真实数据无法区分的数据。</p>
+<h3 id="sheng-cheng-mo-xing-de-ping-gu">生成模型的评估</h3>
+<p>生成模型的评估是比较困难的。人类评估、Wasserstein $W_2$ metric、Frechet inception distance 等是弱的度量；对数似然、Inception score 是强的度量。</p>
+<h2 id="kuo-san-mo-xing">扩散模型</h2>
+<h3 id="kuo-san-guo-cheng">扩散过程</h3>
+<p>物理上，墨水在水中扩散，是因为墨水分子与水分子不断碰撞，可以建模为：</p>
+<p>$$
+\xi_k \stackrel{\text{iid}} \sim \mathcal N(0, 1) \\
+x_{k+1} = x_k + \sqrt \eta \xi_k
+$$</p>
+<p>连续化之后 $X_t \sim \mathcal N(X_0, t)$，我们称 $B_t \coloneqq X_t - X_0$ 是 Brownian 运动，其满足（第二个性质是 Einstein 最先推导出的）：</p>
+<p>$$\mathbb E[B_t] = 0, \quad \mathbb E[B_t^2] = t$$</p>
+<p>其中可以注意到，扩散是无记忆的；如果墨水分子较大，可能成为 subdiffusion，右侧变为 $t^{0.3}$ 等值。</p>
+<p>可以添加一个外场 $f(x, t)$，得到的一般的扩散过程是：</p>
+<p>$$x_{t + \eta} - x_t = \underbrace{f(x_t, t) \eta} _{\text{drift}} + \underbrace{\sigma(x_t, t) \sqrt \eta \xi_t} _{\text{diffusion}}$$</p>
+<p>令 $\eta \to 0$，得到对应的随机微分方程：</p>
+<p>$$\mathrm dx_t = f(x_t, t) \mathrm dt + \sigma(x_t, t) \mathrm dB_t$$</p>
+<p>关于 Langevin dynamics 等略去。</p>
+<h3 id="kuo-san-mo-xing-1">扩散模型</h3>
+<p>在扩散模型中，我们逐渐给数据样本注入噪声，直到它成为完全的 Gauss 噪声，这是前向的过程。而后模型学习一个（概率的）反向过程，将噪声还原成数据样本。</p>
+<p>相较 GAN、flow、VAE，扩散模型中有已知的前向噪声过程，从而提供了有信息的中间层。那么核心的问题是如何设计合适的前向扩散过程及如何充分应用这个前向扩散来有效学习反向过程。</p>
+<p>Denoising Diffusion Probabilistic Models (DDPM) 选择了保持方差的前向扩散过程：</p>
+<p>$$x_{k+1} = \sqrt{1 - \beta_k} x_k + \sqrt{\beta_k} \xi_k$$</p>
+<h3 id="de-fen-pi-pei">得分匹配</h3>
+<p>反向 SDE 的关键量是得分函数 $\nabla_x \log p(\cdot, \cdot): \R^d \to [0, T] \to \R^d$，使用神经网络 $s_\theta$ 去建模，我们的训练目标是：</p>
+<p>$$
+L_t(\theta) = \mathbb E_{x \sim p_t} [\lVert s_\theta(x, t) - \nabla_x \log p(x, t) \rVert^2] \\
+\min_\theta L(\theta) \coloneqq \mathbb E_{t \sim \pi} [L_t(\theta)]
+$$</p>
+<p>可以使用 log-derivative trick 将式子展开成：</p>
+<p>$$
+\begin{split} L_t(\theta)
+&amp;= \mathbb E_{x \sim p_t} [\lVert s_\theta(x, t) - \nabla_x \log p(x, t) \rVert^2] \\
+&amp;= \mathbb E_{p_t} \lVert s_\theta(x, t) \rVert^2 + \mathbb E_{p_t} \lVert \nabla_x \log p(x, t) \rVert^2 - 2\mathbb E_{p_t} \braket{s_\theta(x, t), \nabla_x \log p(x, t)} \\
+&amp;= \mathbb E_{p_t} \lVert s_\theta(x, t) \rVert^2 + \mathbb E_{p_t} \lVert \nabla_x \log p(x, t) \rVert^2 + 2\mathbb E_{p_t} [\nabla_x \cdot s_\theta(x, t)]
+\end{split}
+$$</p>
+<h3 id="ke-kong-sheng-cheng">可控生成</h3>
+<p>可控生成可以建模为从 $p(x|y)$ 中采样，其中 $y$ 表示控制因子。Bayes 公式对应给出：</p>
+<p>$$\nabla_x \log p(x|y) = \nabla_x \log P(y|x) + \nabla_x \log P(x)$$</p>
+</section>
+  <hr />
+  
+<footer class="mt-12 flex flex-col" tabindex="-1" accesskey="_">
+  <div class="mb-2 flex flex-wrap">
+    <span class="block-bg mr-1.5 mb-1.5 rounded-lg px-5 py-1.5">分类</span>
+        
+    <a
+      class="block-bg block-hover mr-1.5 mb-1.5 rounded-lg px-5 py-1.5 no-underline"
+      href="https://rratic.top/categories/计算机/">计算机</a>
+        
+  </div>
+</footer>
+
+  
+<div class="giscus mt-12"></div>
+<script
+  src="https://giscus.app/client.js"
+  data-repo="Rratic/rratic.github.io"
+  data-repo-id="MDEwOlJlcG9zaXRvcnkzMzAxOTc5OTQ="
+  data-category="General"
+  data-category-id="DIC_kwDOE65r6s4CoFkL"
+  data-mapping="og:title"
+  data-strict="1"
+  data-reactions-enabled="1"
+  data-emit-metadata="0"
+  data-input-position="top"
+  data-theme="preferred_color_scheme"
+  data-lang="zh-CN"
+  data-loading="lazy"
+  crossorigin="anonymous"
+  async
+></script>
+
+  <!-- page_end inject -->
+
+</article>
+
+  </main>
+  <footer class="mx-auto flex lg:mt-5 max-w-3xl flex-wrap items-center px-4 py-3 text-sm opacity-60">
+    <div class="mr-auto basis-full lg:basis-1/2">
+      © 2025–2026 Rratic | <a rel="external" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+    </div>
+    <div class="flex basis-full lg:basis-1/2 lg:justify-end">
+      
+  <span class="mr-6 lg:ml-6">
+    <a class="link" href="https://www.getzola.org/" target="_blank">基于 Zola 制作</a>
+  </span>
+  <a class="link" href="https://www.getzola.org/themes/linkita/" target="_blank">&#9998; Linkita</a>
+
+    </div>
+  <!-- footer inject -->
+
+  </footer>
+  
+  <link rel="stylesheet" href="https://rratic.top/katex/katex.min.css?h=00e0b094171b07f58422" />
+  <script defer src="https://rratic.top/katex/katex.min.js?h=fa140498b8cfc8302cbe"></script>
+  <script defer src="https://rratic.top/katex/contrib/auto-render.min.js?h=e5372d199bcdae8b4de7"></script>
+  <script>document.addEventListener("DOMContentLoaded", window.zolaTheme.katex.init);</script>
+  
+
+  
+</body>
+
+</html>

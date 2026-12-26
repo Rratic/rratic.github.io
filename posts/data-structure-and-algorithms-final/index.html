@@ -1,0 +1,394 @@
+<!doctype html>
+<html class="not-ready lg:text-base overflow-y-scroll scroll-pt-14 scheme-light dark:scheme-dark" lang="zh">
+
+<head prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="generator" content="Zola v0.23.6" />
+  <title>《数据结构与算法》期末复习笔记 | 错行</title>
+  <meta property="og:site_name" content="错行" />
+  <meta property="og:title" content="《数据结构与算法》期末复习笔记" />
+  <meta property="og:url" content="https://rratic.top/posts/data-structure-and-algorithms-final/" />
+  <link rel="canonical" href="https://rratic.top/posts/data-structure-and-algorithms-final/" />
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-12-22T00:00:00+00:00" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="msvalidate.01" content="9BE559916FDB06A7A09EA17370F0ED09" />
+<link rel="icon" type="image/svg+xml" href="https://rratic.top/favicon.svg" />
+<link rel="stylesheet" href="https://rratic.top/style/shared.css?h=2dac71ecd418f5165c3d" />
+
+  <link rel="stylesheet" href="https://rratic.top/giallo-light.css?h=396eaa20499714fdb600" media="(prefers-color-scheme: light)" />
+  <link rel="stylesheet" href="https://rratic.top/giallo-dark.css?h=536598ee42e9e9a795bc" media="(prefers-color-scheme: dark)" />
+  <link rel="stylesheet" href="https://rratic.top/main.min.css?h=b541a0c002554175ad82" />
+  <link rel="stylesheet" href="https://rratic.top/icons.css?h=7dd5ab449fa840fc01e2" />
+  <link rel="stylesheet" href="https://rratic.top/admonition.css?h=78eb69fa9d4a0eea7f15" />
+  <style>:root{--bg: white; --header: #e6f4ff;} :root.dark{--bg: #424242; --header: #333333;}</style>
+  <meta name="theme-color" data-light="#e6f4ff" data-dark="#333333" content="#e6f4ff" />
+  <script src="https://rratic.top/js/zola-theme.min.js?h=3ec183057d71fe947ecd"></script>
+  
+<script src="/scripts/sync_highlight.js"></script>
+<script src="/scripts/tikzcd.js"></script>
+</head>
+
+<body class="text-black duration-100 ease-out dark:text-white">
+  <!-- Header -->
+<header class="header fixed top-0 z-40 mx-auto min-h-13 w-full">
+  <div class="mx-auto w-full max-w-4xl p-2.5 lg:flex lg:justify-between">
+    <div class="flex justify-between">
+      <div class="flex items-center min-h-8 overflow-hidden">
+        <a title="转到主页 [Alt + !]" accesskey="!"
+          href="https://rratic.top/"
+          class="text-2xl font-semibold truncate">错行</a>
+        <button type="button" title="切换颜色方案 [Alt + $]" accesskey="$"
+          onclick="window.zolaTheme.color.toggle();"
+          class="btn-dark ml-4 h-6 w-6 shrink-0 cursor-pointer text-[0px]
+            bg-center bg-no-repeat bg-cover [background-image:var(--icons-btn-dark,url(icons/btn-dark.svg))]
+            dark:[background-image:var(--icons-btn-light,url(icons/btn-light.svg))] dark:invert"
+        ></button>
+      </div>
+      <div title="导航 [Alt + `+`]" role="button" accesskey="+" tabindex="0"
+        class="btn-menu relative z-50 flex h-8 w-8 shrink-0 cursor-pointer select-none flex-col items-center justify-center gap-2.5 lg:hidden"
+        onclick="window.zolaTheme.menu.toggleHeader();"
+        onkeydown="(event.keyCode == 13 || event.keyCode == 32) ? event.preventDefault() || window.zolaTheme.menu.toggleHeader() : true;"
+      ></div>
+    </div>
+    <nav class="flex w-full items-center lg:w-auto">
+      
+<menu
+  class="nav-wrapper flex w-full flex-col py-2 lg:w-auto lg:flex-row lg:self-center lg:py-0">
+  <li>
+    <a
+      class="primary-link block py-2 text-center text-lg font-medium lg:px-3 lg:py-0"
+      href="https://rratic.top/archive/"
+    >归档</a>
+  </li>
+  <li>
+    <a
+      class="primary-link block py-2 text-center text-lg font-medium lg:px-3 lg:py-0"
+      href="https://rratic.top/tags/"
+    >标签</a>
+  </li>
+  <li>
+    <a
+      class="primary-link block py-2 text-center text-lg font-medium lg:px-3 lg:py-0"
+      href="https://rratic.top/_meta/friend-links/"
+    >友链</a>
+  </li>
+</menu>
+
+      <!-- header_nav inject -->
+
+    </nav>
+  </div>
+</header>
+
+  <main class="prose prose-neutral dark:prose-invert prose-pre:rounded-lg prose-img:rounded-lg
+    relative mx-auto min-h-[calc(100vh-4rem)] max-w-3xl px-4 pt-28 lg:pt-32 pb-12 wrap-break-word">
+    <!-- body_start inject -->
+
+    
+<article>
+  <!-- page_start inject -->
+
+  <header class="mb-16">
+    <h1 class="my-0! pb-3">《数据结构与算法》期末复习笔记</h1>
+    <div class="text-sm antialiased opacity-80"><time
+      datetime="2026-12-22T00:00:00+00:00">2026-12-22</time><span
+        class="middot"></span><time
+    datetime="PT0H9M0S">9&nbsp;分钟</time><span
+      class="middot"></span><span>Rratic</span>
+</div>
+  </header>
+  
+  
+<nav class="block-bg prose-a:secondary-link mb-12 rounded-lg p-2 text-lg">
+  <details>
+    <summary class="select-none py-0.5 lg:py-1 pl-3.5" title="[Alt + =]" accesskey="=">
+      <span class="cursor-pointer ml-0.5">目录</span>
+    </summary>
+    <ul class="ps-8">
+      <li class="ps-0.5">
+        <a class="no-underline hover:underline" href="#tu">图</a>
+        <ul>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#cun-chu-jie-gou">存储结构</a>
+          </li>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#bian-li">遍历</a>
+          </li>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#zui-duan-lu-jing">最短路径</a>
+          </li>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#zui-xiao-sheng-cheng-shu">最小生成树</a>
+          </li>
+        </ul>
+      </li>
+      <li class="ps-0.5">
+        <a class="no-underline hover:underline" href="#nei-pai-xu">内排序</a>
+      </li>
+      <li class="ps-0.5">
+        <a class="no-underline hover:underline" href="#wai-pai-xu">外排序</a>
+      </li>
+      <li class="ps-0.5">
+        <a class="no-underline hover:underline" href="#jian-suo">检索</a>
+      </li>
+      <li class="ps-0.5">
+        <a class="no-underline hover:underline" href="#suo-yin">索引</a>
+        <ul>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#xian-xing-suo-yin">线性索引</a>
+          </li>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#dao-pai-suo-yin">倒排索引</a>
+          </li>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#dong-tai-suo-yin">动态索引</a>
+          </li>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#wei-suo-yin-ji-shu">位索引技术</a>
+          </li>
+        </ul>
+      </li>
+      <li class="ps-0.5">
+        <a class="no-underline hover:underline" href="#gao-ji-shu-ju-jie-gou">高级数据结构</a>
+        <ul>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#yan-yi-biao">广义表</a>
+          </li>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#gai-jin-de-er-cha-sou-suo-shu">改进的二叉搜索树</a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </details>
+</nav>
+  <!-- Content -->
+  <section><h2 id="tu">图</h2>
+<p>极大的连通子图称为<strong>连通分量</strong>，在有向图中，若任意两点都存在两个方向的有向路径，称为强连通；只要求存在某个方向的有向路径时，称为弱连通。</p>
+<h3 id="cun-chu-jie-gou">存储结构</h3>
+<p>邻接矩阵是 $|V| \times |V|$ 的二维数组，保存对应的有向边的权值；邻接表是每个顶点存一张出边表。</p>
+<p>十字链表即同时组织邻接表与逆邻接表：</p>
+<pre class="giallo z-l-code z-d-code" ><code data-lang="cpp"><span class="giallo-l"><span class="z-l-17 z-d-10">struct</span><span class="z-l-1 z-d-7"> ArcBox</span><span> {</span></span>
+<span class="giallo-l"><span class="z-l-1 z-d-7">    std</span><span class="z-l-6">::</span><span class="z-l-17 z-d-10">size_t</span><span> tailvex</span><span class="z-l-6">;</span><span class="z-l-10 z-l-i z-d-3"> //</span><span class="z-l-10 z-l-i z-d-3"> 弧尾 u</span></span>
+<span class="giallo-l"><span class="z-l-1 z-d-7">    std</span><span class="z-l-6">::</span><span class="z-l-17 z-d-10">size_t</span><span> headvex</span><span class="z-l-6">;</span><span class="z-l-10 z-l-i z-d-3"> //</span><span class="z-l-10 z-l-i z-d-3"> 弧头 v</span></span>
+<span class="giallo-l"><span class="z-l-1 z-d-7">    ArcBox</span><span class="z-l-17 z-d-10">*</span><span> tailnextarc</span><span class="z-l-6">;</span><span class="z-l-10 z-l-i z-d-3"> //</span><span class="z-l-10 z-l-i z-d-3"> 下一条同尾弧</span></span>
+<span class="giallo-l"><span class="z-l-1 z-d-7">    ArcBox</span><span class="z-l-17 z-d-10">*</span><span> headnextarc</span><span class="z-l-6">;</span><span class="z-l-10 z-l-i z-d-3"> //</span><span class="z-l-10 z-l-i z-d-3"> 下一条同头弧</span></span>
+<span class="giallo-l"><span class="z-l-17 z-d-10">    int</span><span> info</span><span class="z-l-6">;</span><span class="z-l-10 z-l-i z-d-3">            //</span><span class="z-l-10 z-l-i z-d-3"> 权值</span></span>
+<span class="giallo-l"><span>}</span><span class="z-l-6">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-l-17 z-d-10">struct</span><span class="z-l-1 z-d-7"> VexNode</span><span> {</span></span>
+<span class="giallo-l"><span class="z-l-1 z-d-7">    ArcBox</span><span class="z-l-17 z-d-10">*</span><span> firstin</span><span class="z-l-16 z-d-10"> =</span><span class="z-l-9 z-d-4"> nullptr</span><span class="z-l-6">;</span><span class="z-l-10 z-l-i z-d-3">  //</span><span class="z-l-10 z-l-i z-d-3"> 第一条指向本顶点的弧</span></span>
+<span class="giallo-l"><span class="z-l-1 z-d-7">    ArcBox</span><span class="z-l-17 z-d-10">*</span><span> firstout</span><span class="z-l-16 z-d-10"> =</span><span class="z-l-9 z-d-4"> nullptr</span><span class="z-l-6">;</span><span class="z-l-10 z-l-i z-d-3"> //</span><span class="z-l-10 z-l-i z-d-3"> 第一条从本顶点出发的弧</span></span>
+<span class="giallo-l"><span>}</span><span class="z-l-6">;</span></span></code></pre><h3 id="bian-li">遍历</h3>
+<p>深度优先搜索是：记录已访问过的节点；递归地遍历一个节点连边的所有节点。广度优先搜索使用队列，同理。</p>
+<p>对于有向无环图，我们定义<strong>拓扑序列</strong>：如果存在 $v_i$ 到 $v_j$ 的箭头，则序列中 $v_i$ 在 $v_j$ 之前。拓扑排序的方法是：重复进行 ① 选出一个入度为 0 的顶点并输出； ② 删除图中该顶点和所有以它为起点的边。如果结束时还有顶点没有输出，说明有向图有环。</p>
+<h3 id="zui-duan-lu-jing">最短路径</h3>
+<p>单源最短路径问题是指，给定源 $s$，找到到所有其它各顶点的最短路径。Dijkstra 算法维护一个已经确定最短距离的集合 $S$，及中间只经过 $S$ 的路径（“特殊路径”）中的最短路径长度。最开始 $S$ 只含有 $s$，经过 $S$ 的路径只有连的边，之后每次从 $V - S$ 中取出一个最短特殊路径长度最小的顶点，将它加入 $S$，然后更新。如果使用数组维护最短特殊路径长度，则时间复杂度 $O((|V| + |E|) \log |E|)$；使用最小堆则时间复杂度 $O(|V|^2)$.</p>
+<p>另一个问题是所有顶点对之间的最短路径问题。Floyd 算法迭代地得到 $\mathrm{adj} _{i,j}^{(k)}$ 是从 $v _i$ 到 $v _j$，中间只经过 $v _0, \dots, v _{k-1}$ 的最短路径长度。时间复杂度 $O(n^3)$：</p>
+<p>$$\mathrm{adj} _{i,j}^{(k)} = \min \set{\mathrm{adj} _{i,j}^{(k-1)}, \mathrm{adj} _{i,k-1}^{(k-1)} + \mathrm{adj} _{k-1,j}^{(k-1)}}$$</p>
+<h3 id="zui-xiao-sheng-cheng-shu">最小生成树</h3>
+<p>最小生成树是指连接 $G$ 的所有顶点的树，且权值总和最小。</p>
+<p>Prim 算法维护一个顶点集 $U$ 和最小生成树的边集 $T$，初始时任取一个顶点，$U = \set{u_0}$，然后每次找 $(u, v) \in U \times (V - U)$ 权值最小，将这条边加入 $T$，然后将 $v$ 加入 $U$，时间复杂度 $O(|V|^2)$.</p>
+<p>Kruskal 算法是，将初始图看成 $|V|$ 个独立的连通分量，每次选取权值最小的不会产生环的边（这可以用并查集维护），时间复杂度 $O(|E| \log |E|)$.</p>
+<h2 id="nei-pai-xu">内排序</h2>
+<p><strong>内排序</strong>即排序过程中所有的记录都可以直接存放在内存中的排序。如果存在多个具有相同排序码的记录，经过排序后这些记录的相对次序仍然保持不变，称这样的排序算法是稳定的。</p>
+<p>插入排序略去，其主要时间消耗在于移动数据。不稳定的 Shell 排序先选择一个增量序列（从大到小的整数序列、最后一个增量是 1），对于某个增量 <code>gap</code>，将列表分成 <code>gap</code> 个子序列，每个子序列由间隔为 <code>gap</code> 的元素组成，分别对每个子序列插入排序；一直到增量 1 时对整个列表进行一次插入排序。对增量序列：Hibbard 序列 $\set{2^k - 1}$ 的最坏时间复杂度 $O(n^{3/2})$，Sedgewick 序列等更好但较复杂。</p>
+<p>选择排序略去，其主要时间消耗在于没有利用之前的比较信息。不稳定的堆排序利用最大堆，时间复杂度 $O(n \log n)$.</p>
+<p>冒泡排序略去。不稳定的快速排序是：从序列中选定一个值 $k$ 作为轴值（pivot），然后把小于 $k$ 的放在它左边，大于 $k$ 的放在它右边（维护下标 $l, r$ 同时往中间扫描，一边扫描到待移动元素时，另一边扫描直到扫描到待移动元素，将它们交换）</p>
+<p>归并排序也是一种基于分治法的排序，但快速排序侧重“分”、归并排序侧重“合”。即：直接将序列划分为两个子序列，递归操作，然后合并。其副产物是逆序对计数。</p>
+<p>易见只依赖于比较的排序算法最坏时间复杂度至少 $O(n \log n)$（判断树是二叉树、至少 $n!$ 个叶节点）。假定取值只有 $[0, m)$ 的整数则可以用桶排序。$m$ 较大时可以用基数排序，一般低位优先法较快。为了减少移动原数据的成本可以使用索引。</p>
+<h2 id="wai-pai-xu">外排序</h2>
+<p>对外排序来说，目标是减少读写次数，而不是减少内存里的比较。</p>
+<p>置换选择排序假设一次至多存 $m$ 条记录。其过程如下：</p>
+<pre class="giallo z-l-code z-d-code" ><code data-lang="cpp"><span class="giallo-l"><span class="z-l-17 z-d-10">void</span><span class="z-l-14 z-d-7"> sort</span><span>(</span><span class="z-l-17 z-d-10">int</span><span class="z-l-9 z-d-12"> m</span><span>)</span><span> {</span></span>
+<span class="giallo-l"><span class="z-l-1 z-d-7">    heap</span><span> active</span><span class="z-l-6">;</span><span class="z-l-10 z-l-i z-d-3"> //</span><span class="z-l-10 z-l-i z-d-3"> 活动记录</span></span>
+<span class="giallo-l"><span class="z-l-1 z-d-7">    stack</span><span> frozen</span><span class="z-l-6">;</span><span class="z-l-10 z-l-i z-d-3"> //</span><span class="z-l-10 z-l-i z-d-3"> 冻结记录</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-l-17 z-d-10">    int</span><span> x</span><span class="z-l-6">,</span><span> y</span><span class="z-l-6">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-l-10 z-l-i z-d-3">    //</span><span class="z-l-10 z-l-i z-d-3"> 读入最多 m 条记录，建立最小堆</span></span>
+<span class="giallo-l"><span class="z-l-17 z-d-10">    for</span><span> (</span><span class="z-l-17 z-d-10">int</span><span> i</span><span class="z-l-16 z-d-10"> =</span><span class="z-l-9 z-d-4"> 0</span><span class="z-l-6">;</span><span> i</span><span class="z-l-16 z-d-10"> &lt;</span><span> m</span><span class="z-l-6">;</span><span> i</span><span class="z-l-16 z-d-10">++</span><span>)</span><span> {</span></span>
+<span class="giallo-l"><span class="z-l-17 z-d-10">        if</span><span> (</span><span class="z-l-16 z-d-10">!</span><span class="z-l-14 z-d-7">read_next</span><span>(</span><span class="z-l-16 z-d-10">&amp;</span><span>y</span><span>)</span><span>)</span><span class="z-l-17 z-d-10"> break</span><span class="z-l-6">;</span></span>
+<span class="giallo-l"><span>        active</span><span class="z-l-6">.</span><span class="z-l-14 z-d-7">push</span><span>(</span><span>y</span><span>)</span><span class="z-l-6">;</span></span>
+<span class="giallo-l"><span>    }</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-l-10 z-l-i z-d-3">    //</span><span class="z-l-10 z-l-i z-d-3"> 只要还有记录，就继续生成归并段</span></span>
+<span class="giallo-l"><span class="z-l-17 z-d-10">    while</span><span> (</span><span class="z-l-16 z-d-10">!</span><span>active</span><span class="z-l-6">.</span><span class="z-l-14 z-d-7">empty</span><span>(</span><span>)</span><span>)</span><span> {</span></span>
+<span class="giallo-l"><span class="z-l-1 z-d-7">        stream</span><span> io</span><span class="z-l-16 z-d-10"> =</span><span class="z-l-14 z-d-7"> open</span><span>(</span><span>)</span><span class="z-l-6">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-l-10 z-l-i z-d-3">        //</span><span class="z-l-10 z-l-i z-d-3"> 不断输出最小记录</span></span>
+<span class="giallo-l"><span class="z-l-17 z-d-10">        while</span><span> (</span><span class="z-l-16 z-d-10">!</span><span>active</span><span class="z-l-6">.</span><span class="z-l-14 z-d-7">empty</span><span>(</span><span>)</span><span>)</span><span> {</span></span>
+<span class="giallo-l"><span>            x</span><span class="z-l-16 z-d-10"> =</span><span> active</span><span class="z-l-6">.</span><span class="z-l-14 z-d-7">pop_min</span><span>(</span><span>)</span><span class="z-l-6">;</span><span class="z-l-10 z-l-i z-d-3"> //</span><span class="z-l-10 z-l-i z-d-3"> 取出并删除最小值</span></span>
+<span class="giallo-l"><span>            io</span><span class="z-l-6">.</span><span class="z-l-14 z-d-7">write</span><span>(</span><span>x</span><span>)</span><span class="z-l-6">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-l-10 z-l-i z-d-3">            //</span><span class="z-l-10 z-l-i z-d-3"> 尝试补入一条</span></span>
+<span class="giallo-l"><span class="z-l-17 z-d-10">            if</span><span> (</span><span class="z-l-14 z-d-7">read_next</span><span>(</span><span class="z-l-16 z-d-10">&amp;</span><span>y</span><span>)</span><span>)</span><span> {</span></span>
+<span class="giallo-l"><span class="z-l-17 z-d-10">                if</span><span> (</span><span>y</span><span class="z-l-16 z-d-10"> &gt;=</span><span> x</span><span>)</span><span> active</span><span class="z-l-6">.</span><span class="z-l-14 z-d-7">push</span><span>(</span><span>y</span><span>)</span><span class="z-l-6">;</span></span>
+<span class="giallo-l"><span class="z-l-17 z-d-10">                else</span><span> frozen</span><span class="z-l-6">.</span><span class="z-l-14 z-d-7">push</span><span>(</span><span>y</span><span>)</span><span class="z-l-6">;</span></span>
+<span class="giallo-l"><span>            }</span></span>
+<span class="giallo-l"><span>        }</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>        io</span><span class="z-l-6">.</span><span class="z-l-14 z-d-7">close</span><span>(</span><span>)</span><span class="z-l-6">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-l-10 z-l-i z-d-3">        //</span><span class="z-l-10 z-l-i z-d-3"> 全部解冻放入最小堆</span></span>
+<span class="giallo-l"><span class="z-l-17 z-d-10">        while</span><span> (</span><span class="z-l-16 z-d-10">!</span><span>frozen</span><span class="z-l-6">.</span><span class="z-l-14 z-d-7">empty</span><span>(</span><span>)</span><span>)</span><span> {</span></span>
+<span class="giallo-l"><span>            y</span><span class="z-l-16 z-d-10"> =</span><span> frozen</span><span class="z-l-6">.</span><span class="z-l-14 z-d-7">pop</span><span>(</span><span>)</span><span class="z-l-6">;</span></span>
+<span class="giallo-l"><span>            active</span><span class="z-l-6">.</span><span class="z-l-14 z-d-7">push</span><span>(</span><span>y</span><span>)</span><span class="z-l-6">;</span></span>
+<span class="giallo-l"><span>        }</span></span>
+<span class="giallo-l"><span>    }</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p>此过程结束后会得到若干临时文件/缓冲区记录，内部有序但整体还未排序。此时需要对它们作归并。一种方法是仍然使用最小堆，另一种方法是使用选择树。</p>
+<p>选择树建立二叉树（由于存储限制可能是一层层建的）。赢者树会在每次比较时让较小者获胜，根结点是总胜者的文件编号。败者树会在内部结点保存败者，但仍然向上传递胜者。</p>
+<h2 id="jian-suo">检索</h2>
+<p>令 $p_i$ 是检索第 $i$ 个元素的概率，$c_i$ 是找到第 $i$ 元素所需的（关键码与给定值）的比较次数，我们定义平均检索长度是：</p>
+<p>$$\text{ASL} = \sum_{i=1}^n p_i c_i$$</p>
+<p>线性表的顺序检索、二分检索、分块检索略去。</p>
+<p>散列方法提出，使用某个散列函数 $h(K)$ 计算目标下标。散列函数的选择包括但不限于：</p>
+<ul>
+<li>除余法，通常除某个素数</li>
+<li>乘余取整法 $\lfloor n (AK \bmod 1) \rfloor$，一般 $A$ 取 $(\sqrt 5 - 1) / 2$</li>
+<li>平方折中法：平方取中间几位</li>
+<li>数字分析法</li>
+<li>基数转换法</li>
+</ul>
+<p>负载因子 $\alpha$ 定义为填入的节点数除以空间大小。散列函数可能对不相等的关键码计算出相同的散列地址，该现象称为冲突。</p>
+<p>一种处理方法是开散列法/分离链接/拉链法：将发生冲突的关键码存储在散列表主表之外；闭散列法/开放地址法把发生冲突的关键码存储在表中另一个槽内，这是通过探查函数检索之后的空闲地址，有线性探查法、二次探查法、随机探查法、双散列探查法，在删除时为了防止误判，添加一种“墓碑”状态。</p>
+<h2 id="suo-yin">索引</h2>
+<h3 id="xian-xing-suo-yin">线性索引</h3>
+<p>我们定义：</p>
+<ul>
+<li>记录：指一条完整数据</li>
+<li>主文件：保存所有原始记录的文件</li>
+<li>磁盘块：磁盘一次读取一个固定大小的区域，称为磁盘块</li>
+<li>关键码：用于查找和排序的字段</li>
+<li>索引项：索引中的一条信息；数据块保存主文件中的记录，索引块保存索引项</li>
+<li>访外：访问外存，即从磁盘读取/写入磁盘块</li>
+</ul>
+<p>索引项是指索引项按照关键码顺序排列。例如，若主文件是在数据块 $0$ 有关键码 $1 \sim 16$，数据块 $1$ 有关键码 $17 \sim 32$……稀疏索引可以记录 $1$ 在数据块 $0$，$17$ 在数据块 $1$……稠密索引则会为每一条记录建立一个索引项。</p>
+<p>第一层索引足够小时，可以放进内存，作二分检索等。否则需要再建二级索引及多级索引。</p>
+<h3 id="dao-pai-suo-yin">倒排索引</h3>
+<p>在实际应用中，经常需要按照记录中的其它数据项（属性值）来检索记录，这样就需要按属性值建立索引。这种索引表中的每一项都包括一个属性值和具有该属性值的各记录地址，称为倒排索引。</p>
+<p>对多个倒排表求交时，一般按长度从小到大求交，减少比较次数。</p>
+<h3 id="dong-tai-suo-yin">动态索引</h3>
+<p>二叉搜索树最优时间复杂度 $O(\log n)$，但如果插入节点时，插入元素序列是有序的，那么会退化成线性表。</p>
+<p>$m$ 阶 B 树即一般版本的 2-3 树，定义是：</p>
+<ol>
+<li>每个结点至多有 $m$ 个子结点</li>
+<li>除根、叶结点外，其他每个结点至少有 $\lceil m/2 \rceil$ 个子结点</li>
+<li>根结点至少有两个子结点（除非空或独根）</li>
+<li>所有的叶结点在同一层，可以有 $\lceil m/2 \rceil - 1$ 到 $m−1$ 个关键码</li>
+<li>有 $k$ 个子结点的分支结点恰好包含 $k−1$ 个关键码</li>
+</ol>
+<p>在 B 树中插入关键码时，最后找到的叶结点为待插入位置，如果插入后该叶结点中关键码个数小于 $m$，则插入完成；否则，以 $m$ 个关键码的中位数分界，分裂成 $\lceil m/2 \rceil$ 与 $\lfloor m/2 \rfloor$ 两部分，分界码向上传递。</p>
+<p>B 树有很多种变形，如把关键码全部顺序存储在叶结点上，而索引部分是每个结点内最大（或最小）关键码的复写，这是 B+ 树。展开来说就是要求：</p>
+<ol>
+<li>每个结点至多有 $m$ 个子结点</li>
+<li>每个结点（除根外）至少有 $\lceil m/2 \rceil$ 个子结点</li>
+<li>根结点至少有两个子结点</li>
+<li>所有的叶结点在同一层，可以有 $\lceil m/2 \rceil$ 到 $m$ 个关键码，叶结点包含全部关键码以及相应的记录信息，叶结点之间可以用双链表顺序链接</li>
+<li>有 $k$ 个子结点的分支结点必有 $k$ 个关键码</li>
+</ol>
+<p>$$
+\begin{tikzcd}
+&amp;\boxed{50\ 60\ 70} \arrow[dl, dash] \arrow[d, dash] \arrow[dr, dash] \\
+\boxed{45\ 48\ 50} \arrow[r, shift left] &amp;
+\boxed{55\ 60} \arrow[r, shift left] \arrow[l, shift left] &amp;
+\boxed{65\ 70} \arrow[l, shift left]
+\end{tikzcd}
+$$</p>
+<h3 id="wei-suo-yin-ji-shu">位索引技术</h3>
+<p>位图索引适合取值很少的属性。红黑树要求：一、节点是红色或黑色，其中根与叶子必须是黑色（叶子是空节点）；二、每个红色节点必须有两个黑色的子节点；三、从任一节点到其每个叶子的所有简单路径都包含相同数目的黑色节点。</p>
+<p>我们先定义两种操作左旋与右旋：</p>
+<p>$$
+\begin{tikzcd}[sep=tiny]
+&amp;&amp;\boxed{M} \arrow[dl, dash] \arrow[dr, dash] \\
+&amp;\boxed{E} \arrow[dl, dash] \arrow[dr, dash] &amp;&amp; T_3 \\
+T_1 &amp;&amp; T_2
+\end{tikzcd}
+\xrightarrow{\text{rotate right}}
+\begin{tikzcd}[sep=tiny]
+&amp;\boxed{E} \arrow[dl, dash] \arrow[dr, dash] \\
+T_1 &amp;&amp; \boxed{M} \arrow[dl, dash] \arrow[dr, dash] \\
+&amp; T_2 &amp;&amp; T_3
+\end{tikzcd}
+$$</p>
+<p>插入一个节点 $P$ 时，如果是根节点，它是黑色，其余情况插入成红色再作调整：如果父节点是黑色，无需调整；如果父节点是红色，叔节点也是红色，将它们改为黑色；如果父节点 $P$ 是红色，叔节点是黑色，$N$ 是 $P$ 的右孩子，$P$ 是其父的左孩子，对 $P$ 进行左旋，进入下一种情形；最后一种情形：如果父节点 $P$ 是红色，叔节点是黑色，$N$ 是 $P$ 的左孩子，$P$ 是其父的左孩子，交换 $P$ 与其父节点的颜色，对 $P$ 的父节点右旋。</p>
+<p>删除的情况较为复杂，这里略去。</p>
+<h2 id="gao-ji-shu-ju-jie-gou">高级数据结构</h2>
+<p>关于多维数组、稀疏矩阵略去。</p>
+<h3 id="yan-yi-biao">广义表</h3>
+<p>广义表是指对象关系存在循环嵌套的数据结构。用表头表示第一个元素，表尾是去掉表头后剩下的那个表，空表既没有头也没有尾。</p>
+<p>所谓可利用空间表是指固定大小对象池。</p>
+<h3 id="gai-jin-de-er-cha-sou-suo-shu">改进的二叉搜索树</h3>
+<p>最佳二叉搜索树是指 $\mathrm{ASL}(n)$ 最小的那棵二叉搜索树。最佳二叉搜索树的任何子树都是最佳二叉搜索树，故可以递归地构造。</p>
+<p>AVL 树是一种平衡的二叉搜索树，要求有 $n &gt; 0$ 个节点时，高度 $O(\log n)$；左、右子树是 AVL 树；左、右子树高度差 $\leq 1$，实现时会在每个结点记一个平衡因子，是右子树高度减左子树高度。</p>
+<p>伸展树要求每访问一个节点后都要强制将其旋转到根节点。具体略去。</p>
+</section>
+  <hr />
+  
+<footer class="mt-12 flex flex-col" tabindex="-1" accesskey="_">
+  <div class="mb-2 flex flex-wrap">
+    <span class="block-bg mr-1.5 mb-1.5 rounded-lg px-5 py-1.5">分类</span>
+        
+    <a
+      class="block-bg block-hover mr-1.5 mb-1.5 rounded-lg px-5 py-1.5 no-underline"
+      href="https://rratic.top/categories/计算机/">计算机</a>
+        
+  </div>
+</footer>
+
+  
+<div class="giscus mt-12"></div>
+<script
+  src="https://giscus.app/client.js"
+  data-repo="Rratic/rratic.github.io"
+  data-repo-id="MDEwOlJlcG9zaXRvcnkzMzAxOTc5OTQ="
+  data-category="General"
+  data-category-id="DIC_kwDOE65r6s4CoFkL"
+  data-mapping="og:title"
+  data-strict="1"
+  data-reactions-enabled="1"
+  data-emit-metadata="0"
+  data-input-position="top"
+  data-theme="preferred_color_scheme"
+  data-lang="zh-CN"
+  data-loading="lazy"
+  crossorigin="anonymous"
+  async
+></script>
+
+  <!-- page_end inject -->
+
+</article>
+
+  </main>
+  <footer class="mx-auto flex lg:mt-5 max-w-3xl flex-wrap items-center px-4 py-3 text-sm opacity-60">
+    <div class="mr-auto basis-full lg:basis-1/2">
+      © 2025–2026 Rratic | <a rel="external" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+    </div>
+    <div class="flex basis-full lg:basis-1/2 lg:justify-end">
+      
+  <span class="mr-6 lg:ml-6">
+    <a class="link" href="https://www.getzola.org/" target="_blank">基于 Zola 制作</a>
+  </span>
+  <a class="link" href="https://www.getzola.org/themes/linkita/" target="_blank">&#9998; Linkita</a>
+
+    </div>
+  <!-- footer inject -->
+
+  </footer>
+  
+  <link rel="stylesheet" href="https://rratic.top/katex/katex.min.css?h=00e0b094171b07f58422" />
+  <script defer src="https://rratic.top/katex/katex.min.js?h=fa140498b8cfc8302cbe"></script>
+  <script defer src="https://rratic.top/katex/contrib/auto-render.min.js?h=e5372d199bcdae8b4de7"></script>
+  <script>document.addEventListener("DOMContentLoaded", window.zolaTheme.katex.init);</script>
+  
+
+  
+<script src="https://cdn.jsdelivr.net/npm/tikzcd-katex@0.5.0/dist/tikzcd-katex.min.js"></script>
+</body>
+
+</html>
