@@ -265,7 +265,7 @@ Borel 函数是指 $\R^n \to \R^m$ 的可测映射。对于 $n$ 维随机向量 
 
 一个常见的问题是对 $\vec Y = f(\vec X) \in \R^n$，用 $\vec X$ 的联合密度求 $Y$ 的联合密度。若某个邻域上 $f: D \to D'$ 一一且 Jacobi 行列式处处非零，则对 $y \in D'$，
 
-$$p_{\vec Y}(y) = p_{\vec X}(f^{-1}(y)) \cdot \lvert\det J(f^{-1})\rvert$$
+$$p_{\vec Y}(y) = p_{\vec X}(f^{-1}(y)) \cdot \lvert\det (\partial x_i/\partial y_j)\rvert$$
 
 若 $f: D \to D'$ 是多对一的，则只需要把各个反函数对应的结果加起来。
 

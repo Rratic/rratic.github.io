@@ -1,7 +1,7 @@
 +++
 title = "单复变（四）：解析延拓与共形映射"
 date = 2026-12-17
-updated = 2026-12-20
+updated = 2026-12-27
 
 [extra]
 math = true
@@ -34,17 +34,17 @@ tags = ["分析学"]
 对原命题，将同伦写出，讨论易完成证明。其推论是，这个条件下若 $G$ 是单连通区域则可以延拓到 $G$.
 
 ### 反射原理
-对区域 $\Omega$，记 $\Omega_+ = \Omega \cap \set{z | \operatorname{Im} z > 0}$，$\Omega_0, \Omega_-$ 同理，$\Omega^\ast = \set{\bar z | z \in \Omega}$；记 $\Omega_D$ 是 $\Omega \cap D$，
-
 {% <theorem title="Schwarz 反射原理"> %}
-设区域 $\Omega = \Omega^\ast$，$f: \Omega_+ \cup \Omega_0 \to \Complex$ 连续，且在 $\Omega_+$ 解析，若 $f(\Omega_0) \subseteq \R$，则 $f$ 可被延拓至 $\Omega$.
+设区域 $\Omega$ 镜像对称，对称的两边记为 $\Omega_+, \Omega_-$，对称轴在区域内记为 $\Omega_0$，对于 $f: \Omega_+ \cup \Omega_0 \to \Complex$ 连续，且在 $\Omega_+$ 解析，若 $f(\Omega_0) \subseteq \R$，则 $f$ 可被延拓至 $\Omega$.
 {% </theorem> %}
 
 令 $z \in \Omega_-$ 时 $F(z) = \overline{f(\bar z)}$，易见 $F$ 在 $\Omega_-$ 解析，在任一点 $x \in \Omega_0$ 连续。然后使用 Morera 定理即可。
 
-{% <theorem> %}
-设 $D = B(a, r)$，$D' = B(b, R)$，区域 $\Omega = \Omega_D^\ast$，设 $f: \Omega_D \cup \Omega_{\partial D} \to \Complex$ 连续，在 $\Omega_D$ 解析，且 $f(\Omega_{\partial D}) \subseteq \partial D'$，若 $b \notin f(\Omega_D)$，则 $f$ 可解析延拓到 $\Omega$，否则可亚纯延拓到 $\Omega$.
-{% </theorem> %}
+{% <question> %}
+设 $D$ 有界区域，$\partial D$ 是两条互不相交的 Jordan 曲线，其一为 $\Gamma$，若 $f(z), g(z)$ 在 $D$ 解析，在 $\bar D$ 连续，在 $\Gamma$ 恒等，则 $f, g$ 在 $D$ 中恒等。
+{% </question> %}
+
+考虑 $f - g$ 在 $D$ 全纯，在 $\Gamma$ 连续，使用后文 Riemann 映射定理，可以改为在 $\Gamma$ 是直边的区域上讨论。此时由于在 $\Gamma$ 上取零，可以用 Schwarz 反射原理，延拓到 $D \cup \Gamma \cup D'$ 上，此时可以使用解析函数刚性定理。
 
 ## 共形映射
 我们的目标是 Riemann 映射定理，即在共形映射的意义下，$\bar \Complex$ 中单连通区域只有单位圆盘、复平面、扩充复平面三种等价类。
@@ -244,7 +244,7 @@ $$\Gamma(z) = \frac{e^{-\gamma z}} z \prod_{n=1}^\infty \left(1 + \frac z n\righ
 实际上 $\gamma$ 就是 Euler 常数。
 
 {% <definition title="ζ 函数"> %}
-对于 $\operatorname{Re} z_n > 1$，定义 Riemann $\zeta$ 函数是：
+对于 $\operatorname{Re} z > 1$，定义 Riemann $\zeta$ 函数是：
 
 $$\zeta(z) = \sum_{n=1}^\infty n^{-z}$$
 
@@ -252,6 +252,12 @@ $\zeta$ 函数定义为平面上的全纯函数，只在 $z = 1$ 处有孤立极
 {% </definition> %}
 
 称 $-2, -4, -6, \cdots$ 是 $\zeta$ 的平凡零点。
+
+{% <note title="计算 ζ(4)"> %}
+考虑 $f(z) = \pi \cot(\pi z) / z^4$，这在 $k \in \Z \setminus \set{0}$ 的留数 $1 / k^4$，考虑正方形围道 $(N + \frac 1 2) \cdot (\pm 1, \pm \mathrm i)$，并令 $N \to \infty$，得到：
+
+$$\zeta(4) = -\frac 1 2 \mathrm{Res}(f; 0) = \frac{\pi^4}{90}$$
+{% </note> %}
 
 {% <theorem title="Riemann 定理"> %}
 若 $z$ 是 $\zeta$ 函数的零点，且 $0 \leq \operatorname{Re} z \leq 1$，则有 $\operatorname{Re} z = 1/2$.

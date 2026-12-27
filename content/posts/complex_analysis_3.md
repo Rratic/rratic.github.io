@@ -1,7 +1,7 @@
 +++
 title = "单复变（三）：Weierstrass 级数理论"
 date = 2025-12-04
-updates = 2026-11-26
+updates = 2026-12-27
 
 [extra]
 math = true
@@ -127,7 +127,13 @@ $$f(z) = \sum_{k=1}^{+\infty} [L_k(z) - P_k(z)]$$
 $\\{z_n\\}$ 是无重复项的点列，且 $\lim_{n \to +\infty} z_n = \infty$，又正整数列 $\\{m_n\\}$，则存在解析函数 $f$，使 $f$ 所有零点是 $\\{z_n\\}$，且在 $z_n$ 处零点的阶数是 $m_n$.
 {% </theorem> %}
 
-证明将在之后给出。
+证明略。
+
+{% <theorem title="Runge 定理"> %}
+设 $K$ 紧集，$E$ 是 $\bar C - K$ 的子集，且与 $\bar C - K$ 的每个分支有交，若 $f$ 在一个包含 $K$ 的开集上解析，对 $\varepsilon > 0$，存在有理函数 $R(z)$，其极点在 $E$ 中，且在 $K$ 上恒有 $|f(z) - R(z)| < \varepsilon$.
+{% </theorem> %}
+
+证明略。
 
 ## 留数
 ### 留数定理
