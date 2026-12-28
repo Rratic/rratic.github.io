@@ -1,7 +1,7 @@
 +++
 title = "《概率论》期末复习笔记"
 date = 2026-12-19
-updated = 2026-12-26
+updated = 2026-12-28
 
 [extra]
 math = true
@@ -29,7 +29,7 @@ $$\mathbb EX = \int_0^\infty G(t) \mathrm dt$$
 
 $$\mathbb Ef(X) = \int_{-\infty}^\infty f(x) \cdot p_X(x) \mathrm dx$$
 
-易见期望具有线性性；对于 $X, Y$ 独立且 $\mathbb EX, \mathbb EY$ 存在，有：
+易见期望具有线性性；对于 $X, Y$ 独立，$\mathbb EX, \mathbb EY$ 存在且有限，有：
 
 $$\mathbb E(XY) = (\mathbb EX) (\mathbb EY)$$
 
@@ -54,8 +54,8 @@ $$f(\mathbb E\vec X) \leq \mathbb Ef(\vec X)$$
 
 $$
 \begin{align*}
-\varphi(x_i) &\coloneqq \mathbb E(Y | X=x_i) = \sum_j y_j P(Y=y_j | X=x_i) \\\\
-\varphi(x_i) &\coloneqq \int_{-\infty}^{\infty} y p_{Y|X}(y|x) \mathrm dy
+\varphi(x) &\coloneqq \mathbb E(Y | X=x) = \sum_j y_j P(Y=y_j | X=x) \\\\
+\varphi(x) &\coloneqq \int_{-\infty}^{\infty} y p_{Y|X}(y|x) \mathrm dy
 \end{align*}
 $$
 
@@ -108,7 +108,7 @@ $$(\mathbb EXY)^2 \leq (\mathbb EX^2) \cdot (\mathbb EY^2)$$
 不妨设 $\mathbb EX^2, \mathbb EY^2 > 0$，令 $f(t) = \mathbb E(tX - Y)^2$ 为二次函数，其最小值 $((\mathbb EX^2) \cdot (\mathbb EY^2) - (\mathbb EXY)^2) / \mathbb EX^2$，这对应于某个 $\mathbb E(cX - Y)^2$，大于等于零。
 
 {% <theorem title="Hölder 不等式"> %}
-$p, q \geq 1$ 且 $1/p + 1/q = 1$，$\mathbb E|X|^p, \mathbb E|Y|^p$ 存在且有限，
+$p, q \geq 1$ 且 $1/p + 1/q = 1$，$\mathbb E|X|^p, \mathbb E|Y|^q$ 存在且有限，
 
 $$|\mathbb EXY| \leq (\mathbb E|X|^p)^{1/p} (\mathbb E|Y|^q)^{1/q}$$
 {% </theorem> %}
@@ -123,7 +123,7 @@ $$
 \begin{split} \mathrm{Cov}(X, Y)
 &\coloneqq \mathbb E(X - \mathbb EX)(Y - \mathbb EY) \\\\
 &= \mathbb E(XY) - (\mathbb EX)(\mathbb EY) \\\\
-&= \mathrm{Var}(X + Y) - \mathrm{Var}(X) - \mathrm{Var}(Y)
+&= (\mathrm{Var}(X + Y) - \mathrm{Var}(X) - \mathrm{Var}(Y)) / 2
 \end{split}
 $$
 
@@ -131,7 +131,7 @@ $$
 
 对 $n$ 个随机变量，还可以如下定义协方差矩阵 $\Sigma$，它是半正定的：
 
-$$(\sigma_{ij}) = \mathrm{Cov}(X_i, X_j)$$
+$$\sigma_{ij} = \mathrm{Cov}(X_i, X_j)$$
 
 若 $X, Y$ 的方差非零且有限，定义它们的相关系数是：
 
@@ -140,7 +140,7 @@ $$\rho_{XY} \coloneqq \frac{\mathrm{Cov}(X, Y)}{\sqrt{\mathrm{Var}(X) \cdot \mat
 可以考虑几何的看法，让 $L^2 \coloneqq \set{X | \mathbb EX^2 < \infty}$，赋予内积 $\braket{X, Y} \coloneqq \mathbb EXY$，就有距离是 $\sqrt{\mathbb E(X - Y)^2}$，期望为 $0$ 的随机变量内积即其协方差。
 
 {% <theorem title="Fortuin-Kasteleyn-Ginibre 不等式"> %}
-设 $X_1, \dots, X_n$ 独立，$f, g: \R^n \to \R^n$，单调不减，若 $f(X_1, \dots, X_n)$ 与 $g(X_1, \dots, X_n)$ 属于 $L^2$，则它们正相关。
+设 $X_1, \dots, X_n$ 独立，$f, g: \R^n \to \R$，单调不减，若 $f(X_1, \dots, X_n)$ 与 $g(X_1, \dots, X_n)$ 属于 $L^2$，则它们正相关。
 {% </theorem> %}
 
 对一元情形，取 $Y$ 与 $X$ 独立同分布，则 $Z \coloneqq (f(X) - f(Y))(g(X) - g(Y)) \geq 0$，故 $\mathbb EZ \geq 0$，同时，
@@ -185,7 +185,7 @@ $$
 我们还可以推出以下性质：
 - 对独立的 $X, Y$ 有 $g_{X+Y}(s) = g_X(s) g_Y(s)$
 - 设 $P(A) = p$，$\mathbf I_A$ 与 $X, Y$ 独立，$Z = \mathbf I_A \cdot X + \mathbf I_{A^\complement} \cdot Y$，则对 $s \in [-1, 1]$ 有 $g_Z(s) = p \cdot g_X(s) + (1 - p) \cdot g_Y(s)$
-- $X, Y_1, Y_2, \dots$ 相互独立，且 $Y_i$ 同分布，令 $Z = Y_1 + \cdots + Y_X$，有 $g_Z(x) = g_X(g_{Y_1}(s))$
+- $X, Y_1, Y_2, \dots$ 相互独立，且 $Y_i$ 同分布，令 $Z = Y_1 + \cdots + Y_X$，有 $g_Z(s) = g_X(g_{Y_1}(s))$
 - 右式收敛时，$\lim_{s \to 1^-} g_X^{(n)}(s) = \mathbb EX(X - 1) \cdots (X - n + 1)$
 
 对于随机向量，可以类似定义母函数是下式，在 $X_i$ 独立时即 $g_{X_i}(s_i)$ 之积：
@@ -193,7 +193,7 @@ $$
 $$g_{\vec X}(\vec s) \coloneqq \mathbb Es_1^{X_1} \cdots s_n^{X_n}$$
 
 ### 特征函数
-对于复值随机变量，定义其**特征函数**是：
+定义随机变量 $X$ 的**特征函数**是：
 
 $$f_X(t) \coloneqq \mathbb Ee^{\mathrm itX} = \mathbb E \cos(tX) + \mathrm i\mathbb E \sin(tX)$$
 
@@ -213,7 +213,7 @@ $$\lim_{T \to \infty} \frac 1 {2\pi} \int_{-T}^T \frac{e^{-\mathrm ita} - e^{-\m
 
 特征函数满足：$f(0) = 1$，$\lVert f(t) \rVert \leq 1$；一致连续；半正定。Bochner-Khinchin 定理指出 $f: \R \to \Complex$ 连续且满足前述性质（不要求一致连续）时，它是某个随机变量的特征函数。
 
-对分布函数 $F_1, F_2, \cdots$，若存在单调不降、右连续的 $F$，使得在每一点 $x \in C(F)$ 有 $\lim_{n \to \infty} F_n(x) = F(x)$，则称 $F_n$ **弱收敛**于 $F$，记作 $F_n \xrightarrow{w} F$；由此定义分布的弱收敛。我们有连续性定理：$F_n$ 弱收敛于 $F$ 当且仅当特征函数 $f_n$ 逐点收敛于 $f$.
+对分布函数 $F_1, F_2, \cdots$，若存在分布函数 $F$，使得在每一点 $x \in C(F)$ 有 $\lim_{n \to \infty} F_n(x) = F(x)$，则称 $F_n$ **弱收敛**于 $F$，记作 $F_n \xrightarrow{w} F$；由此定义分布的弱收敛。我们有连续性定理：$F_n$ 弱收敛于 $F$ 当且仅当特征函数 $f_n$ 逐点收敛于 $f$.
 
 ### 多维正态分布
 对于 $n \times n$ 的正定矩阵 $\Sigma$，定义 $n$ 维正态分布 $N(\vec \mu, \Sigma)$ 是：
@@ -234,7 +234,7 @@ $$p_{\vec X}(\vec x) = \frac 1 {\sqrt{(2\pi)^n \det \Sigma}} \exp \left[-\frac 1
 
 向量 $\vec v = (v_1, \dots, v_m)^\top$，$\vec t = (v_1, \dots, v_m, 0, \dots, 0)^\top$，则由下式知：
 
-$$f_{\vec V}(\vec v) = \mathbb Ee^{\mathrm i\vec v \cdot \vec V} \mathbb Ee^{\mathrm i\vec t \cdot \vec X} = f_{\vec X}(\vec t) = e^{\mathrm i\vec t \cdot \vec \mu - \vec t^\top \Sigma \vec t / 2}$$
+$$f_{\vec V}(\vec v) = \mathbb Ee^{\mathrm i\vec v \cdot \vec V} = \mathbb Ee^{\mathrm i\vec t \cdot \vec X} = f_{\vec X}(\vec t) = e^{\mathrm i\vec t \cdot \vec \mu - \vec t^\top \Sigma \vec t / 2}$$
 
 {% <theorem title="Gauss 分布的结构"> %}
 设 $\Sigma$ 半正定，$\vec X \sim N(\vec \mu, \Sigma)$，则存在 $\vec Z$ 服从标准正态分布，使得：
@@ -249,7 +249,7 @@ $$\vec X = \mathbf A\vec Z + \vec \mu \text{ a.s.}$$
 
 $$
 \begin{align*}
-\vec \theta &= \mu^{(2)} + \Sigma_{12}\Sigma_{11}^{-1}(\vec v - \mu^{(1)}) \\\\
+\vec \theta &= \mu^{(2)} + \Sigma_{21}\Sigma_{11}^{-1}(\vec v - \mu^{(1)}) \\\\
 \hat \Sigma_{22} &= \Sigma_{22} - \Sigma_{21} \Sigma_{11}^{-1} \Sigma_{12}
 \end{align*}
 $$
@@ -272,7 +272,7 @@ $$\lim_{n \to \infty} P(|X_n - X| > \varepsilon) = 0$$
 {% </theorem> %}
 
 $$
-\begin{split} P((S_n - \mathbb ES_n) / n > \varepsilon)
+\begin{split} P(|S_n - \mathbb ES_n| / n > \varepsilon)
 &= P(|S_n - \mathbb ES_n| > n\varepsilon) \\\\
 &\leq \frac{\mathrm{Var}(S_n)}{(n\varepsilon)^2} \\\\
 &\leq \frac C {n\varepsilon^2}
@@ -297,7 +297,7 @@ $$
 &\leq n\mathbb E(X \cdot \mathbf 1_{\\{|X| \leq n\\}})^2 \\\\
 &= n\mathbb E(X^2 \cdot \mathbf 1_{\\{|X| \leq n\\}}) \\\\
 &\leq n\int_0^n 2xP(|X| > x) \mathrm dx \\\\
-&= o(n)
+&= o(n^2)
 \end{split}
 $$
 
@@ -360,7 +360,7 @@ $$
 \end{split}
 $$
 
-取 $\Omega_1$ 上 $Y_m(\omega) / m^2 \to 0$，$\Omega_2$ 上 $T_m(\omega) / m^2 \to 0$，则在 $P(\Omega_1 \cap \Omega_2) = 1$ 上，
+取 $\Omega_1$ 上 $Y_m(\omega) / m^2 \to 0$，$\Omega_2$ 上 $T_m(\omega) / m^2 \to 0$，令 $m(n) = \lfloor \sqrt n \rfloor$，则在 $P(\Omega_1 \cap \Omega_2) = 1$ 上，
 
 $$\frac{|S_n(\omega)|} n \leq \frac{|Y_{m(n)}(\omega)| + T_{m(n)}(\omega)}{m(n)^2} \to 0$$
 
@@ -376,7 +376,7 @@ $X_1, X_2, \dots$ 为独立同分布的非负随机变量，$\mathbb EX_1 > 0$�
 $$\frac{N_t} t \xrightarrow{\text{a.s.}} \frac 1 {\mathbb EX_1}$$
 {% </theorem> %}
 
-令 $\Omega_1 = \bigcap_{i=1}^\infty \set{X_n \geq 0}$，则 $P(\Omega_1) = 1$，记：
+令 $\Omega_1 = \bigcap_{i=1}^\infty \set{X_i \geq 0}$，则 $P(\Omega_1) = 1$，记：
 
 $$A_M \coloneqq \set{\omega \in \Omega_1 | \lim_{t \to \infty} N_t(\omega) \leq M}$$
 
@@ -399,16 +399,13 @@ $X_1, \dots$ 独立同分布，期望与方差存在且有限，方差非零，�
 
 $$f_n(t) = \mathbb Ee^{\mathrm itS_n/\sqrt n} = f\left(\frac t {\sqrt n}\right)^n$$
 
-我们希望证明 $\lim_{n \to \infty} f_n(t) = e^{-t^2/2}$，对 $s$ 令 $\varphi(s) \coloneqq f(s) - 1 + s^2/2$ 与 $\delta(s) \coloneqq |\varphi(s)| / (1 - s^2/2)$，则有 $\delta(s) \to 0$.
-
-我们令 $s = t/\sqrt n$，$g_n(t) = (1 - t^2/2n)^n$，则：
+我们希望证明 $\lim_{n \to \infty} f_n(t) = e^{-t^2/2}$，令 $s = t/\sqrt n$，$g_n(t) = (1 - t^2/2n)^n$，则：
 
 $$
-\begin{split} \ln \left|\frac{f_n(t)}{g_n(t)}\right|
-&= n \ln \left|\frac{f(s)}{1 - s^2/2}\right| \\\\
-&\leq n \ln (1 + \delta(s)) \\\\
-&= n \cdot \frac{|\varphi(s)|}{1 - s^2/2} \cdot \frac{\ln (1 + \delta(s))}{\delta(s)} \\\\
-&= t^2 \cdot \frac 1 {1 - s^2/2} \cdot \frac{|\varphi(s)|}{s^2} \cdot \frac{\ln (1 + \delta(s))}{\delta(s)} \\\\
+\begin{split} |f_n(t) - g_n(t)|
+&= |f(s)^n - (1 - s^2/2)^n| \\\\
+&\leq n |f(s) - (1 - s^2/2)| \\\\
+&= n \cdot o(s^2) \\\\
 &\to 0
 \end{split}
 $$
@@ -425,7 +422,7 @@ $$
 \begin{split} \mathbb E|X_n - X|
 &= \mathbb E|X_n - X| \cdot \mathbf 1_{\set{|X_n - X| > \varepsilon}} + \mathbb E|X_n - X| \cdot \mathbf 1_{\set{|X_n - X| \leq \varepsilon}} \\\\
 &\leq 2M \cdot P(|X_n - X| > \varepsilon) + \varepsilon \\\\
-&\to 0
+&\to \varepsilon
 \end{split}
 $$
 
@@ -490,7 +487,7 @@ $$
 再证 $\xrightarrow{P}$ 能推出 $\xrightarrow{d}$：对 $F_X$ 的连续点 $x$，考虑 $P(X_n \leq x) \leq P(X \leq x + \varepsilon) + P(|X_n - X| > \varepsilon)$，先令 $n \to \infty$ 再令 $\varepsilon \to 0$，就有 $\limsup_{n \to \infty} F_{X_n}(x) \leq \lim_{\varepsilon \to 0} P(X \leq x + \varepsilon) = F_X(x)$，另一边同理。逆命题的反例是让 $P(X = 1) = P(X = -1) = 1/2$，$X_n = (-1)^n X$；另一方面，$\xrightarrow{d}$ 及 $X$ 退化可以推出依概率收敛。
 
 ### 收敛的四则运算
-对于几乎必然收敛，易见 $X_n + Y_n \to XY$ 与 $X_nY_n \to XY$ 成立，且在 $P(Y \neq 0) = 1$ 时 $1/Y_n \to 1/Y$ 也成立。
+对于几乎必然收敛，易见 $X_n + Y_n \to X + Y$ 与 $X_nY_n \to XY$ 成立，且在 $P(Y \neq 0) = 1$ 时 $1/Y_n \to 1/Y$ 也成立。
 
 对于依概率收敛，先推出 $(X_n, Y_n) \xrightarrow{P} (X, Y)$，再使用下文连续映射定理知在同样的条件下也成立。或者，也可以通过 $X_n \xrightarrow{P} X$ 当且仅当任意子列存在子列几乎必然收敛来证明。
 
@@ -503,7 +500,7 @@ $$
 对 $F$ 的连续点讨论即可。
 
 {% <theorem title="连续映射定理"> %}
-设 $g: \R^m \to \R^k$ Borel 可测，几乎处处连续，则如果 $X_n$ 几乎必然收敛/依概率/依分布收敛到 $X$，那么 $g(X_n)$ 几乎必然收敛/依概率/依分布收敛到 $g(X)$.
+设 $g: \R^m \to \R^k$ Borel 可测，不连续点集 $D_g$ 满足 $P(X \in D_g) = 0$，则如果 $X_n$ 几乎必然收敛/依概率/依分布收敛到 $X$，那么 $g(X_n)$ 几乎必然收敛/依概率/依分布收敛到 $g(X)$.
 {% </theorem> %}
 
 对于几乎必然收敛，使用普通连续性即可。通过子列说明依概率收敛。依分布收敛用到 Portmanteau 定理的闭集形式。

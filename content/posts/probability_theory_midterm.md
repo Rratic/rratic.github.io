@@ -1,7 +1,7 @@
 +++
 title = "《概率论》期中复习笔记"
 date = 2026-11-01
-updated = 2026-12-25
+updated = 2026-12-28
 
 [extra]
 math = true
@@ -39,11 +39,13 @@ $$P(A) \coloneqq \frac{\mathrm{Vol}(A)}{\mathrm{Vol}(\Omega)}$$
 考虑的建模是：针的中点与平行线距离 $r$，针与平行线所夹锐角 $\theta$，
 
 $$
-\Omega = \set{(r, \theta) | r \in [0, a/2], \theta \in [0, \pi/2]} \\\\
-A = \set{(r, \theta) | r \leq (l \sin \theta) / 2}
+\begin{aligned}
+\Omega &= \set{(r, \theta) | r \in [0, a/2], \theta \in [0, \pi/2]} \\\\
+A &= \set{(r, \theta) | r \leq (l \sin \theta) / 2}
+\end{aligned}
 $$
 
-算得 $P(A) = 2l / a\pi$；投针问题的变体可以类似地计算（如投正三角形可以考虑竖直方向上的投影）。
+$l \leq a$ 时算得 $P(A) = 2l / a\pi$；投针问题的变体可以类似地计算（如投正三角形可以考虑竖直方向上的投影）。
 
 可以讨论此建模的合理性。但实际上几何概率模型可能产生不同的“随机”理解：
 
@@ -63,7 +65,7 @@ $$P(B|A) = P_A(B) \coloneqq \frac{P(AB)}{P(A)}$$
 坛中有若干黑球、红球。定义操作：从坛中随机取一个球（称为“甲”），记下颜色并扔掉；然后，每次从剩下的球中随机取一个，若颜色与甲相同，则扔掉并进行下一次取球；否则放回坛中，结束操作。假设初始有 $b$ 黑球 $r$ 红球，重复操作直到没有球，求最后一个被扔掉的是黑球的概率。
 {% </question> %}
 
-记概率 $P(b, r)$ 关于两个参数对称，有：
+记概率 $P(b, r)$，我们有：
 
 $$P(b, r) = \sum_{j=1}^b P(b-j, r) \cdot \frac{A_b^j}{A_{b+r}^j} \cdot \frac{r}{b+r-j} + \sum_{j=1}^r P(b, r-j) \cdots$$
 
@@ -80,7 +82,7 @@ $$
 ## 概率空间
 通过 Kolmogorov 公理，正式地定义**概率空间**是三元组 $(\Omega, \mathcal F, P)$，其中 $\mathcal F$ 是 $\sigma$-代数，$P: \mathcal F \to [0, 1]$ 是概率测度。
 
-这里 $\sigma$-代数的要求是 $\Omega \in \mathcal F \subseteq \mathscr P(\Omega)$，且 $\mathcal F$ 对补、可列并封闭。在 $\R^d$ 上用 $\mathcal R^d$ 表示 Borel 集（包含所有开集的最小 $\sigma$-代数）。$(\Omega, \mathcal F)$ 上的**测度**是非负、可列可加的 $\mu: \mathcal F \to \R$，在 $\mu(\Omega) = 1$ 时称为概率测度。
+这里 $\sigma$-代数的要求是 $\Omega \in \mathcal F \subseteq \mathscr P(\Omega)$，且 $\mathcal F$ 对补、可列并封闭。在 $\R^d$ 上用 $\mathcal R^d$ 表示 Borel 集（包含所有开集的最小 $\sigma$-代数）。$(\Omega, \mathcal F)$ 上的**测度**是非负、可列可加的 $\mu: \mathcal F \to [0, +\infty]$，在 $\mu(\emptyset) = 0$，$\mu(\Omega) = 1$ 时称为概率测度。
 
 我们用符号 $A_i \uparrow A$ 表示 $A_1 \sub A_2 \sub \dots$ 且 $\bigcup A_i = A$，符号 $\downarrow$ 反之。易见：
 
@@ -112,7 +114,7 @@ $F: \R^d \to [0, 1]$ 满足以下条件时对应唯一概率测度 $\mu(A) = \De
 ### 随机变量与分布
 $X: \Omega \to \R$ 称为**随机变量**，如果对任意 $B \in \mathcal R$ 有 $X^{-1}(B) \in \mathcal F$. 对离散概率空间所有函数都是随机变量；另一个例子是取 $A \in \mathcal F$，示性函数 $1_A$ 是随机变量。实际上，在验证时只需要考虑所有的 $B = (-\infty, a]$，还可以只考虑其中 $a \in \mathbb Q$ 不过一般不会更容易。
 
-随机变量会诱导一个随机测度 $\mu = P \circ X^{-1}$，称为**分布**。我们用 $P(X \in A)$ 指代 $P(\set{\omega | X(\omega) \in A})$，通常用（累积）**分布函数** $F(x) = P(X \leq x)$ 刻画随机变量。相应地 $G(x) = P(X > x)$ 称为尾分布函数。
+随机变量会诱导一个概率测度 $\mu = P \circ X^{-1}$，称为**分布**。我们用 $P(X \in A)$ 指代 $P(\set{\omega | X(\omega) \in A})$，通常用（累积）**分布函数** $F(x) = P(X \leq x)$ 刻画随机变量。相应地 $G(x) = P(X > x)$ 称为尾分布函数。
 
 易知：随机变量的分布函数单调不降、右连续、两端分别趋向 $0, 1$；反之这样的函数也一定决定一个唯一的分布。
 
@@ -144,7 +146,7 @@ $$F(x) = \int_{-\infty}^x f(t) \mathrm dt$$
 | 指数分布[^exponential] | $\mathrm{Exp}(\lambda)$ | $\begin{cases} \lambda e^{-\lambda x} & x > 0 \\\\ 0 & x \leq 0 \end{cases}$ |
 | 正态分布 | $N(\mu, \sigma^2)$ | $1 / \sqrt{2\pi \sigma^2} \cdot \mathrm{exp}\\{- (x - \mu)^2 / 2 \sigma^2\\}$ |
 | $\Gamma$ 分布[^gamma] | $\Gamma(\alpha, \lambda)$ | $\begin{cases} \lambda^\alpha x^{\alpha-1} e^{-\lambda x} / \Gamma(\alpha) & x > 0 \\\\ 0 & \text{otherwise} \end{cases}$ |
-| Cauchy 分布[^cauchy] | $C(\mu, \alpha)$ | $\alpha / \pi((x - \mu^2)^2 + \alpha^2)$ |
+| Cauchy 分布[^cauchy] | $C(\mu, \alpha)$ | $\alpha / \pi((x - \mu)^2 + \alpha^2)$ |
 
 当我们有 $X$ 的密度函数，对变换 $Y = f(X)$，如果 $f$ 分段严格单调且可微，则在 $Y$ 的取值范围内有密度函数：
 
@@ -167,7 +169,7 @@ $$p_Y(y) = \sum_{f(x_i) = y} \frac{p_X(x_i)}{|f'(x_i)|}$$
 首先，$(X_1, \dots, X_n)$ 是随机向量。而 $f(x_1, \dots, x_n) = x_1 + \cdots + x_n$ 是可测映射，这里只需验证 $(-\infty, a)$ 的原像，而这个原像一定是开集。
 {% </example> %}
 
-同理知 $\inf X_n$，$\sup X_n$，$\liminf X_n$ 与 $\limsup X_n$ 也是随机变量。
+同理知 $\inf X_n$，$\sup X_n$，$\liminf X_n$ 与 $\limsup X_n$ 也是（广义）随机变量。
 
 ## 随机向量
 ### 联合分布
@@ -175,9 +177,9 @@ $$p_Y(y) = \sum_{f(x_i) = y} \frac{p_X(x_i)}{|f'(x_i)|}$$
 
 $$p_{ij} = P(X = i, Y = j)$$
 
-对连续性随机向量我们称“联合密度函数”，对可测区域有：
+对连续型随机向量我们称“联合密度函数”，对可测区域有：
 
-$$P((X, Y) \in D) = \iint p_{X, Y}(x, y) \mathrm d\mu$$
+$$P((X, Y) \in D) = \iint_D p_{X, Y}(x, y) \mathrm d\mu$$
 
 对 $\vec X = (X_1, \dots, X_n)$，对 $m < n$ 称 $\vec Y = (X_{i_1}, \dots, X_{i_m})$ 是 $\vec X$ 的**边缘**。对应分布/密度称边缘（联合）分布/密度。对两个概率分布 $\mu_1, \mu_2$，若 $\mu$ 是联合分布，以 $\mu_1, \mu_2$ 为边缘分布，则称 $\mu$ 是 $\mu_1, \mu_2$ 的耦合。
 
@@ -185,9 +187,7 @@ $$P((X, Y) \in D) = \iint p_{X, Y}(x, y) \mathrm d\mu$$
 
 $$P(X_1 \leq x_1, \dots, X_n \leq x_n) = P(X_1 \leq x_1) \cdots P(X_n \leq x_n)$$
 
-相互独立可以推出两两独立。若对所有 $i$ 有 $X_i \stackrel d = X_1$，则称它们独立同分布，
-
-$$X_i \stackrel {\text{iid}} \sim X_1$$
+相互独立可以推出两两独立。若相互独立，且对所有 $i$ 有 $X_i \stackrel d = X_1$，则称它们独立同分布，记作 $X_i \stackrel {\text{iid}} \sim X_1$.
 
 {% <example title="二维正态分布"> %}
 二维正态分布 $(X, Y) \sim N(\mu_1, \mu_2, \sigma_1^2, \sigma_2^2, \rho)$ 的联合密度函数定义为：
@@ -293,8 +293,8 @@ $$p(\vec x) = n! \cdot p(x_1) \cdots p(x_n) \mathbf 1_{\set{x_1 < \cdots < x_n}}
 [^binomial]: 硬币正面概率 $p$，抛 $n$ 次正面数 $X$.
 [^geometric]: 硬币正面概率 $p > 0$，首次正面时抛的次数 $X$.
 [^poisson]: 设某放射性物质每经过一段时间放出一个粒子，在单位时间内放出粒子个数 $X$，可以通过细分空间来看，每一小块单位时间内放出两个粒子概率近似零，放出一个粒子概率正比于体积，不同块之间独立，有 $X$ 近似为 $B(n, \lambda/n)$，令 $n \to \infty$ 可得。细分时间来看同理。
-[^hypergeometric]: $N$ 个产品中 $N$ 个次品，随机选出 $n$ 个，次品数 $X$.
-[^negative-binomial]: 硬币正面概率 $p > 0$，$r$ 此正面时抛过反面次数 $X$.
-[^exponential]: 其含义是，若 $X \sim \mathrm{Exp}(\lambda)$，则 $P(X > x) = e^{-\lambda x}$，适用于设备寿命等。
+[^hypergeometric]: $N$ 个产品中 $M$ 个次品，随机选出 $n$ 个，次品数 $X$.
+[^negative-binomial]: 硬币正面概率 $p > 0$，第 $r$ 次正面时抛过反面次数 $X$.
+[^exponential]: 其含义是，若 $X \sim \mathrm{Exp}(\lambda)$，则 $x \geq 0$ 时 $P(X > x) = e^{-\lambda x}$，适用于设备寿命等。
 [^gamma]: 这满足 $\Gamma(1, \lambda) = \mathrm{Exp}(\lambda)$.
-[^cauchy]: 对于独立的 $X \sim N(\mu, \sigma_1^2)$，$Y \sim N(\mu, \sigma_2^2)$，有 $X/Y \sim C(\mu, \sigma_1/\sigma_2)$.
+[^cauchy]: 对于独立的 $X \sim N(0, \sigma_1^2)$，$Y \sim N(0, \sigma_2^2)$，有 $X/Y \sim C(0, \sigma_1/\sigma_2)$.

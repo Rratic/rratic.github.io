@@ -203,7 +203,7 @@ $$\int_0^{+\infty} \frac{\sin x}{x} \mathrm{d}x = \operatorname{Im} \int_0^{+\in
 
 ![Residue Half Ring](/images/complex/res_half_ring.svg)
 
-对下式（$0 < p < 1$）我们取去掉 $\R_{\geq 0}$ 解析的单值分支，然后选取经典的“钥匙孔”回路得到 $\pi / \sin(\pi/p)$：
+对下式（$0 < p < 1$），因为 $z^{p-1} = \mathrm{exp}((p-1) \log z)$ 是多值的，我们取去掉 $\R_{\geq 0}$ 解析的单值分支，规定 $0 < \arg z < 2\pi$，然后选取经典的“钥匙孔”回路得到 $\pi / \sin(p\pi)$：
 
 $$\int_0^{+\infty} \frac{x^{p - 1}}{1 + x} \mathrm{d}x$$
 
