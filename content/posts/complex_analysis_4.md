@@ -96,7 +96,7 @@ $$\rho(f, g) = \sum_{n=1}^{+\infty} \left(\frac 1 2\right)^n \frac{\rho_n(f, g)}
 
 易见，若 $\mathscr F$ 在每点等度连续，则它在所有紧子集上等度连续。
 
-{% <theorem title="Arzola-Ascoli 定理"> %}
+{% <theorem title="Arzelà–Ascoli 定理"> %}
 $\mathscr F \subseteq C(G, X)$ 正规当且仅当对任意 $z \in G$，$\set{f(z) | f \in \mathscr F}$ 在 $X$ 中有紧闭包，且在每一点等度连续。
 {% </theorem> %}
 
@@ -111,17 +111,15 @@ $\\{f_n\\}$ 是解析函数，在 $C(G, \Complex)$ 中收敛到 $f$，则 $f$ �
 
 使用 Morera 定理可知 $f$ 解析。对下式使用 Cauchy 估计即有 $f_n^{(k)}$ 的收敛结果：
 
-$$f_n^{(k)}(z) - f^{(k)}(z) = \frac{k!}{2\pi\mathrm i} \int_\gamma \frac{f_n(w) - f(w)}{(w - z)^{k+1}} \mathrm dz$$
+$$f_n^{(k)}(z) - f^{(k)}(z) = \frac{k!}{2\pi\mathrm i} \int_\gamma \frac{f_n(w) - f(w)}{(w - z)^{k+1}} \mathrm dw$$
 
-如果我们记区域 $G$ 上解析函数构成的空间为 $H(G)$，沿用 $C(G, \Complex)$ 的度量，则它也是完备的。
+如果我们记区域 $G$ 上解析函数构成的空间为 $H(G)$，沿用 $C(G, \R)$ 的度量，则它也是完备的。
 
 {% <theorem title="Hurwitz 定理"> %}
-设 $H(G)$ 中 $\{f_n\} \to f$，设 $f$ 不恒为零，某个闭圆盘 $\overline{B(a, R)} \subset G$，$f$ 在其边界非零，则存在 $N$，对 $n > N$，$f$ 与 $f_n$ 在圆盘内部零点数相等。
+设 $H(G)$ 中 $f_n \to f$，设 $f$ 不恒为零，某个闭圆盘 $\overline{B(a, R)} \subset G$，$f$ 在其边界非零，则存在 $N$，对 $n > N$，$f$ 与 $f_n$ 在圆盘内部零点数相等。
 {% </theorem> %}
 
-设 $\delta = \inf \set{\vert f(z) \vert | \vert z - a \vert = R} > 0$，则存在 $N$ 使得对应 $f_n$ 在边界上绝对值大于 $\delta/2$，从而 $|f(z) - f_n(z)| \leq |f(z)| + |f_n(z)|$，使用 Rouché 定理得证。
-
-其推论是，如果 $f_n$ 在 $G$ 上从不消没，则 $f$ 恒为零或者从不消没。
+使用 Rouché 定理证明。其推论是，如果 $f_n$ 在 $G$ 上从不消没，则 $f$ 恒为零或者从不消没。
 
 {% <definition title="局部有界"> %}
 集合 $\mathscr F \subseteq H(G)$ 称为局部有界的，如果对每个点 $a$ 存在常数 $M$ 与 $r > 0$，对 $f \in \mathscr F$ 与 $|z - a| < r$ 有 $|f(z)| \leq M$.
@@ -199,7 +197,7 @@ $$f(z) = C \int_{z_0}^z \prod_{i=1}^n (w - x_i)^{\beta_i/\pi - 1} \mathrm dw + C
 
 例如对于正方形，取 $-1, 0, 1, \infty$，有：
 
-$$f(z) = \mathrm i \int_0^z \frac{\mathrm dz}{\sqrt{w(w - 1)(w + 1)}}$$
+$$f(z) = \mathrm i \int_0^z \frac{\mathrm dw}{\sqrt{w(w - 1)(w + 1)}}$$
 
 ## 无穷乘积
 ### Weierstrass 分解定理
@@ -248,7 +246,7 @@ $$\Gamma(z) = \frac{e^{-\gamma z}} z \prod_{n=1}^\infty \left(1 + \frac z n\righ
 
 $$\zeta(z) = \sum_{n=1}^\infty n^{-z}$$
 
-$\zeta$ 函数定义为平面上的全纯函数，只在 $z = 1$ 处有孤立极点，且 $\mathrm{Res}(\zeta; 1) = 1$，且在 $z \neq 1$ 处满足 Riemann 函数方程。
+$\zeta$ 函数定义为平面上的亚纯函数，只在 $z = 1$ 处有孤立极点，且 $\mathrm{Res}(\zeta; 1) = 1$，且在 $z \neq 1$ 处满足 Riemann 函数方程。
 {% </definition> %}
 
 称 $-2, -4, -6, \cdots$ 是 $\zeta$ 的平凡零点。
@@ -259,6 +257,8 @@ $\zeta$ 函数定义为平面上的全纯函数，只在 $z = 1$ 处有孤立极
 $$\zeta(4) = -\frac 1 2 \mathrm{Res}(f; 0) = \frac{\pi^4}{90}$$
 {% </note> %}
 
-{% <theorem title="Riemann 定理"> %}
+{% <theorem title="Riemann 假设"> %}
 若 $z$ 是 $\zeta$ 函数的零点，且 $0 \leq \operatorname{Re} z \leq 1$，则有 $\operatorname{Re} z = 1/2$.
 {% </theorem> %}
+
+此问题已被宣布证明。

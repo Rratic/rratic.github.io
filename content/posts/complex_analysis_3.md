@@ -62,7 +62,7 @@ $$a_n = \frac 1 {2\pi\mathrm i} \int_{|w - z_0| = r} \frac{f(w)}{(w - z_0)^{n+1}
 4. $f(z)$ 在 $z_0$ 的 Laurent 展式的主部有且仅有有限项非 $0$
 {% </theorem> %}
 
-证明 (3) 推 (4) 只需要考虑，对 $z_0$ 是 $1 / f(z)$ 的 $m$ 阶零点（补充定义后），设在邻域内 $(z - z_0)^m g(z)$，则由 $1 / g(z)$ 解析即可。此时也称 $m$ 为极点的**阶数**，对应最小的正整数使得 $a_{-m}$ 非零。
+证明 (3) 推 (4) 只需要考虑，对 $z_0$ 是 $1 / f(z)$ 的 $m$ 阶零点（补充定义后），设在邻域内 $(z - z_0)^m g(z)$，则由 $1 / g(z)$ 解析即可。此时也称 $m$ 为极点的**阶数**，对应最大的正整数使得 $a_{-m}$ 非零。
 
 {% <theorem title="本性奇点"> %}
 以下条件等价：
@@ -147,27 +147,25 @@ $$\int_\Gamma f(z) \mathrm{d}z = \int_{|z-z_0|=\rho} f(z) \mathrm{d}z$$
 
 $$\frac{1}{2\pi\mathrm{i}} \int_{|z-z_0|=\rho} f(z)\mathrm{d}z = a_{-1}$$
 
-定义上式为 $f$ 在 $z_0$ 处的**留数**，记作 $\mathrm{Res}_{z=z_0} f(z) \mathrm dz$，另定义无穷处的留数为：
+定义上式为 $f$ 在 $z_0$ 处的**留数**，记作 $\mathrm{Res}(f; z_0)$，另定义无穷处的留数为：
 
-$$-\frac 1 {2\pi\mathrm i} \int_{|z| = \rho} f(z) \mathrm dz$$
-
-由于我们是对 $1$-形式 $f(z) \mathrm dz$ 定义的，这不依赖坐标选取。
+$$-\frac 1 {2\pi\mathrm i} \int_{|z|=\rho} f(z) \mathrm dz = \mathrm{Res}(1/f(1/z); 0)$$
 
 在 $z_0$ 为 $m$ 阶极点时，记 $g(z) = (z - z_0)^m f(z)$，使用 $g$ 在 $z_0$ 处的 Taylor 展开式有：
 
-$$\mathrm{Res}_{z = z_0} f(z) \mathrm dz = \frac 1 {(m - 1)!}g^{(m - 1)}(z_0)$$
+$$\mathrm{Res}(f; z_0) = \frac 1 {(m - 1)!}g^{(m - 1)}(z_0)$$
 
 {% <theorem title="留数定理"> %}
-$\Omega$ 是 $\bar{\Complex}$ 中以有限条逐段光滑曲线为边界的区域且 $\infty \notin \partial \Omega$，其内部有点 $z_1, z_2, \dots, z_n$，设 $f$ 在 $\Omega$ 中除这些点之外解析，在 $\bar{\Omega}$ 中除这些点之外连续，则：
+$\Omega$ 是 $\bar{\Complex}$ 中以有限条逐段光滑曲线为边界的区域且 $\infty \notin \partial \Omega$，其内部有（允许 $\infty$）点 $z_1, z_2, \dots, z_n$，设 $f$ 在 $\Omega$ 中除这些点之外解析，在 $\bar{\Omega}$ 中除这些点之外连续，则：
 
-$$\int_{\partial\Omega} f(z) \mathrm dz = 2\pi\mathrm i \sum_{i=1}^n \mathrm{Res}_{z=z_i} f(z) \mathrm dz$$
+$$\int_{\partial\Omega} f(z) \mathrm dz = 2\pi\mathrm i \sum_{i=1}^n \mathrm{Res}(f; z_i)$$
 {% </theorem> %}
 
 可从 Cauchy 公式推出。
 
 一种补充情况是，若 $f$ 在 $\bar{\Complex}$ 内除 $z_1, z_2, \dots, z_n$ 外解析，则
 
-$$\sum_{i=1}^n \mathrm{Res} _{z=z_i} f(z) \mathrm dz + \mathrm{Res} _{z=\infty} f(z) \mathrm dz = 0$$
+$$\sum_{i=1}^n \mathrm{Res}(f; z_i) + \mathrm{Res}(f; \infty) = 0$$
 
 ### 定积分计算
 许多 $\R$ 上难以处理的定积分问题可以放到 $\Complex$ 上来算。
@@ -178,7 +176,7 @@ $$
 \begin{split} \int_0^{2\pi} \frac{\mathrm{d}\theta}{a + b\cos\theta}
 &= \int_0^{2\pi} \frac{\mathrm{d}z / \mathrm iz}{a + b(z + 1/z)/2} \\\\
 &= \frac 2 {\mathrm i} \int_{|z| = 1} \frac{\mathrm dz}{bz^2 + 2az + b} \\\\
-&= 4\pi \mathrm{Res}_{z = (-a + \sqrt{a^2 - b^2}) / b} \left(\frac{\mathrm dz}{bz^2 + 2az + b}\right) \\\\
+&= 4\pi \cdot \mathrm{Res}\left(\frac 1 {bz^2 + 2az + b}; \frac{-a + \sqrt{a^2 - b^2}} b\right) \\\\
 &= \frac{2\pi}{\sqrt{a^2 - b^2}}
 \end{split}
 $$
@@ -187,11 +185,11 @@ $$
 
 计算下式需要手动建立回路：
 
-$$\int_0^{+\infty} \frac 1 {(1 + z^2)^{n + 1}} \mathrm dx$$
+$$\int_0^{+\infty} \frac 1 {(1 + x^2)^{n + 1}} \mathrm dx$$
 
 令 $\gamma$ 是从 $R$ 顺时针转到 $-R$ 的路径，则：
 
-$$\int_{-R}^R f(z) \mathrm dz + \int_\gamma f(z)\mathrm dz = 2\pi\mathrm i \cdot \mathrm{Res}_{z = \mathrm i} f(z) \mathrm dz = \frac{(2n-1)!!}{(2n)!!} \pi$$
+$$\int_{-R}^R f(z) \mathrm dz + \int_\gamma f(z)\mathrm dz = 2\pi\mathrm i \cdot \mathrm{Res}(f; \mathrm i) = \frac{(2n-1)!!}{(2n)!!} \pi$$
 
 令 $R \to +\infty$ 有 $\int_\gamma f(z)\mathrm dz \to 0$，故结果为 $\pi (2n-1)!! / 2(2n)!!$.
 
@@ -199,7 +197,7 @@ $$\int_{-R}^R f(z) \mathrm dz + \int_\gamma f(z)\mathrm dz = 2\pi\mathrm i \cdot
 
 对下式我们选取半环形回路得到 $\pi / 2$：
 
-$$\int_0^{+\infty} \frac{\sin x}{x} \mathrm{d}x = \operatorname{Im} \int_0^{+\infty} \frac{e^{\mathrm ix}} x \mathrm{d}x$$
+$$\int_0^{+\infty} \frac{\sin x}{x} \mathrm{d}x = \lim_{R \to \infty} \operatorname{Im} \int_0^R \frac{e^{\mathrm ix}} x \mathrm{d}x$$
 
 ![Residue Half Ring](/images/complex/res_half_ring.svg)
 

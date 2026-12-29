@@ -52,9 +52,9 @@ $$f(z) = f(z_0) + f'(z_0) (z - z_0) + o(z - z_0)$$
 易见这个定理说的是路径积分的值只与起点、终点有关，而与选取的路径无关，故给出：
 
 {% <theorem title="Cauchy 定理（同伦版）"> %}
-设可求长曲线 $\gamma_1, \gamma_2$ 有[同伦](@/posts/geometry_2_final.md) $H$，$K = H([0, 1]^2)$ 紧，且存在开集 $\Omega \supseteq K$ 使 $f$ 在其上全纯，则：
+设可求长曲线 $\gamma_1, \gamma_2$ 有[定端同伦](@/posts/geometry_2_final.md) $H$，$K = H([0, 1]^2)$ 紧，且存在开集 $\Omega \supseteq K$ 使 $f$ 在其上全纯，则：
 
-$$\int_{\gamma_1} f(z)\mathrm{d}z = \int_{\gamma_2} f(z)\mathrm{d}z$$
+$$\int_{\gamma_1} f(z) \mathrm dz = \int_{\gamma_2} f(z) \mathrm dz$$
 {% </theorem> %}
 
 取充分大的 $N$，使得分成 $N \times N$ 的小方格后每一块在某个 $\Omega$ 中开圆盘中，由正常版 Cauchy 定理知其上积分与路径无关，拼在一起即可。Cauchy 定理的同调版本略去。
@@ -89,8 +89,10 @@ $$f(z) = \sum_{n=0}^{+\infty} \frac{1}{2\pi\mathrm{i}}(z - z_0)^n \oint_{|w-z_0|
 对于 $|z - z_0| < \rho, \overline{D(z_0, \rho)} \subset \Omega$ 都有上述式子成立，故对定义域圆盘的解析函数，在圆心处幂级数展开总是在整个圆盘上收敛。定义域 $\Complex$ 的解析函数同理，我们称为**整函数**（entire function），其中不为多项式的称为**超越整函数**，幂级数展开如下：
 
 $$
-f(z) = \sum_{n=0}^{+\infty} a_k z^k \\\\
-a_k = \frac{f^{(k)}(0)}{k!} = \frac 1 {2\pi\mathrm i} \oint_{|w|=r} \frac{f(w)}{w^{k+1}} \mathrm dw
+\begin{aligned}
+f(z) &= \sum_{k=0}^{+\infty} a_k z^k \\\\
+a_k &= \frac{f^{(k)}(0)}{k!} = \frac 1 {2\pi\mathrm i} \oint_{|w|=r} \frac{f(w)}{w^{k+1}} \mathrm dw
+\end{aligned}
 $$
 
 {% <theorem title="Morera 定理"> %}
@@ -297,4 +299,4 @@ $$
 
 就可定义分段光滑曲线的非欧长度、非欧距离、测地线等，此过程与[一般的做法](@/posts/riemannian_geometry_1.md)相同：
 
-$$\rho(z_1, z_2) = 2\tanh^{-1} \left|\frac{z_1 - z_2}{1 - \bar{z_1}z_2}\right|$$
+$$\rho(z_1, z_2) = \tanh^{-1} \left|\frac{z_1 - z_2}{1 - \bar{z_1}z_2}\right|$$

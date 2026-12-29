@@ -37,7 +37,7 @@ $$\gamma: [\alpha, \beta] \to \Complex$$
 
 以类似的方式，我们可以定义导数。
 
-易知，复值函数 $f = u + \mathrm{i}v$ 在 $x+y\mathrm{i}$ 处可导的充要条件是 $\partial u / \partial x$，$\partial u / \partial y$，$\partial v / \partial x$ 与 $\partial v / \partial y$ 在 $z$ 处存在，且满足如下 Cauchy-Riemann 条件：
+易知，若复值函数 $f = u + \mathrm iv$ 在 $x + y\mathrm i$ 处可导，则 $\partial u / \partial x$，$\partial u / \partial y$，$\partial v / \partial x$ 与 $\partial v / \partial y$ 在 $z$ 处存在，且满足如下 Cauchy-Riemann 条件：
 
 $$
 \begin{cases}

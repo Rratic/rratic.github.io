@@ -65,6 +65,10 @@ $$
 - $\mathbb E(f(X) \cdot Y|X) = f(X) \cdot \mathbb E(Y|X)$
 - 重期望公式 $\mathbb EY = \mathbb E\mathbb E(Y|X)$
 
+类似定义条件方差 $\mathrm{Var}(Y|X) = \mathbb E(Y^2|X) - [\mathbb E(Y|X)]^2$，有全方差公式：
+
+$$\mathrm{Var}(Y) = \mathbb E(\mathrm{Var}(Y|X)) + \mathrm{Var}(\mathbb E(Y|X))$$
+
 ### 方差
 **方差**即二阶中心矩，记作 $\mathrm{Var}(X)$，其平方根记作 $\sigma_X$，称为**标准差**。我们有：
 
