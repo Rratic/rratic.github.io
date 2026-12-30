@@ -466,7 +466,7 @@ $$\mathrm{succ} _W(w): \equiv \mathrm{sup}(1 _{\mathbf 2}, \lambda (u: \mathbf 1
 许多普通的严格正归纳类型都可以编码为 W-type 或由它进一步构造，不过证明助手通常直接提供更方便的一般归纳声明，读者可参考[如何把模式匹配编译为归纳子](https://zhuanlan.zhihu.com/p/97737374)。
 
 ### MLTT 的元性质
-MLTT 有许多重要的[元性质](@/posts/logic_1.md)。对带有通常计算规则的核心 MLTT，可以证明很强的[正规性](@/posts/lambda_calculus.md#jargon)结果，但具体定理依赖所采用的 $\eta$ 规则、宇宙和归纳类型等细节。
+MLTT 有许多重要的[元性质](@/posts/logic_1.md)。对带有通常计算规则的核心 MLTT，可以证明很强的[正规性](@/posts/rewriting_systems.md)结果，但具体定理依赖所采用的 $\eta$ 规则、宇宙和归纳类型等细节。
 
 通过复杂的方法可以证明 MLTT 的典范性（canonicity），这刻画典范形式的形态，如：若 $n: \N$ 没有自由变量，则 $n$ 应当计算到 $0$ 或有限次 $\mathrm{succ}$ 作用于 $0$ 得到的结果。典范性可以推出自洽性，因为空类型没有构造器。典范性也与可判定性密切相关。
 

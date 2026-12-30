@@ -1,7 +1,7 @@
 +++
-title = "无类型 λ 演算与重写系统"
+title = "无类型 λ 演算及其通用性"
 date = 2025-03-22
-updated = 2026-07-30
+updated = 2026-12-30
 
 [extra]
 math = true
@@ -14,10 +14,11 @@ categories = ["基石"]
 
 <!-- more -->
 
-本站提供了一个[在线演绎器](/playground/lambda-calculus/)，其中使用 `@eval` 命令仅会使用 [β-归约](#evaluation-rules)按[正则次序](#evaluation-order)进行求值，使用 `@simp` 会额外尝试使用 [η-等价](#evaluation-rules)进行简化。输出使用 de Brujin 无名表示（`#i` 表示从里到外第 $i$ 层函数声明对应的参数）。想要自行编写解释器的读者可参考其仓库 [Rratic/my-lam](https://github.com/Rratic/my-lam).
+本站提供了一个[在线演绎器](/playground/lambda-calculus/)，其中使用 `@eval` 命令仅会使用 [β-归约](#evaluation-rules)按[正则次序](#evaluation-order)进行求值，使用 `@simp` 会额外尝试使用 [η-等价](#evaluation-rules)进行简化。输出使用 de Brujin 无名表示（`#i` 表示从里到外第 $i$ 层函数声明对应的参数）。
 
 ## 语法 {#grammar}
-一个 λ-表达式被递归定义为有限次使用以下规则得到的表达式：
+### λ-表达式 {#lambda-expression}
+λ 演算的语法可以递归地给出。[^paper-invention]一个 λ-表达式是有限次使用以下规则得到的表达式。
 * 变量名是 λ-表达式，如 $x$
 * 函数声明是 λ-表达式，写作 $\lambda x.\ E$，其中 $x$ 是变量名，表示参数；$E$ 是 λ-表达式，表示函数体，理解为创建了一个匿名的函数，满足 $f(x) = E$
 * 函数应用是 λ-表达式，写作 $E_1\ E_2$，其中 $E_1, E_2$ 都是 λ-表达式，理解为把 $E_1$ 作用于 $E_2$，即一般语境所说的 $E_1(E_2)$
@@ -32,7 +33,7 @@ E = x           // variables
 一些简单的例子：
 * 恒等函数 $\lambda x.\ x$
 * 返回恒等函数的函数 $\lambda y.\ (\lambda x.\ x)$ 这里的 $y$ 参数被忽略了，引入参数而不使用它是被允许的
-* 表示复合的函数 $\circ = \lambda g.\ \lambda f.\ \lambda x.\ g\ (f\ x)$
+* 表示复合的函数 $\circ$，定义为 $\lambda g.\ \lambda f.\ \lambda x.\ g\ (f\ x)$
 
 在书写时，常常省略括号。对此的惯例是：
 * 函数声明时，函数体尽可能向右扩展
@@ -89,76 +90,84 @@ $$(\lambda y.\ M)[N/x] = \lambda z.\ M[z/y][N/x]$$
 例如，若直接计算 $(\lambda y.\ x)[y/x]$，会错误地得到 $\lambda y.\ y$；正确做法是先重命名约束变量，从而得到 $(\lambda z.\ x)[y/x] = \lambda z.\ y$。这种不改变自由变量约束关系的替换称为捕获规避替换（capture-avoiding substitution）。
 
 ### 求值规则 {#evaluation-rules}
-求值规则包括：
+求值规则包括以下三者（也可以称为转换（conversion））：
 * $\alpha$-重命名，在避免变量捕获的前提下改变约束变量名。例如 $\lambda x.\ x\ (\lambda x.\ x)$ 可重命名为 $\lambda x.\ x\ (\lambda y.\ y)$；一般地，若 $y \notin \operatorname{FV}(M)$，则 $\lambda x.\ M$ 与 $\lambda y.\ M[y/x]$ 是 $\alpha$-等价的
 * $\beta$-归约（reduction），在应用时将实参代入函数体，即 $(\lambda x.\ M)\ N \to_\beta M[N/x]$，例如 $(\lambda x.\ x)\ (\lambda y.\ y)\to_\beta\lambda y.\ y$
 * $\eta$-归约，若 $x \notin \operatorname{FV}(M)$，则 $\lambda x.\ M\ x \to_\eta M$；两者对任意参数具有相同的作用，因而也称 $\eta$-等价
 
-这三者均可称为转换（conversion）。
-
 ### 组合子 {#combinator}
 类似于 λ-演算但有所不同，组合子希望不使用变量来描述函数：
 
-{% <example title="SKI 演算"> %}
-我们定义：
-* $I = \lambda x.\ x$
-* $K = \lambda x.\ \lambda y.\ x$
-* $S = \lambda x.\ \lambda y.\ \lambda z.\ x\ z\ (y\ z)$
+{% <definition title="SKI 组合子"> %}
+$$
+\begin{align*}
+\mathrm I &= \lambda x.\ x \\\\
+\mathrm K &= \lambda x.\ \lambda y.\ x \\\\
+\mathrm S &= \lambda x.\ \lambda y.\ \lambda z.\ x\ z\ (y\ z)
+\end{align*}
+$$
+{% </definition> %}
 
-读者可自行验证以下推导：
-```txt
-  S K K
-= λz. K z (K z)
-= λz. z
-= I
-```
-{% </example> %}
+{% <note> %}
+$$
+\begin{split} \mathrm{S\ K\ K}
+&= \lambda z.\ \mathrm K\ z\ (\mathrm K\ z) \\\\
+&= \lambda z.\ z \\\\
+&= \mathrm I
+\end{split}
+$$
+{% </note> %}
 
-使用这些组合子可以一般地表达 Lambda 表达式，因为：
-- $\lambda x.\ x$ 可写为 $I$
-- $\lambda x.\ A$ 其中 $A$ 不含有 $x$ 可写为 $K\ A$
-- $\lambda x.\ A\ B$ 可写为 $S\ (\lambda x.\ A)\ (\lambda x.\ B)$
+使用这些组合子可以一般地表达 λ-表达式，因为：
+- $\lambda x.\ x$ 可写为 $\mathrm I$
+- $\lambda x.\ A$ 其中 $A$ 不含有 $x$ 可写为 $\mathrm K\ A$
+- $\lambda x.\ A\ B$ 可写为 $\mathrm S\ (\lambda x.\ A)\ (\lambda x.\ B)$
 
-{% <example title="Iota 组合子"> %}
-我们定义 $\iota = \lambda f.\ ((f\ S)\ K)$，读者可自行验证：
-* $\iota\ \iota = I$
-* $\iota\ (\iota\ I) = K$
-* $\iota\ K = S$
-{% </example> %}
+{% <definition title="ι 组合子"> %}
+$$\iota = \lambda f.\ ((f\ \mathrm S)\ \mathrm K)$$
+{% </definition> %}
+
+仅用 ι 组合子就可以一般地表达 λ-表达式，因为：
+
+$$
+\begin{align*}
+\iota\ \iota &= \mathrm I \\\\
+\iota\ (\iota\ I) &= \mathrm K \\\\
+\iota\ \mathrm K &= \mathrm S
+\end{align*}
+$$
 
 ### 求值顺序 {#evaluation-order}
-考虑函数应用 $(\lambda y.\ (\lambda x.\ x)\ y)\ E$，它有两种计算方法：
-* 先求内层，得到 $(\lambda y.\ y)\ E$，然后得到 $E$
-* 先求外层，得到 $(\lambda x.\ x)\ E$，然后得到 $E$
+考虑表达式 $(\lambda y.\ (\lambda x.\ x)\ y)\ E$，它有多处可以进行 $\beta$-归约，既可以先化简函数体，也可以直接代入参数：
 
-一般来说，有如下几种常用的不同计算方式：
+- 先求内层，得到 $(\lambda y.\ y)\ E$，然后得到 $E$
+- 先求外层，得到 $(\lambda x.\ x)\ E$，然后得到 $E$
 
-一种是在函数应用前先计算函数参数的值，称为应用次序（Applicative Order），在实际语言中对应 call-by-value / eager evaluation；另一种是不预先计算实参，代入函数体后在需要时求值，通常称为 call-by-name；加上共享可实现 call-by-need / lazy evaluation.
+把 $\alpha$-等价的表达式视为相同，以 $\beta$-归约为一步重写，就得到了一个[重写系统](@/posts/rewriting_systems.md)。若一个表达式中已经找不到形如 $(\lambda x.\ M)\ N$ 的子表达式，就称它是 $\beta$-正规形式。
 
-每次归约最左最外的归约式的策略称为正则/标准次序（Normal Order）。如果表达式可以被归约到正规形式，那么标准次序总是能成功归约[^succeeds]，使用应用次序则可能陷入无限递归。
+由 Church–Rosser 定理，从同一个表达式出发，若按两种顺序归约都得到了正规形式，则所得结果必然 $\alpha$-等价。至于两种顺序能否都得到结果，则是另外一个问题。
+
+每次选取最左最外的可归约式，称为**正则次序**或标准次序（normal order）。只要表达式有正规形式，正则次序就一定能得到它。[^succeeds]若每次选取最左最内的可归约式，即采用**应用次序**（applicative order），就可能在求实参的值时陷入无限递归。
+
+例如，记 $\Omega = (\lambda x.\ x\ x)\ (\lambda x.\ x\ x)$，它经一步归约又得到自己。计算 $(\lambda x.\ y)\ \Omega$ 时，按正则次序可以一步得到 $y$，按应用次序则会一直归约 $\Omega$ 而无法停止。
 
 ## 不动点 {#fixed-point}
 ### 不动点组合子 {#fixed-point-combinator}
-事实上，对一般的函数 $f$，我们都可以找到不动点，此不动点与该函数的结构无关。
+事实上，对一般的函数 $f$，我们都可以找到不动点（即 $p = f\ p$），此不动点与该函数的结构无关（即存在固定的 $\mathrm Y$，使得 $p = \mathrm Y\ f$，也就是说 $\mathrm Y\ f = f\ (\mathrm Y\ f)$ 成立）。
 
-可以参阅[此文章的启发式推导](https://zhuanlan.zhihu.com/p/547191928)。大意如下：
-
-我们希望有一个一般的方法找到 $p$ 使得 $p = f\ p$，让 $p = Y\ f$，即 $Y\ f = f\ (Y\ f)$.
-
-可以看出 $p = Y\ f$ 展开后为形如无穷列 $f\ f\ f\ f\cdots$，不妨将该无穷列看成两段 $G\ G$，有 $G\ G = f\ (G\ G)$，可以看出一个构造 $G = \lambda x.\ f\ (x\ x)$.
+可以参阅[启发式推导](https://zhuanlan.zhihu.com/p/547191928)。大意是，可以看出 $p = \mathrm Y\ f$ 展开后为形如无穷列 $f\ f\ f\ f\cdots$，不妨将该无穷列看成两段 $G\ G$，有 $G\ G = f\ (G\ G)$，可以看出一个构造 $G = \lambda x.\ f\ (x\ x)$.
 
 从而我们找到了如下 Y 组合子：
 
-$$Y = \lambda f.\ (\lambda x.\ f\ (x\ x))\ (\lambda x.\ f\ (x\ x))$$
+$$\mathrm Y = \lambda f.\ (\lambda x.\ f\ (x\ x))\ (\lambda x.\ f\ (x\ x))$$
 
-不难验证：
-
-```txt
-  Y f
-= (λx. f (x x)) (λx. f (x x))
-= f ((λx. f (x x)) (λx. f (x x)))
-= f (Y f)
-```
+$$
+\begin{split} \mathrm Y\ f
+&= (λx.\ f\ (x\ x))\ (λx.\ f\ (x\ x)) \\\\
+&= f\ ((λx.\ f\ (x\ x))\ (λx.\ f\ (x\ x))) \\\\
+&= f\ (\mathrm Y\ f)
+\end{split}
+$$
 
 ### 递归 {#recursive-functions}
 Y 组合子可以用于实现递归。
@@ -175,7 +184,7 @@ $$f = \lambda \mathrm{fact}.\ \lambda n.\ \begin{cases} 1 & n < 2 \cr n\times \m
 = 2 × 1
 ```
 
-但使用应用次序，则会造成无限递归。
+若按值调用，为了把 $Y\ f$ 作为参数传给 $f$，必须先求出 $Y\ f$ 的值，这就造成了无限递归。
 ```txt
   Y f 2
 = f (Y f) 2
@@ -184,11 +193,11 @@ $$f = \lambda \mathrm{fact}.\ \lambda n.\ \begin{cases} 1 & n < 2 \cr n\times \m
 = ...
 ```
 
-此时需改用 Z 组合子，将参数改造成延迟求值的。
+此时可改用 Z 组合子，把递归调用放在一层函数声明内，等到收到参数时再求值。
 
-$$Z = \lambda f.\ (\lambda x.\ f\ (\lambda y.\ (x\ x)\ y))\ (\lambda x.\ f\ (\lambda y.\ (x\ x)\ y))$$
+$$\mathrm Z = \lambda f.\ (\lambda x.\ f\ (\lambda y.\ (x\ x)\ y))\ (\lambda x.\ f\ (\lambda y.\ (x\ x)\ y))$$
 
-这是因为在应用次序中有：
+按值调用时，函数声明本身已经是值，所以下式中的 $f$ 可以直接接收这个参数。
 
 ```txt
   Z f
@@ -197,12 +206,12 @@ $$Z = \lambda f.\ (\lambda x.\ f\ (\lambda y.\ (x\ x)\ y))\ (\lambda x.\ f\ (\la
 = f (λy. (Z f) y)
 ```
 
-从而：
+这样，只有在计算阶乘的递归分支时才会继续展开 $\mathrm Z\ f$，计算过程如下。
 
 ```txt
   Z f 2
 = f (λy. (Z f) y) 2
-= 2 × (λy. (Z f) y 1)
+= 2 × ((λy. (Z f) y) 1)
 = 2 × (Z f 1)
 = 2 × (f (λy. (Z f) y) 1)
 = 2 × 1
@@ -214,23 +223,29 @@ $$Z = \lambda f.\ (\lambda x.\ f\ (\lambda y.\ (x\ x)\ y))\ (\lambda x.\ f\ (\la
 ### 布尔值 {#datatype-boolean}
 布尔值支持二元逻辑运算，但其最重要的意义是实现条件判断。
 
-我们可以简单地定义 `true` 为 $\lambda x.\ \lambda y.\ x$，`false` 为 $\lambda x.\ \lambda y.\ y$. 这样，`if e then u else v` 就可被重写为 $e\ u\ v$.
+我们可以简单地定义 `true` 为 $\lambda x.\ \lambda y.\ x$，`false` 为 $\lambda x.\ \lambda y.\ y$，这样一来，`if e then u else v` 就可被重写为 $e\ u\ v$.
 
 ### 自然数 {#datatype-number}
-自然数可以被 Peano 公理所描述。其核心是，存在起点 0，并且每个自然数都有其后继。
+自然数可以被 Peano 公理所描述。其核心是，存在起点 $0$，并且每个自然数都有其后继。我们可以这样定义：
 
-在 Lambda 演算中，我们可以这样定义：
-
-$$\mathrm{iszero}\ n = n\ (\lambda b.\ \mathrm{false})\ \mathrm{true}$$
-$$0 = \lambda f.\ \lambda s.\ s$$
-$$1 = \lambda f.\ \lambda s.\ f\ s$$
-$$2 = \lambda f.\ \lambda s.\ f\ (f\ s)$$
+$$
+\begin{align*}
+\mathrm{iszero}\ n &= n\ (\lambda b.\ \mathrm{false})\ \mathrm{true} \\\\
+0 &= \lambda f.\ \lambda s.\ s \\\\
+1 &= \lambda f.\ \lambda s.\ f\ s \\\\
+2 &= \lambda f.\ \lambda s.\ f\ (f\ s)
+\end{align*}
+$$
 
 ……诸如此类。自然数的信息被表现在 $f$ 的层叠数目上，对其计算只需用 $s$ 给出的接口添加层叠数即可。
 
-$$\mathrm{succ}\ n = \lambda f.\ \lambda s.\ f\ (n\ f\ s)$$
-$$\mathrm{add}\ n_1\ n_2 = n_1\ \mathrm{succ}\ n_2$$
-$$\mathrm{mult}\ n_1\ n_2 = n_1\ (\mathrm{add}\ n_2)\ 0$$
+$$
+\begin{align*}
+\mathrm{succ}\ n &= \lambda f.\ \lambda s.\ f\ (n\ f\ s) \\\\
+\mathrm{add}\ n_1\ n_2 &= n_1\ \mathrm{succ}\ n_2 \\\\
+\mathrm{mult}\ n_1\ n_2 &= n_1\ (\mathrm{add}\ n_2)\ 0
+\end{align*}
+$$
 
 举个例子：
 ```txt
@@ -253,74 +268,17 @@ $$\mathrm{mult}\ n_1\ n_2 = n_1\ (\mathrm{add}\ n_2)\ 0$$
 Church 进一步构造了判定自然数是否相等的函数，从而能够编码 Diophantus 方程。[^diophantus]
 
 ### 列表 {#datatype-list}
-构造基于这一思想：将“如何遍历列表”的问题放到使用列表时。
-```rust
-let nil = λc. λn. n // 空列表
-
-// h 表示在开头添加的元素
-// t 是之后的列表部分
-let cons = λh. λt. λc. λn. c h (t c n)
-
-cons 1 (cons 2 (cons 3 nil)) // 构造列表示例
-// = λc. λn. c 1 (λc. λn. c 2 (λc. λn. c 3 (λc. λn. n)))
-```
-
-## 重写系统 {#rewriting-systems}
-### 术语 {#jargon}
-**重写**是将表达式的一部分替换为其它表达式的过程，可以看作一种关系或者一组规则，在这里，规则包括 $\alpha, \beta, \eta$ 三种归约。
-
-在此之上，**重写系统**是由一个表达式的集合和表达式到表达式之间的重写关系组成的结构，类似于有向图。我们记表达式的集合 $E$，重写关系 $(\to) \subset E\times E$.
-
-用 $\stackrel \ast \to$ 表示将 $\to$ 应用任意自然数次的版本。用双向箭头 $\stackrel \ast \leftrightarrow$ 表示两边都可的版本。
-
-### 正规性 {#normalization}
-对于重写系统 $E$ 和 $a \in E$，如果不存在 $b$ 使 $a \to b$，那么 $a$ 是一个**正规形式/既约形式**。因此 Ω 组合子虽然满足 $\Omega \stackrel{\ast}{\to} \psi \iff \psi = \Omega$，却不是正规形式。
-
-若重写系统中任意表达式都能通过某个特定的顺序重写为正规形式，那么该重写系统是**弱正规/弱停机**的。
-
-若重写系统中任意表达式都能通过任意顺序重写为正规形式，那么该重写系统是**强正规/强停机**的。
-
-### 合流性 {#confluence}
-若对于重写系统 $E$ 和任意 $a, b, c \in E$，一旦成立 $b \stackrel \ast \gets a \stackrel \ast \to c$，就存在 $d$ 使得 $b \stackrel \ast \to d \stackrel \ast \gets c$，那么 $E$ 是合流的。
+构造基于这一思想：将“如何遍历列表”的问题放到使用列表时。约定用 `nil` 表示空列表，`cons h t` 构造头为 `h`，尾为 `t` 的列表，可以写为：
 
 $$
-\begin{CD}
-    a @>\ast>> b \cr
-    @V\ast VV @VV\ast V \cr
-    c @>>\ast> d
-\end{CD}
+\begin{align*}
+\mathrm{nil} &= λc.\ λn.\ n \\\\
+\mathrm{cons} &= λh.\ λt.\ λc.\ λn.\ c\ h\ (t\ c\ n)
+\end{align*}
 $$
-
-{% <example title="Church–Rosser 定理"> %}
-λ 演算具有合流性。
-{% </example> %}
-
-参考了文献 [D. Kozen/Church–Rosser Made Easy](https://www.cs.cornell.edu/~kozen/Papers/ChurchRosser.pdf)[^paper-proof] 列举的其它证明方式。其本身的证明包含了过多未声明含义的术语，且包含了今天看来不必要的步骤，例如，使用了包含序列的集合来定义树[^prefix-tree]，并混用术语。此外，你可以[在此](https://pauillac.inria.fr/~huet/PUBLIC/residuals.pdf)找到一个使用 Coq 形式化验证的证明。
-
-以下将对证明思路进行摘要。
-
-首先，α-等价关系的刻画是易完成的。只需考虑 β-归约，全体的合法 Lambda 表达式记作 $\omega = \omega^{\ast}/\sim _\alpha$.
-
-一步 β-归约是之前定义的 $(\lambda x.\ a)\ b\to a[b/x]$。多步归约就是之前定义的 $\stackrel{\ast}{\to}$，我们重新记作 $\twoheadrightarrow$，它也可看作一步 β-归约的自反传递闭包。
-
-证明中最大的难题是归约时，内部的可归约式结构可能被破坏。
-
-为此，我们定义并行归约（parallel reduction），使用符号 $\Longrightarrow$ 标记，满足：
-- $x\Longrightarrow x$
-- 若 $M\Longrightarrow M'$ 则 $\lambda x.\ M\Longrightarrow \lambda x.\ M'$
-- 若 $M\Longrightarrow M'$ 且 $N\Longrightarrow N'$ 则 $M\ N\Longrightarrow M'\ N'$
-- 若 $M\Longrightarrow M'$ 且 $N\Longrightarrow N'$ 则 $(\lambda x.\ M)\ N\Longrightarrow M'[N'/x]$
-
-容易证明并行归约是合流的。
-
-而后，存在包含关系 $(\to)\subset(\Longrightarrow)\subset(\twoheadrightarrow)=(\stackrel{\ast}{\Longrightarrow})$ 其中最后一点可以分别说明两边的包含关系。
-
-由此，λ 演算具有合流性。
 
 ---
 
 [^paper-invention]: Alonzo Church, *The Calculi of Lambda-Conversion* (Princeton, NJ: Princeton University Press, 1941).
 [^succeeds]: 其证明超出了本文范围，可参考标准教材如 *The Lambda Calculus: Its Syntax and Semantics* 中的证明。
 [^diophantus]: Alonzo Church, “An Unsolvable Problem of Elementary Number Theory,” *American Journal of Mathematics* 58 (1936): 345.
-[^paper-proof]: Marco Gavanelli and Toni Mancini, "Preface," *Fundamenta Informaticae* 102, no. 3-4 (2010), <https://doi.org/10.3233/FI-2010-306>.
-[^prefix-tree]: 考虑对前缀闭（prefix-closed）的集合，对每个元素 $s$，均有 $s$ 的前缀在集合中。例如，使用 $\set{\epsilon, a, ab, ac, abd}$ 表示一个树的父子关系，其中 $\epsilon$ 表示空序列。
