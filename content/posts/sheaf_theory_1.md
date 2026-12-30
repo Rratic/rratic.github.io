@@ -126,7 +126,7 @@ $$
 $$
 \check H^p(\mathfrak U, \mathcal F)
 = \frac{\ker(\delta^p: \check C^p \to \check C^{p+1})}
-{\operatorname{im}(\delta^{p-1}: \check C^{p-1} \to \check C^p)}
+{\im(\delta^{p-1}: \check C^{p-1} \to \check C^p)}
 $$
 
 这里约定 $\check C^{-1} = 0$、$\delta^{-1} = 0$，从而 $\check H^0(\mathfrak U, \mathcal F) \cong \mathcal F(X)$.

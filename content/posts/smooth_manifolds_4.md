@@ -36,7 +36,7 @@ $$\chi(X) = \sum (-1)^\lambda \beta_\lambda$$
 对有限单纯复形，Euler 示性数等于各维数单形个数的交错和。
 {% </theorem> %}
 
-记 $Z_i = \ker \partial_i, B_i = \operatorname{im} \partial_{i+1}$，因为 $\dim C_i = \dim Z_i + \dim B_{i-1} = \beta_i + \dim B_i + \dim B_{i-1}$，有：
+记 $Z_i = \ker \partial_i, B_i = \im \partial_{i+1}$，因为 $\dim C_i = \dim Z_i + \dim B_{i-1} = \beta_i + \dim B_i + \dim B_{i-1}$，有：
 
 $$\chi(X) = \sum (-1)^i \dim C_i - \sum (-1)^i \dim B_i - \sum (-1)^i \dim B_{i-1}$$
 

@@ -50,7 +50,7 @@ $$
 $$
 {% </theorem> %}
 
-对 $f \in \mathrm{Hom}_G(V, W)$，有 $\ker f$ 与 $\operatorname{Im} f$ 都是 $G$-不变子空间。由不可约性 $f$ 要么是同构要么是零同态。不妨设 $V = W$，存在非零的 $v$ 使得 $f(v) = \lambda v$，有 $\ker (f - \lambda \mathbf 1_V)$ 非零，故 $\ker (f - \lambda \mathbf 1_V) = V$，只有 $f = \lambda \mathbf 1_V$ 得证。
+对 $f \in \mathrm{Hom}_G(V, W)$，有 $\ker f$ 与 $\im f$ 都是 $G$-不变子空间。由不可约性 $f$ 要么是同构要么是零同态。不妨设 $V = W$，存在非零的 $v$ 使得 $f(v) = \lambda v$，有 $\ker (f - \lambda \mathbf 1_V)$ 非零，故 $\ker (f - \lambda \mathbf 1_V) = V$，只有 $f = \lambda \mathbf 1_V$ 得证。
 
 {% <definition title="类函数"> %}
 类函数是指满足下式的 $f: G \to \Complex$，其全体记为 $\mathrm{Cf}(G)$：
@@ -132,9 +132,9 @@ $$P = \frac 1 {|G|} \sum_{g \in G} \rho(g)$$
 
 展开知 $P^2 = P$ 是投影映射，且由 $\rho(h) \cdot P = P$ 知：
 
-$$\operatorname{Im} P = \set{v \in V | \rho(g)v = v, \forall g}$$
+$$\im P = \set{v \in V | \rho(g)v = v, \forall g}$$
 
-考虑 $V = \operatorname{Im} P \oplus \ker P$ 有 $\mathrm{tr}(P) = \dim (\operatorname{Im} P)$，现在代入 $\mathrm{Hom}(W, V)$ 即可。
+考虑 $V = \im P \oplus \ker P$ 有 $\mathrm{tr}(P) = \dim (\im P)$，现在代入 $\mathrm{Hom}(W, V)$ 即可。
 
 ---
 

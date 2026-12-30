@@ -3,5 +3,10 @@
 {%- endif %}
 
 {%- if page.extra.math %}
+{%- if page.extra.macros is defined %}
+<script>
+window.zolaPageMacros = {{ page.extra.macros | json_encode() | safe }};
+</script>
+{%- endif %}
 <script src="/scripts/maths.js"></script>
 {%- endif %}

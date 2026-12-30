@@ -5,6 +5,7 @@ updated = 2026-12-30
 
 [extra]
 math = true
+macros = { "\\lam" = "\\lambda #1.\\,#2" }
 
 [taxonomies]
 categories = ["基石"]
@@ -20,7 +21,7 @@ categories = ["基石"]
 ### λ-表达式 {#lambda-expression}
 λ 演算的语法可以递归地给出。[^paper-invention]一个 λ-表达式是有限次使用以下规则得到的表达式。
 * 变量名是 λ-表达式，如 $x$
-* 函数声明是 λ-表达式，写作 $\lambda x.\ E$，其中 $x$ 是变量名，表示参数；$E$ 是 λ-表达式，表示函数体，理解为创建了一个匿名的函数，满足 $f(x) = E$
+* 函数声明是 λ-表达式，写作 $\lam x E$，其中 $x$ 是变量名，表示参数；$E$ 是 λ-表达式，表示函数体，理解为创建了一个匿名的函数，满足 $f(x) = E$
 * 函数应用是 λ-表达式，写作 $E_1\ E_2$，其中 $E_1, E_2$ 都是 λ-表达式，理解为把 $E_1$ 作用于 $E_2$，即一般语境所说的 $E_1(E_2)$
 
 写成形式文法即：
@@ -31,22 +32,22 @@ E = x           // variables
 ```
 
 一些简单的例子：
-* 恒等函数 $\lambda x.\ x$
-* 返回恒等函数的函数 $\lambda y.\ (\lambda x.\ x)$ 这里的 $y$ 参数被忽略了，引入参数而不使用它是被允许的
-* 表示复合的函数 $\circ$，定义为 $\lambda g.\ \lambda f.\ \lambda x.\ g\ (f\ x)$
+* 恒等函数 $\lam x x$
+* 返回恒等函数的函数 $\lam y {(\lam x x)}$，这里的 $y$ 参数被忽略了，因为引入参数而不使用它完全是被允许的
+* 表示复合的函数 $\circ$，定义为 $\lam g {\lam f {\lam x {g\ (f\ x)}}}$
 
 在书写时，常常省略括号。对此的惯例是：
 * 函数声明时，函数体尽可能向右扩展
 * 函数应用时，从左到右结合（即“左结合”）
 
-例如，$\lambda x.\ x\ \lambda y.\ x\ y\ z$ 应被理解为 $\lambda x.\ (x\ \lambda y.\ ((x\ y)\ z))$.
+例如，$\lam x {x\ \lam y {x\ y\ z}}$ 应被理解为 $\lam x {(x\ \lam y {((x\ y)\ z)})}$.
 
 ### Currying
 尽管在定义中，函数有且仅有一个参数，多个参数的函数仍然可以通过 currying 技术间接地表示。即，一般语境所说的 $f(x, y) = x + y$ 应被表达为：
 
-$$f = \lambda x.\ (\lambda y.\ x + y)$$
+$$f = \lam x {(\lam y {x + y})}$$
 
-对上述 $f$，你可以传入少于全部参数个数的参数。例如代入 $g = f\ 1$ 将得到 $g = \lambda y.\ 1 + y$，这也是一个可用的函数。
+对上述 $f$，你可以传入少于全部参数个数的参数。例如代入 $g = f\ 1$ 将得到 $g = \lam y {1 + y}$，这也是一个可用的函数。
 
 {% <note title="只有函数"> %}
 实际上在 λ 演算中，如果不认为函数是恰有一个参数的，则没有办法说明一个 $f$ 有多少个参数。因为体系中所有的值（如果没有自由变量）都是函数，无论填入多少个参数都无法得到一个“最终”的结果。
@@ -56,7 +57,7 @@ $$f = \lambda x.\ (\lambda y.\ x + y)$$
 
 ## 求值 {#lambda-evaluation}
 ### 替换 {#substitution}
-在 $\lambda x.\ M$ 中，$\lambda x$ 称为约束器，$M$ 是它的辖域。函数体 $M$ 中由这一层 $\lambda x$ 约束的 $x$ 称为约束出现；不受任何约束器约束的变量出现称为自由出现。例如在 $\lambda x.\ x\ y$ 中，$x$ 是约束出现的，而 $y$ 是自由出现的。
+在 $\lam x M$ 中，$\lambda x$ 称为约束器，$M$ 是它的辖域。函数体 $M$ 中由这一层 $\lambda x$ 约束的 $x$ 称为约束出现；不受任何约束器约束的变量出现称为自由出现。例如在 $\lam x {x\ y}$ 中，$x$ 是约束出现的，而 $y$ 是自由出现的。
 
 若变量 $x$ 在表达式 $M$ 中有自由出现，则称 $x$ 是 $M$ 的自由变量；若 $x$ 由 $M$ 中的某个函数声明引入，则称 $x$ 是 $M$ 的约束/哑变量（bound/dummy variable）。分别记二者的集合为 $\mathrm{FV}(M)$ 与 $\mathrm{BV}(M)$，递归地定义：
 
@@ -64,10 +65,10 @@ $$
 \begin{aligned}
     \mathrm{FV}(x) &= \set{x}, \cr
     \mathrm{FV}(M\ N) &= \mathrm{FV}(M) \cup \mathrm{FV}(N), \cr
-    \mathrm{FV}(\lambda x.\ M) &= \mathrm{FV}(M) \setminus \set{x}, \cr
+    \mathrm{FV}(\lam x M) &= \mathrm{FV}(M) \setminus \set{x}, \cr
     \mathrm{BV}(x) &= \varnothing, \cr
     \mathrm{BV}(M\ N) &= \mathrm{BV}(M) \cup \mathrm{BV}(N), \cr
-    \mathrm{BV}(\lambda x.\ M) &= \mathrm{BV}(M) \cup \set{x}.
+    \mathrm{BV}(\lam x M) &= \mathrm{BV}(M) \cup \set{x}.
 \end{aligned}
 $$
 
@@ -78,8 +79,8 @@ $$
     x[N/x] &= N, \cr
     y[N/x] &= y && (y \neq x), \cr
     (M\ P)[N/x] &= M[N/x]\ P[N/x], \cr
-    (\lambda x.\ M)[N/x] &= \lambda x.\ M, \cr
-    (\lambda y.\ M)[N/x] &= \lambda y.\ M[N/x] && (y \neq x,\ y \notin \operatorname{FV}(N)).
+    (\lam x M)[N/x] &= \lam x M, \cr
+    (\lam y M)[N/x] &= \lam y {M[N/x]} && (y \neq x,\ y \notin \operatorname{FV}(N)).
 \end{aligned}
 $$
 

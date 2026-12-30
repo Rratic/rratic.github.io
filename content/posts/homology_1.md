@@ -110,7 +110,7 @@ $$P(\sigma) = \sum_i (-1)^i F((\sigma \times \mathrm{id})([v_0, \dots, v_i, w_i,
 
 ## 相对同调群
 ### 正合列
-我们说一列同态在以下 $B$ 处正合，如果 $\ker \beta = \operatorname{Im} \alpha$；处处正合的称为**正合列**。
+我们说一列同态在以下 $B$ 处正合，如果 $\ker \beta = \im \alpha$；处处正合的称为**正合列**。
 
 $$A \stackrel \alpha \longrightarrow B \stackrel \beta \longrightarrow C$$
 

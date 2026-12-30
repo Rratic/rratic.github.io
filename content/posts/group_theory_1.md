@@ -64,7 +64,7 @@ $$
 
 设 $n / p$ 阶子群 $H$，考察左平移作用 $G \curvearrowright G/H$，这给出了 $\varphi: G \to S_p$ 同态。
 
-一方面，$\operatorname{Im} \varphi \leq S_p$，故 $|\operatorname{Im} \varphi|$ 整除 $p!$；另一方面 $\ker \varphi \leq H$，有 $|\ker \varphi| \cdot [H : \ker \varphi] = n / p$，相乘即 $[H : \ker \varphi] \mid (p - 1)!$，只能为一。
+一方面，$\im \varphi \leq S_p$，故 $|\im \varphi|$ 整除 $p!$；另一方面 $\ker \varphi \leq H$，有 $|\ker \varphi| \cdot [H : \ker \varphi] = n / p$，相乘即 $[H : \ker \varphi] \mid (p - 1)!$，只能为一。
 
 故 $H = \ker \varphi$，而 $\ker \varphi$ 正规，故 $H$ 正规。
 

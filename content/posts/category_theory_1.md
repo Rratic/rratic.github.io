@@ -157,10 +157,10 @@ $$
 核的对偶是**余核**，记作 $\operatorname{coker} f$.
 
 {% <definition title="像"> %}
-设 $Y \sqcup_X Y$ 存在，态射 $f: X \to Y$ 的**像** $\operatorname{im} f$ 是等化子 $\ker (Y \rightrightarrows Y \sqcup_X Y)$.
+设 $Y \sqcup_X Y$ 存在，态射 $f: X \to Y$ 的**像** $\im f$ 是等化子 $\ker (Y \rightrightarrows Y \sqcup_X Y)$.
 {% </definition> %}
 
-像带有典范的单态射 $\operatorname{im} f \hookrightarrow Y$，其泛性质是：
+像带有典范的单态射 $\im f \hookrightarrow Y$，其泛性质是：
 
 $$
 \begin{tikzcd}

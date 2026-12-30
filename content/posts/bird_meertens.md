@@ -5,6 +5,13 @@ date = 2025-12-27
 [extra]
 math = true
 
+[extra.macros]
+"\\cat" = "+\\!\\!+"
+"\\foldl" = "\\rightarrow\\!\\!\\!\\!\\!\\!/"
+"\\foldr" = "\\leftarrow\\!\\!\\!\\!\\!\\!/"
+"\\scanl" = "\\rightarrow\\!\\!\\!\\!\\!\\!\\!/\\!\\!/"
+"\\scanr" = "\\leftarrow\\!\\!\\!\\!\\!\\!\\!/\\!\\!/"
+
 [taxonomies]
 categories = ["基石"]
 +++
@@ -28,7 +35,7 @@ Bird Meertens Formalism (BMF) 是一套让人们从特定规范表述中导出�
 
 现在已经可以推导出一些简单的结论，如：
 
-$$(f\cdot)\cdot(g\cdot) = ((f\cdot g)\cdot)$$
+$$(f\cdot) \cdot (g\cdot) = ((f\cdot g)\cdot)$$
 
 我们将用 $\oplus, \otimes, \odot$ 等表示二元运算，并且：
 - 允许 sectioned $(a\oplus)\ b = (\oplus b)\ a = a \oplus b$
@@ -38,19 +45,19 @@ $$(f\cdot)\cdot(g\cdot) = ((f\cdot g)\cdot)$$
 
 对列表来说：
 - $[]$ 是空列表，有一个把值映到 singleton 列表的映射 $[\cdot]\ a = [a]$
-- $+\\!\\!+$ 是我们熟知的拼接 concatenation
+- $\cat$ 是我们熟知的拼接 concatenation
 - 结构 bag 是在列表基础上忽略顺序，结构 set 是进一步忽略重复
 - 熟知的 `map` 写作 $f \ast [a_1, \dots, a_n] = [f\ a_1, \dots, f\ a_n]$
 - reduce 是指 $\oplus / [a_1, \dots, a_n] = a_1 \oplus \cdots \oplus a_n$，现在就有 `maximum` 是 $\uparrow/$，其中 $a\uparrow b$ 结果是两者较大值
-- `foldl` 即 left to right reduce 是 $\oplus \rightarrow\\!\\!\\!\\!\\!\\!/_e [a_1, \dots, a_n] = ((e \oplus a_1) \oplus \cdots) \oplus a_n$，右下角不写 $e$ 则是把 $e$ 当作单位元的结果；相应地 `foldr` 即 right to left reduce 是 $\oplus \leftarrow\\!\\!\\!\\!\\!\\!/_e [a_1, \dots, a_n] = a_1 \oplus (\cdots (a_n \oplus e))$
+- `foldl` 即 left to right reduce 是 $\oplus \foldl_e [a_1, \dots, a_n] = ((e \oplus a_1) \oplus \cdots) \oplus a_n$，右下角不写 $e$ 则是把 $e$ 当作单位元的结果；相应地 `foldr` 即 right to left reduce 是 $\oplus \foldr_e [a_1, \dots, a_n] = a_1 \oplus (\cdots (a_n \oplus e))$
 
 我们定义 `scanl` 即 left-accumulate 是：
 
-$$\oplus \rightarrow\\!\\!\\!\\!\\!\\!\\!/\\!\\!/_e [a_1, \dots, a_n] = [e, e \oplus a_1, \dots, ((e \oplus a_1) \oplus \cdots) \oplus a_n]$$
+$$\oplus \scanl_e [a_1, \dots, a_n] = [e, e \oplus a_1, \dots, ((e \oplus a_1) \oplus \cdots) \oplus a_n]$$
 
 相应地 `scanr` 即 right-accumulate 是：
 
-$$\oplus \leftarrow\\!\\!\\!\\!\\!\\!\\!/\\!\\!/_e [a_1, \dots, a_n] = [a_1 \oplus (\cdots (a_n \oplus e)), \dots, a_n \oplus e, e]$$
+$$\oplus \scanr_e [a_1, \dots, a_n] = [a_1 \oplus (\cdots (a_n \oplus e)), \dots, a_n \oplus e, e]$$
 
 ### 推导示例
 现在来看一个具体的问题：
@@ -58,7 +65,7 @@ $$\oplus \leftarrow\\!\\!\\!\\!\\!\\!\\!/\\!\\!/_e [a_1, \dots, a_n] = [a_1 \opl
 对一个整数序列，求所有连续子段的和的最大值。
 {% </question> %}
 
-作为一个朴素的想法，我们定义 $\mathrm{inits} = (+\\!\\!+ \rightarrow\\!\\!\\!\\!\\!\\!\\!/\\!\\!/ _{\ []}) \cdot [\cdot] \ast$，效果是从空列表到整个列表列出所有前缀；定义 $\mathrm{tails} = (+\\!\\!+ \leftarrow\\!\\!\\!\\!\\!\\!\\!/\\!\\!/ _{\ []}) \cdot [\cdot] \ast$，效果是从整个列表到空列表列出所有后缀；现在 $\mathrm{segs} = +\\!\\!+ / \cdot \mathrm{tails} \ast \cdot \operatorname{inits}$ 给出所有连续子段。
+作为一个朴素的想法，我们定义 $\mathrm{inits} = (\cat \scanl _{\ []}) \cdot [\cdot] \ast$，效果是从空列表到整个列表列出所有前缀；定义 $\mathrm{tails} = (\cat \scanr _{\ []}) \cdot [\cdot] \ast$，效果是从整个列表到空列表列出所有后缀；现在 $\mathrm{segs} = \cat / \cdot \mathrm{tails} \ast \cdot \operatorname{inits}$ 给出所有连续子段。
 
 现在 $\mathrm{mss} = \uparrow/ \cdot +/\ast \cdot \operatorname{segs}$ 即是原问题的最朴素的解，只不过它的时间复杂度惨不忍睹。
 
@@ -66,7 +73,7 @@ $$\oplus \leftarrow\\!\\!\\!\\!\\!\\!\\!/\\!\\!/_e [a_1, \dots, a_n] = [a_1 \opl
 
 现在我们将这个算法优化成线性的。首先，Horner’s Rule 是指在分配律 $(a \oplus b) \otimes c = (a \otimes c) \oplus (b \otimes c)$ 成立时有：
 
-$$\oplus/ \cdot \otimes/\ast \cdot \operatorname{tails} = \odot \rightarrow\\!\\!\\!\\!\\!\\!/ _{\ \mathrm{id} _\otimes}$$
+$$\oplus/ \cdot \otimes/\ast \cdot \operatorname{tails} = \odot \foldl _{\ \mathrm{id} _\otimes}$$
 
 其中 $a \odot b = (a \otimes b) \oplus \mathrm{id} _\otimes$.
 
@@ -76,10 +83,10 @@ $$
 \begin{align*}
 & \mathrm{mss} \cr
 = & \uparrow/ \cdot +/\ast \cdot \operatorname{segs} \cr
-= & \uparrow/ \cdot +/\ast \cdot +\\!\\!+ / \cdot \mathrm{tails} \ast \cdot \operatorname{inits} \cr
+= & \uparrow/ \cdot +/\ast \cdot \cat / \cdot \mathrm{tails} \ast \cdot \operatorname{inits} \cr
 = & \uparrow/ \cdot (\uparrow/ \cdot +/\ast \cdot \operatorname{tails})\ast \cdot \operatorname{inits} \cr
-= & \uparrow/ \cdot \odot \rightarrow\\!\\!\\!\\!\\!\\!/ _{\ 0} \ast \cdot \operatorname{inits} \cr
-= & \uparrow/ \cdot \odot \rightarrow\\!\\!\\!\\!\\!\\!\\!/\\!\\!/ _{\ 0}
+= & \uparrow/ \cdot \odot \foldl _{\ 0} \ast \cdot \operatorname{inits} \cr
+= & \uparrow/ \cdot \odot \scanl _{\ 0}
 \end{align*}
 $$
 
@@ -102,21 +109,21 @@ $$h \cdot \oplus/ = \otimes/ \cdot h\ast$$
 {% <theorem title="Existence Lemma"> %}
 列表函数 $h$ 是同态当且仅当总成立：
 
-$$h\ v = h\ x \wedge h\ w = h\ y \implies h\ (v +\\!\\!+ w) = h\ (x +\\!\\!+ y)$$
+$$h\ v = h\ x \wedge h\ w = h\ y \implies h\ (v \cat w) = h\ (x \cat y)$$
 {% </theorem> %}
 
 从同态推下式是通过 $h = \odot/ \cdot f\ast$.
 
 从下式推同态是因为存在 $g$ 使 $h = h \cdot g \cdot h$. 存在性可用集合论方法说明。
 
-令 $t \odot u = h\ (g\ t +\\!\\!+ g\ u)$，从而 $h\ (x +\\!\\!+ y) = h\ x \odot h\ y$. 由条件知，与 $g$ 的具体取值无关，是良定义的。
+令 $t \odot u = h\ (g\ t \cat g\ u)$，从而 $h\ (x \cat y) = h\ x \odot h\ y$. 由条件知，与 $g$ 的具体取值无关，是良定义的。
 
 ---
 
 对于列表我们有三种观点：
 1. 列表要么是空的，要么是单的，要么是两个列表的拼接；对应计算方式是同态
-2. 列表要么是空的，要么形如 $x +\\!\\!+ [a]$；对应计算方式是 `foldl`
-3. 列表要么是空的，要么形如 $[a] +\\!\\!+ x$；对应计算方式是 `foldr`
+2. 列表要么是空的，要么形如 $x \cat [a]$；对应计算方式是 `foldl`
+3. 列表要么是空的，要么形如 $[a] \cat x$；对应计算方式是 `foldr`
 
 {% <theorem title="Specialization Lemma"> %}
 每一个列表上的同态都可表达为 left/right reduction.
@@ -136,13 +143,13 @@ $$h\ v = h\ x \wedge h\ w = h\ y \implies h\ (v +\\!\\!+ w) = h\ (x +\\!\\!+ y)$
 
 现在就可以定义 filter 如下：
 
-$$p\triangleleft = +\\!\\!+/ \cdot (p \to [\mathrm{id}]^o, []^o)\ast$$
+$$p\triangleleft = \cat/ \cdot (p \to [\mathrm{id}]^o, []^o)\ast$$
 
 ---
 
 我们希望定义 $\uparrow _f$，使得 $x \uparrow _f y$ 的值是 $x, y$ 之一，且 $f\ (x \uparrow _f y) = f\ x \uparrow f\ y$. 例如，可以让 $\uparrow _{\\#}$ 是取两个列表中更长的那一个（长度相等时为保证一致可按字典序比较）。
 
-我们扩充一个列表 $\omega = \uparrow _{\\#}/ []$，规定 $\\#\omega = -\infty$，这成为 $+\\!\\!+$ 的一个 zero. 这里我们称一个 $\omega$ 是 left zero 如果对任意 $a$ 都有 $\omega \oplus a = \omega$.
+我们扩充一个列表 $\omega = \uparrow _{\\#}/ []$，规定 $\\#\omega = -\infty$，这成为 $\cat$ 的一个 zero. 这里我们称一个 $\omega$ 是 left zero 如果对任意 $a$ 都有 $\omega \oplus a = \omega$.
 
 ### 推导示例
 {% <question title="Longest Segment Problem"> %}
@@ -156,13 +163,13 @@ $$
 & \mathrm{lsp} \cr
 = & \uparrow _{\\#}/ \cdot (\mathrm{all}\ p)\triangleleft \cdot \operatorname{segs} \cr
 = & \uparrow _{\\#}/ \cdot (\uparrow _{\\#}/ \cdot (\mathrm{all}\ p)\triangleleft \cdot \operatorname{tails})\ast \cdot \operatorname{inits} \cr
-= & \uparrow _{\\#}/ \cdot (\uparrow _{\\#}/ \cdot (+\\!\\!+/ \cdot (p \to [\mathrm{id}]^o, K\ \omega)\ast) \ast \cdot \operatorname{tails})\ast \cdot \operatorname{inits} \cr
-= & \uparrow _{\\#}/ \cdot \odot \rightarrow\\!\\!\\!\\!\\!\\!/ _{\ []}\ast \cdot \operatorname{inits} \cr
-= & \uparrow _{\\#}/ \cdot \odot \rightarrow\\!\\!\\!\\!\\!\\!\\!/\\!\\!/ _{\ []}
+= & \uparrow _{\\#}/ \cdot (\uparrow _{\\#}/ \cdot (\cat/ \cdot (p \to [\mathrm{id}]^o, K\ \omega)\ast) \ast \cdot \operatorname{tails})\ast \cdot \operatorname{inits} \cr
+= & \uparrow _{\\#}/ \cdot \odot \foldl _{\ []}\ast \cdot \operatorname{inits} \cr
+= & \uparrow _{\\#}/ \cdot \odot \scanl _{\ []}
 \end{align*}
 $$
 
-其中 $x \odot a = (x +\\!\\!+ (p\ a \to [a], \omega)) \uparrow _{\\#} []$.
+其中 $x \odot a = (x \cat (p\ a \to [a], \omega)) \uparrow _{\\#} []$.
 
 {% <question title="The Minimax Problem"> %}
 优化 $\downarrow/ \cdot \uparrow/\ast$.
@@ -175,7 +182,7 @@ $$
 {% <theorem title="Foldr Fusion Lemma"> %}
 若 $f\ (a \oplus r) = a \otimes f\ r$ 则：
 
-$$f \cdot \oplus \leftarrow\\!\\!\\!\\!\\!\\!/ _e = \otimes \leftarrow\\!\\!\\!\\!\\!\\!/ _{f\ e}$$
+$$f \cdot \oplus \foldr _e = \otimes \foldr _{f\ e}$$
 {% </theorem> %}
 
 其证明与应用易见。
@@ -187,7 +194,7 @@ $$f \cdot \oplus \leftarrow\\!\\!\\!\\!\\!\\!/ _e = \otimes \leftarrow\\!\\!\\!\
 称 $f_1, \dots, f_n$ 构成 mutumorphism 如果对每个 $f_i$ 有：
 
 $$f_i\ [] = e_i$$
-$$f_i\ [a] +\\!\\!+ x = a \oplus_i (f_1\ x, \dots, f_n\ x)$$
+$$f_i\ [a] \cat x = a \oplus_i (f_1\ x, \dots, f_n\ x)$$
 
 此时我们将 $f\ x = (f_1\ x, \dots, f_n\ x)$ 记作：
 
@@ -197,11 +204,11 @@ $$f = [\\![ (e_1, \dots, e_n), (\oplus_1, \dots, \oplus_n) ]\\!]$$
 关于它有一些易见的性质，此处从略。
 
 ## 自动并行化
-对列表来说，我们希望能够并行化指的是能够把问题 $h\ (x +\\!\\!+ y)$ 分解为 $h\ x \odot h\ y$. 典型的例子包括求和 `sum`，排序 `sort`.
+对列表来说，我们希望能够并行化指的是能够把问题 $h\ (x \cat y)$ 分解为 $h\ x \odot h\ y$. 典型的例子包括求和 `sum`，排序 `sort`.
 
 ### 第三同态定理
 {% <theorem title="第三同态定理"> %}
-函数 $f$ 既可以被 `foldl` 又可以被 `foldr` 刻画，即：$h = \oplus \leftarrow\\!\\!\\!\\!\\!\\!/_e = \otimes \rightarrow\\!\\!\\!\\!\\!\\!/_e$，当且仅当存在 $\odot$ 使得 $h\ (x +\\!\\!+ y) = h\ x \odot h\ y$.
+函数 $f$ 既可以被 `foldl` 又可以被 `foldr` 刻画，即：$h = \oplus \foldr_e = \otimes \foldl_e$，当且仅当存在 $\odot$ 使得 $h\ (x \cat y) = h\ x \odot h\ y$.
 {% </theorem> %}
 
 通过 Existence Lemma 证明，两边分别用 right-to-left reduction 与 left-to-right reduction 的性质。
@@ -210,14 +217,14 @@ $$f = [\\![ (e_1, \dots, e_n), (\oplus_1, \dots, \oplus_n) ]\\!]$$
 我们回顾 Existence Lemma 的证明方法，定义：
 
 {% <definition title="Weak (Right) Inverse"> %}
-称 $g$ 是 $f$ 的 weak (right) inverse 如果对 $y \in \operatorname{Im} f$，有：
+称 $g$ 是 $f$ 的 weak (right) inverse 如果对 $y \in \im f$，有：
 
 $$g\ y = x \implies f\ x = y$$
 {% </definition> %}
 
 weak inverse 总是存在，但不一定唯一。
 
-使用 weak inverse 可以给出 $f$ 的具体的并行化构造：令 $x \odot y = f\ (g\ x +\\!\\!+ g\ y)$. 对 `sum` 来说，取 $g\ y = [y]$ 即可。
+使用 weak inverse 可以给出 $f$ 的具体的并行化构造：令 $x \odot y = f\ (g\ x \cat g\ y)$. 对 `sum` 来说，取 $g\ y = [y]$ 即可。
 
 我们来考虑这个问题：
 
@@ -244,10 +251,10 @@ weak inverse 总是存在，但不一定唯一。
 
 $$\mathrm{mmp}\ p = \uparrow_{\mathrm{sum}}/ \cdot p\triangleleft \cdot \mathrm{gen}$$
 
-其中 $\mathrm{gen}\ [a] = [\\![ (a, \mathrm{True}), (a, \mathrm{False}) ]\\!]$，$\mathrm{gen}\ x +\\!\\!+ y = \mathrm{gen}\ x X_{+\\!\\!+} \mathrm{gen}\ y$，这里 $X_\oplus$ 是叉积，取遍所有配对。
+其中 $\mathrm{gen}\ [a] = [\\![ (a, \mathrm{True}), (a, \mathrm{False}) ]\\!]$，$\mathrm{gen}\ x \cat y = \mathrm{gen}\ x X_{\cat} \mathrm{gen}\ y$，这里 $X_\oplus$ 是叉积，取遍所有配对。
 
 {% <theorem title="定理"> %}
-如果 $p = \mathrm{fst} \cdot h$，其中 $h$ 是值域有限的 right-to-left reduction, 那么可以找到一个 $O(|\operatorname{Im} h| \cdot n)$ 的算法。它形如 $\mathrm{mmp}\ p = \uparrow_{\mathrm{fst}}/ \cdot h'$，这里 $\mathrm{fst}$ 是取元组的第一个分量，$h'$ 也是 right-to-left reduction.
+如果 $p = \mathrm{fst} \cdot h$，其中 $h$ 是值域有限的 right-to-left reduction, 那么可以找到一个 $O(|\im h| \cdot n)$ 的算法。它形如 $\mathrm{mmp}\ p = \uparrow_{\mathrm{fst}}/ \cdot h'$，这里 $\mathrm{fst}$ 是取元组的第一个分量，$h'$ 也是 right-to-left reduction.
 {% </theorem> %}
 
 相关论文见于 ICFP’00. [^ICFP00]

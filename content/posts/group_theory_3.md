@@ -80,7 +80,7 @@ $$1 = \varepsilon_1 + \cdots + \varepsilon_n$$
 
 容易证明引理：自同态的和 $\alpha + \beta$ 是自同态，当且仅当 $[\alpha(G), \beta(G)] = 1$，因此 $\varepsilon_i + \varepsilon_j$ 等也是自同态。
 
-现在刻画不可分解群。对不可分解群 $H$ 的正规自同态 $\alpha$，其核与像正规，$H = \ker \alpha \times \operatorname{Im} \alpha$，故其中之一平凡。故 $\alpha$ 要么是自同构，要么幂零。
+现在刻画不可分解群。对不可分解群 $H$ 的正规自同态 $\alpha$，其核与像正规，$H = \ker \alpha \times \im \alpha$，故其中之一平凡。故 $\alpha$ 要么是自同构，要么幂零。
 
 定义正规自同态 $\varphi_{ij}$ 是复合得到的：
 
@@ -90,7 +90,7 @@ $$H_i \to G \to K_j \to G \to H_i$$
 
 不妨重排使得 $\varphi_{11}$ 是同构。有 $[H_1, K_1] = 1$，从而作为子群 $H_1 = K_1$，然后就可以考虑 $G / H_1, G / K_1$，归纳。
 
-实际上这里的核心观察可以推广为 Fitting 引理：对有限维[表示](@/posts/representation_theory_1.md) $V$ 及其自同态 $\phi$，对充分大的 $r$ 有 $V = \ker \phi^r \oplus \operatorname{Im} \phi^r$，如果 $V$ 不可分解则 $\phi$ 要么自同构要么幂零。于是给出定理的模论证法。另一种证法是使用特征标理论。
+实际上这里的核心观察可以推广为 Fitting 引理：对有限维[表示](@/posts/representation_theory_1.md) $V$ 及其自同态 $\phi$，对充分大的 $r$ 有 $V = \ker \phi^r \oplus \im \phi^r$，如果 $V$ 不可分解则 $\phi$ 要么自同构要么幂零。于是给出定理的模论证法。另一种证法是使用特征标理论。
 
 实际上“有限”条件可以弱化为：满足升链条件（正规子群链 $H_1 \leq H_2 \leq \cdots$ 会从某一处起 $H_i = H_{i+1} = \cdots$）与降链条件（正规子群链 $H_1 \geq H_2 \geq \cdots$ 会从某一处起 $H_i = H_{i+1} = \cdots = \set{1}$）。证明略去。
 

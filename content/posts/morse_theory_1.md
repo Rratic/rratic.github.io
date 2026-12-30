@@ -192,7 +192,7 @@ $$R_\lambda(X, Y) = \text{rank over } \mathbb F \text{ of } \mathsf H_\lambda(X,
 
 $$\cdots \to \mathsf H_\lambda(Y, Z) \xrightarrow{i} \mathsf H_\lambda(X, Z) \xrightarrow{j} \mathsf H_\lambda(X, Y) \to \cdots$$
 
-$$R_\lambda(X, Z) = \operatorname{rank} \ker j + \operatorname{rank} \operatorname{im} j = \operatorname{rank} \operatorname{im} i + \operatorname{rank} \operatorname{im} j \leq R_\lambda(X, Y) + R_\lambda(Y, Z)$$
+$$R_\lambda(X, Z) = \operatorname{rank} \ker j + \operatorname{rank} \im j = \operatorname{rank} \im i + \operatorname{rank} \im j \leq R_\lambda(X, Y) + R_\lambda(Y, Z)$$
 
 用完整的正合列易说明欧拉示性数 $\chi(X, Y)$ 是可加的，其中：
 

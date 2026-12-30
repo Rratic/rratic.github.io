@@ -135,7 +135,7 @@ $$V = \bigoplus W_i$$
 
 $$\ker T = \bigoplus \ker T_i$$
 
-$$\operatorname{Im} T = \bigoplus \operatorname{Im} T_i$$
+$$\im T = \bigoplus \im T_i$$
 
 ### 准素分解
 当 $p_T$ 为素多项式的幂时，称 $T$ 准素。
@@ -390,7 +390,7 @@ $$(xg)(UT) = UTg(UT) = Ug(TU)T = 0$$
 
 仿照同时三角化的证明。
 
-容易分析得 $\ker (T-cI)$ 与 $\operatorname{Im} (T-cI)$ 之一 $U$-不变。
+容易分析得 $\ker (T-cI)$ 与 $\im (T-cI)$ 之一 $U$-不变。
 
 假设最长的旗不是全旗，则存在 $\dim W_i/W_{i-1}$. 限制在 $W_i/W_{i-1}$ 上使用结论即得矛盾。
 

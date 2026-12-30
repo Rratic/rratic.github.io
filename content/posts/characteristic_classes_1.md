@@ -115,7 +115,7 @@ $$f^\ast \tau_N = \tau_M \oplus \nu_f$$
 
 $$C^n(X; \Lambda) \coloneqq \mathrm{Hom}_\Lambda(C_n(X; \Lambda), \Lambda)$$
 
-可以由下式给出余边缘，进而 $\ker \delta_n / \operatorname{Im} \delta_{n-1}$ 给出奇异上同调群 $\mathsf H^n(X; \Lambda)$：
+可以由下式给出余边缘，进而 $\ker \delta_n / \im \delta_{n-1}$ 给出奇异上同调群 $\mathsf H^n(X; \Lambda)$：
 
 $$
 \begin{aligned}

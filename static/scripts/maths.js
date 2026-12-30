@@ -10,7 +10,19 @@ const macros = {
     "\\im": "\\operatorname{im}", // 像，与 \ker 对应
 };
 
+function readPageMacros() {
+    const configuredMacros = window.zolaPageMacros;
+    if (!configuredMacros || typeof configuredMacros !== "object" || Array.isArray(configuredMacros)) {
+        return {};
+    }
+
+    return Object.fromEntries(
+        Object.entries(configuredMacros).filter(([, body]) => typeof body === "string"),
+    );
+}
+
 window.zolaTheme.katex.init = function () {
+    const pageMacros = readPageMacros();
     if (window.TikzcdKaTeX) {
         window.TikzcdKaTeX.installTikzcd(katex);
     }
@@ -20,7 +32,7 @@ window.zolaTheme.katex.init = function () {
             { left: "$$", right: "$$", display: true },
             { left: "$", right: "$", display: false },
         ],
-        macros,
+        macros: { ...macros, ...pageMacros },
         throwOnError: false,
     })
 }

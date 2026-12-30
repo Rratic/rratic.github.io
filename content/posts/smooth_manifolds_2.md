@@ -233,7 +233,7 @@ $$H^p_{\mathrm{dR}}(M) \cong H^p_{\mathrm{sing}}(M; \R)$$
 {% <definition title="de Rham 上同调"> %}
 光滑流形 $M$ 的 $p$ 阶 de Rham 上同调是向量空间（按向量加法构成上同调群）：
 
-$$H^p_{\mathrm{dR}}(M) = \frac{\ker(\mathrm d:\Omega^p(M)\to\Omega^{p+1}(M))}{\operatorname{im}(\mathrm d:\Omega^{p-1}(M)\to\Omega^p(M))}.$$
+$$H^p_{\mathrm{dR}}(M) = \frac{\ker(\mathrm d:\Omega^p(M)\to\Omega^{p+1}(M))}{\im(\mathrm d:\Omega^{p-1}(M)\to\Omega^p(M))}$$
 {% </definition> %}
 
 一个非平凡上同调群的例子是，在 $\R^2 \setminus \set{0}$ 中存在闭但非恰的 $1$-形式：
