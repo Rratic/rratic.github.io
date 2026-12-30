@@ -38,15 +38,15 @@ tags = ["分析学"]
 当 $\emptyset \notin \mathcal{F}$ 时称它为真滤子。
 {% </definition> %}
 
-滤子描述的是“满足所有要求”的元素。例如说对 $q \in \mathbb{Q}$ 它的邻域滤子是：
+滤子描述的是“满足所有要求”的元素。例如说对 $q \in \Q$ 它的邻域滤子是：
 
-$$\set{A \subseteq \mathbb{Q} | \exists \varepsilon>0: (q-\varepsilon, q+\varepsilon) \cap \mathbb{Q} \subseteq A}$$
+$$\set{A \subseteq \Q | \exists \varepsilon > 0: (q-\varepsilon, q+\varepsilon) \cap \Q \subseteq A}$$
 
 因此，我们称一个滤子 $\mathcal{F}$ 比另一个细 $\mathcal{F} \leq \mathcal{G}$ 如果 $\mathcal{F} \supseteq \mathcal{G}$. 这里“细”意为更精确。最精确的是 $\bot = \mathcal{P}(X)$ 包含空集；最模糊的是 $\top = \set{X}$.
 
 ---
 
-一个 $\mathbb{Q}$ 上的 Cauchy 滤子是满足对任意 $\varepsilon > 0$ 存在 $A \in \mathcal{F}$ 使得 $\operatorname{diam} A < \varepsilon$ 的真滤子。记两个滤子 $\mathcal{F} \sim \mathcal{G}$ 等价，若 $\mathcal{F} \cap \mathcal{G}$ 仍是 Cauchy 滤子。
+一个 $\Q$ 上的 Cauchy 滤子是满足对任意 $\varepsilon > 0$ 存在 $A \in \mathcal{F}$ 使得 $\operatorname{diam} A < \varepsilon$ 的真滤子。记两个滤子 $\mathcal{F} \sim \mathcal{G}$ 等价，若 $\mathcal{F} \cap \mathcal{G}$ 仍是 Cauchy 滤子。
 
 此时，可以将实数 $\R$ 定义为 Cauchy 滤子的等价类。
 

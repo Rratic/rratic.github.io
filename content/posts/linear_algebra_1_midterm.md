@@ -67,9 +67,9 @@ $$\dim\ker (T_1T_2)\leq \dim\ker (T_1) + \dim\ker (T_2)\leq 2\dim\ker (T_2T_1)$$
 
 我们回顾前一个不等号是因为：
 
-令 $T_0=T_2|_{\ker (T_1T_2)}$，则 $\dim\ker (T_1T_2) = \dim\ker(T_0) + \dim\mathrm{Im}(T_0)$，而 $\ker(T_0)=\ker(T_2)$ 且 $\mathrm{Im}(T_0)\subseteq\ker(T_1)$.
+令 $T_0 = T_2|_{\ker (T_1T_2)}$，则 $\dim \ker (T_1T_2) = \dim \ker (T_0) + \dim \im (T_0)$，而 $\ker (T_0) = \ker (T_2)$ 且 $\im (T_0) \subseteq \ker (T_1)$.
 
-又有 $\dim\ker (T_2) = n - \dim\mathrm{Im} (T_2) \leq n - \dim\mathrm{Im} (T_2T_1) = \dim\ker (T_2T_1)$.
+又有 $\dim \ker (T_2) = n - \dim \im (T_2) \leq n - \dim \im (T_2T_1) = \dim \ker (T_2T_1)$.
 
 {% <question title="2019 P1"> %}
 实矩阵 $A = \begin{pmatrix} 1 & 1 & 1 \cr 0 & 1 & 1 \cr 0 & 0 & 1 \end{pmatrix}$，令 $V_n = \mathrm{span}(A^n, A^{n+1})$.
@@ -94,16 +94,16 @@ $$\mathrm{rank}(A)+\mathrm{rank}(B)-n\leq \mathrm{rank}(AB)\leq \min \set{\mathr
 {% </question> %}
 
 去证 $\ker B^2 = \ker B$，这是因为：
-* $\dim\ker A^{m+1}\geq\dim\ker A^m$
+* $\dim \ker A^{m+1} \geq \dim \ker A^m$
 * $\ker A^{m+1} = \ker A^m \implies \ker A^{m+2} = \ker A^{m+1}$
 
 {% <question title="2023 P3"> %}
-$V$ 为 $n$ 维 $F$-线性空间，$T_1, T_2\in L(V)$，满足 $T_1\circ T_2=T_2\circ T_1, \mathrm{rank}(T_1)=\mathrm{rank}(T_2)$。证明：
+$V$ 为 $n$ 维 $F$-线性空间，$T_1, T_2\in L(V)$，满足 $T_1\circ T_2 = T_2\circ T_1$，$\mathrm{rank}(T_1)=\mathrm{rank}(T_2)$，证明：
 
-$$\dim(\ker T_1+\mathrm{Im} (T_2)) = \dim(\ker T_2+\mathrm{Im} (T_1))$$
+$$\dim (\ker T_1 + \im (T_2)) = \dim(\ker T_2 + \im T_1)$$
 {% </question> %}
 
-只需 $\ker T_1\cap\mathrm{Im} (T_2) = \ker T_1\circ T_2 = \ker T_2\circ T_1 = \ker T_2\cap\mathrm{Im} (T_1)$.
+只需 $\ker T_1 \cap \im T_2 = \ker T_1\circ T_2 = \ker T_2\circ T_1 = \ker T_2 \cap \im T_1$.
 
 {% <question title="2023 P4"> %}
 $\R^{2023}$ 有子空间 $W_1+W_2 = W_2+W_3 = W_3+W_1 = \R^{2023}$，求 $\dim (W_1\cap W_2 + W_2\cap W_3 + W_3\cap W_1)$ 的所有可能值。
@@ -135,13 +135,13 @@ $$M = \bigcap_{i=1}^k (W_i+M)$$
 若存在，求 $k$ 最小值。
 {% </question> %}
 
-由 $M \neq \cap_{i=1}^k (W_i+M) \iff \exists \gamma\notin M, \forall 1\leq i\leq k, \dim W_i\cap (M+\gamma)>0$ 易知为 $4$.
+由 $M \neq \bigcap_{i=1}^k (W_i+M) \iff \exists \gamma\notin M, \forall 1\leq i\leq k, \dim W_i\cap (M+\gamma)>0$ 易知为 $4$.
 
 ## 考后总结
 错了一道填空题，内容为：
 
 {% <question title="2025 P1 (4)"> %}
-对 $\Omega = \Z\times\Z$，是否存在 $T\in L(\R^2)$，使 $T(\Omega+(\frac15, 0)) = \Omega+(\frac25, 0)$.
+对 $\Omega = \Z\times\Z$，是否存在 $T\in L(\R^2)$，使 $T(\Omega + (\frac 1 5, 0)) = \Omega + (\frac 2 5, 0)$.
 {% </question> %}
 
-存在，取 $T: (x, y)\mapsto (2x+y, 5x+2y)$.
+存在，取 $T(x, y) = (2x+y, 5x+2y)$ 即可。

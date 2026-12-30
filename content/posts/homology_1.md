@@ -21,11 +21,11 @@ tags = ["拓扑学"]
 ### 胞腔同调
 考虑胞腔复形 $X$ 为点 $x$ 到点 $y$ 的四条标记了方向的道路 $a, b, c, d$. 有 $ab^{-1}$ 与 $b^{-1}a$ 描述的是同一个圈，我们用加法表示运算是交换的，一个边链 $ka + lb + mc + nd$ 是圈的充要条件是 $k + l + m + n = 0$.
 
-对此，我们作一般的描述：令 $C_0$ 是顶点生成的自由 Abel 群（即包含所有形式和），令 $C_1$ 是边生成的自由 Abel 群，令同态 $\partial_1: C_1 \to C_0$ 将边映射到 $y - x$，就有 $0$ 阶**胞腔同调群** $H_1(X) = \ker \partial_1 / \mathrm{Im} \partial_2 = \braket{a - b, b - c, c - d} \cong \Z \oplus \Z \oplus \Z$.
+对此，我们作一般的描述：令 $C_0$ 是顶点生成的自由 Abel 群（即包含所有形式和），令 $C_1$ 是边生成的自由 Abel 群，令同态 $\partial_1: C_1 \to C_0$ 将边映射到 $y - x$，就有 $0$ 阶**胞腔同调群** $H_1(X) = \ker \partial_1 / \im \partial_2 = \braket{a - b, b - c, c - d} \cong \Z \oplus \Z \oplus \Z$.
 
-如果我们在 $X$ 基础上添加一个顶点为 $x, y$，边为 $a, b$ 的面 $A$，并令 $\partial_2: C_2 \to C_1$ 将 $A$ 映射到 $a - b$，则现在 $H_1(X) = \ker \partial_1 / \mathrm{Im} \partial_2 = \braket{b - c, c - d}$. 这反映的是面的加入使得 $ab^{-1}$ 不再是圈。
+如果我们在 $X$ 基础上添加一个顶点为 $x, y$，边为 $a, b$ 的面 $A$，并令 $\partial_2: C_2 \to C_1$ 将 $A$ 映射到 $a - b$，则现在 $H_1(X) = \ker \partial_1 / \im \partial_2 = \braket{b - c, c - d}$. 这反映的是面的加入使得 $ab^{-1}$ 不再是圈。
 
-以类似的方式在胞腔复形上定义 $\partial_n: C_n \to C_{n-1}$ 及 $H_n(X) = \ker \partial_n / \mathrm{Im} \partial_{n+1}$.
+以类似的方式在胞腔复形上定义 $\partial_n: C_n \to C_{n-1}$ 及 $H_n(X) = \ker \partial_n / \im \partial_{n+1}$.
 
 现在的问题是在定义 $\partial$ 时相当麻烦。
 
@@ -75,7 +75,7 @@ $$H_n(X) \cong \Z^{\beta_n} \oplus \bigoplus_i \Z/d_i\Z, \quad d_1 \mid d_2 \mid
 
 对一个取定的 $\varepsilon$，我们用该点集构建 Vietoris–Rips 复形，定义为：
 
-$$V_\varepsilon(P) = \set{\sigma \subseteq P | \lVert u-v \rVert \leq \varepsilon, \forall u, v \in \sigma}$$
+$$V_\varepsilon(P) = \set{\sigma \subseteq P | \Abs{u - v} \leq \varepsilon, \forall u, v \in \sigma}$$
 
 另一种选择是 Čech 复形：
 
@@ -104,7 +104,7 @@ $$
 
 $$P(\sigma) = \sum_i (-1)^i F((\sigma \times \mathrm{id})([v_0, \dots, v_i, w_i, \dots w_n]))$$
 
-算得 $\partial P = g_\sharp - f_\sharp - P\partial$，满足此条件称 $P$ 为**链同伦**。从而 $\alpha \in \ker \partial_n \implies g_\sharp(\alpha) - f_\sharp(\alpha) \in \mathrm{Im} \partial_{n+1}$，知结论成立。
+算得 $\partial P = g_\sharp - f_\sharp - P\partial$，满足此条件称 $P$ 为**链同伦**。从而 $\alpha \in \ker \partial_n \implies g_\sharp(\alpha) - f_\sharp(\alpha) \in \im \partial_{n+1}$，知结论成立。
 
 其推论是 $f: X \simeq Y$ 同伦等价可以诱导一个同构 $f_\ast: H_n(X) \cong H_n(Y)$.
 

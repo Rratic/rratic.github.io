@@ -44,18 +44,18 @@ $$\braket{\alpha, \beta} = [\beta] _\mathcal{B}^\ast A [\alpha] _\mathcal{B}$$
 ---
 
 对单线性映射 $T: V \to W$ 及 $W$ 上内积，有 $\braket{\alpha, \beta}_V = \braket{T\alpha, T\beta}_W$ 是 $V$ 
-上内积。对内积空间 $V$ 定义 $\alpha$ 的**长度**为 $\lVert \alpha \rVert \coloneqq \sqrt{\braket{\alpha, \alpha}}$.
+上内积。对内积空间 $V$ 定义 $\alpha$ 的**长度**为 $\Abs \alpha \coloneqq \sqrt{\braket{\alpha, \alpha}}$.
 
 我们有极化恒等式：
-- $F = \R$ 时 $\braket{\alpha,\beta} = \frac{1}{4}(\lVert\alpha+\beta\rVert^2 - \lVert\alpha-\beta\rVert^2)$
-- $F = \Complex$ 时 $\braket{\alpha,\beta} = \frac{1}{4}\sum_{k=1}^4 i^k \lVert\alpha + i^k \beta\rVert^2$
+- $F = \R$ 时 $\braket{\alpha,\beta} = \frac 1 4 (\Abs{\alpha + \beta}^2 - \Abs{\alpha - \beta}^2)$
+- $F = \Complex$ 时 $\braket{\alpha,\beta} = \frac 1 4 \sum_{k=1}^4 \ii^k \Abs{\alpha + \ii^k \beta}^2$
 
 ### 内积空间
-容易验证长度满足 Cauchy–Schwarz 不等式 $|\braket{\alpha,\beta}| \leq \lVert\alpha\rVert \lVert\beta\rVert$ 与三角不等式 $\lVert\alpha+\beta\rVert \leq \lVert\alpha\rVert + \lVert\beta\rVert$.
+容易验证长度满足 Cauchy–Schwarz 不等式 $|\braket{\alpha, \beta}| \leq \Abs \alpha \Abs \beta$ 与三角不等式 $\Abs{\alpha + \beta} \leq \Abs \alpha + \Abs \beta$.
 
-若 $\braket{\alpha,\beta} = 0$ 则称 $\alpha, \beta$ **正交**，记作 $\alpha \perp \beta$. 一族向量若两两正交，称为正交集；若还有 $\lVert\alpha\rVert = 1$，称为标准正交集；若是基称为**标准正交基**。
+若 $\braket{\alpha,\beta} = 0$ 则称 $\alpha, \beta$ **正交**，记作 $\alpha \perp \beta$. 一族向量若两两正交，称为正交集；若还有 $\Abs \alpha = 1$，称为标准正交集；若是基称为**标准正交基**。
 
-$F = \R$ 时，对非零 $\alpha,\beta$ 可定义角度 $\angle(\alpha,\beta) \coloneqq \arccos \frac{\braket{\alpha,\beta}}{\lVert\alpha\rVert\lVert\beta\rVert}$.
+$F = \R$ 时，对非零 $\alpha,\beta$ 可定义角度 $\angle(\alpha,\beta) \coloneqq \arccos \frac{\braket{\alpha,\beta}}{\Abs \alpha \Abs \beta}$.
 
 取标准正交基 $\set{\alpha_1, \dots, \alpha_n}$ 有：
 
@@ -71,12 +71,12 @@ $$\mathrm{span}\set{\beta_1, \dots, \beta_k} = \mathrm{span}\set{\alpha_1, \dots
 
 只需要依次取：
 
-$$\alpha_m = \beta_m - \sum_{j=1}^{m-1} \frac{\braket{\beta_m, \alpha_j}}{\lVert\alpha_j\rVert^2} \alpha_j$$
+$$\alpha_m = \beta_m - \sum_{j=1}^{m-1} \frac{\braket{\beta_m, \alpha_j}}{\Abs{\alpha_j}^2} \alpha_j$$
 
 {% <theorem title="Bessel 不等式"> %}
 对正交集 $S = \set{\alpha_1, \dots, \alpha_n}$ 不含零向量及 $\beta \in V$ 有：
 
-$$\sum_{k=1}^n |\braket{\beta, \alpha_k}|^2 \leq \lVert\beta\rVert^2$$
+$$\sum_{k=1}^n |\braket{\beta, \alpha_k}|^2 \leq \Abs \beta^2$$
 
 等号成立当且仅当 $\beta \in \operatorname{span} S$.
 {% </theorem> %}
@@ -282,18 +282,18 @@ $$\phi(T) = \sum_{i=1}^k \phi(c_i) P_i$$
 
 保持自伴/正规。
 
-对半正定 $T$ 令 $\phi(x) = \sqrt{x}$ 有 $\sqrt{T}$ 将满足 $(\sqrt{T})^2 = T$. 用 $\braket{T\alpha, \alpha} = \lVert \sqrt{T} \alpha \rVert^2$ 有 $\braket{T\alpha, \alpha} = 0 \implies T\alpha = 0$.
+对半正定 $T$ 令 $\phi(x) = \sqrt x$ 有 $\sqrt T$ 将满足 $(\sqrt T)^2 = T$. 用 $\braket{T\alpha, \alpha} = \Abs{\sqrt T \alpha}^2$ 有 $\braket{T\alpha, \alpha} = 0 \implies T\alpha = 0$.
 
 ---
 
 称 $\det \sqrt{T^\ast T}$ 为 $T$ 的**奇异值**。我们有：
 
 $$
-\lVert \sqrt{T^\ast T} \alpha \rVert^2 =
+\Abs{\sqrt{T^\ast T} \alpha}^2 =
 \braket{\sqrt{T^\ast T} \alpha, \sqrt{T^\ast T} \alpha} =
 \braket{T^\ast T \alpha, \alpha} =
 \braket{T \alpha, T \alpha} =
-\lVert T \alpha \rVert^2
+\Abs{T \alpha}^2
 $$
 
 特别地，这给出 $\ker \sqrt{T^\ast T} = \ker T$.
@@ -307,9 +307,9 @@ $$
 
 假设 $T$ 可逆，则 $N$ 可逆，对 $U = TN^{-1}$ 有：
 
-$$\lVert U\alpha \rVert = \lVert T (N^{-1} \alpha) \rVert = \lVert N (N^{-1} \alpha) \rVert = \lVert \alpha \rVert$$
+$$\Abs{U\alpha} = \Abs{T (N^{-1} \alpha)} = \Abs{N (N^{-1} \alpha)} = \Abs \alpha$$
 
-对一般情况，存在 $U_1: \mathrm{Im}(N) \to \mathrm{Im}(T)$. 再任取 $U_2: \mathrm{Im}(N)^\perp \to \mathrm{Im}(T)^\perp$，令 $U = U_1 \oplus U_2$ 即可。
+对一般情况，存在 $U_1: \im (N) \to \im (T)$，再任取 $U_2: \im (N)^\perp \to \im (T)^\perp$，令 $U = U_1 \oplus U_2$ 即可。
 
 {% <question title="2016 P7"> %}
 设 $V$ 有限维复内积空间，$S, T \in L(V)$ 正规，证明 $ST$ 正规的充要条件是 $TS$ 正规。
@@ -328,14 +328,21 @@ $$\lVert U\alpha \rVert = \lVert T (N^{-1} \alpha) \rVert = \lVert N (N^{-1} \al
 {% <question title="2024 P3"> %}
 证明对 $A, B \in \R^{n \times n}$ 以下两个条件等价：
 1. 存在 $X, Y \in \R^{n \times n}$ 使得 $\begin{pmatrix} A & X \cr Y & B \end{pmatrix} \in \mathrm{O}(2n)$
-2. 对任意 $\alpha \in \R^{n \times 1}$ 有 $\lVert A\alpha \rVert \leq \lVert \alpha \rVert$，并且存在 $P, Q \in \mathrm{O}(n)$ 使得 $A = PBQ$
+2. 对任意 $\alpha \in \R^{n \times 1}$ 有 $\Abs{A\alpha} \leq \Abs \alpha$，并且存在 $P, Q \in \mathrm{O}(n)$ 使得 $A = PBQ$
 {% </question> %}
 
-对 (1) 推 (2)，对大矩阵用定义知 $A^\top A + Y^\top Y = YY^\top + BB^\top = I$. 故 $\lVert A\alpha \rVert^2 = \lVert \alpha \rVert^2 - \lVert Y\alpha \rVert^2 \leq \lVert A\alpha \rVert^2$.
+对 (1) 推 (2)，对大矩阵用定义知 $A^\top A + Y^\top Y = YY^\top + BB^\top = I$. 故 $\Abs{A\alpha}^2 = \Abs \alpha^2 - \Abs{Y\alpha}^2 \leq \Abs{A\alpha}^2$.
 
 又，考虑极分解，有：
 
-$$A^\top A = I - Y^\top Y = I - P_Y^{-1}(YY^\top)P_Y = P_Y^{-1}(BB^\top)P_Y = (BP_B^{-1}P_Y)^\top(BP_B^{-1}P_Y)$$
+$$
+\begin{split} A^\top A
+&= I - Y^\top Y \\\\
+&= I - P_Y^{-1} (YY^\top) P_Y \\\\
+&= P_Y^{-1} (BB^\top) P_Y \\\\
+&= (BP_B^{-1}P_Y)^\top (BP_B^{-1}P_Y)
+\end{split}
+$$
 
 故 $BP_B^{-1}P_Y$ 的极分解形如 $P'\sqrt{A^\top A}$，有 $A = (P_AP'^{-1})B(P_B^{-1}P_Y)$.
 
@@ -366,13 +373,13 @@ $$[T]_{\mathcal{B}} = \mathrm{diag}(a_1, \dots, a_l, r_1 Q _{\theta _1}, \dots, 
 
 法一：
 
-首先，对 $T$ 正规及 $T$-不变子空间 $W$ 有 $T_W$ 正规。这需要用到之前证的 $W$ 是 $T^\ast$-不变的。我们可以给出正交直和分解 $V = \oplus_{i=1}^k V_i$ 使得每个 $V_i$ 是 $T$-不变的且 $T_{V_i}$ 单纯正规。而后每个 $V_i$ 维数为 $1$ 或 $2$，讨论即可。
+首先，对 $T$ 正规及 $T$-不变子空间 $W$ 有 $T_W$ 正规。这需要用到之前证的 $W$ 是 $T^\ast$-不变的。我们可以给出正交直和分解 $V = \bigoplus_{i=1}^k V_i$ 使得每个 $V_i$ 是 $T$-不变的且 $T_{V_i}$ 单纯正规。而后每个 $V_i$ 维数为 $1$ 或 $2$，讨论即可。
 
 ---
 
 法二：
 
-首先有 $\ker (T)^\perp = \mathrm{Im}(T^\ast)$ 及 $\mathrm{Im}(T)^\perp = \ker (T^\ast)$. 故知 $\sigma(T^\ast)$ 是 $\sigma(T)$ 的共轭版本，且特征空间维数相等。
+首先有 $\ker (T)^\perp = \im (T^\ast)$ 及 $\im (T)^\perp = \ker (T^\ast)$. 故知 $\sigma(T^\ast)$ 是 $\sigma(T)$ 的共轭版本，且特征空间维数相等。
 
 特别地，$T$ 正规时对任意 $c$ 有 $\ker (T - cI) = \ker (T^\ast - \bar{c}I)$. 对互素多项式 $f, g$ 有 $\ker f(T) \perp \ker g(T)$.
 

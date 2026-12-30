@@ -81,14 +81,14 @@ $$f_n(x) = \sin \left(\frac{x}{n}\right)$$
 {% <theorem title="可积性/逐项积分定理"> %}
 函数列 $\\{f_n(x)\\}$ 在 $[a, b]$ 上一致收敛到 $f(x)$，若 $f_n(x)$ 在 $[a, b]$ 上均 Riemann 可积，则 $f(x)$ 也在 $[a, b]$ 上 Riemann 可积，且：
 
-$$\lim_{n \to +\infty} \int_a^b f_n(x) \mathrm dx = \int_a^b f(x) \mathrm dx$$
+$$\lim_{n \to +\infty} \int_a^b f_n(x) \dd x = \int_a^b f(x) \dd x$$
 {% </theorem> %}
 
 先用 Darboux 上下和说明 $f(x)$ 可积，然后用：
 
 $$
-\begin{split} \left|\int_a^b f_n(x) \mathrm dx - \int_a^b f(x) \mathrm dx\right|
-&\leq \int_a^b |f_n(x) - f(x)| \mathrm dx \\\\
+\begin{split} \left|\int_a^b f_n(x) \dd x - \int_a^b f(x) \dd x\right|
+&\leq \int_a^b |f_n(x) - f(x)| \dd x \\\\
 &\leq (b - a) \sup_{x \in [a, b]} |f_n(x) - f(x)| \\\\
 &= o(1)
 \end{split}
@@ -97,20 +97,20 @@ $$
 {% <theorem title="Arzelà 有界收敛定理"> %}
 在 $[a, b]$ 上，设 $f_n(x)$ 逐点收敛到 $f(x)$，且 $f_n(x)$ 与 $f(x)$ 均可积，若 $f_n(x)$ 一致有界，则：
 
-$$\lim_{n \to +\infty} \int_a^b f_n(x) \mathrm{d}x = \int_a^b f(x) \mathrm{d}x$$
+$$\lim_{n \to +\infty} \int_a^b f_n(x) \dd x = \int_a^b f(x) \dd x$$
 {% </theorem> %}
 
 证明略。这个定理要远强于逐项积分定理。
 
 {% <question title="2020 P5"> %}
-$$\int_0^1 \frac{\ln x}{1 - x} \mathrm dx = -\sum_{n=1}^{+\infty} \frac 1 {n^2}$$
+$$\int_0^1 \frac{\ln x}{1 - x} \dd x = -\sum_{n=1}^{+\infty} \frac 1 {n^2}$$
 {% </question> %}
 
 令 $t = 1 - x$，对每个 $r < 1$，在 $[0, r]$ 上使用 $-\ln(1 - t) / t$ 的幂级数并逐项积分，最后由后文 Abel 定理取极限：
 
 $$
-\begin{split} \int_0^1\frac{\ln x}{1-x} \mathrm dx
-&= -\lim_{r \to 1^-} \int_0^r \left(1 + \frac t 2 + \frac{t^2} 3 + \cdots\right) \mathrm dt \\\\
+\begin{split} \int_0^1 \frac{\ln x}{1-x} \dd x
+&= -\lim_{r \to 1^-} \int_0^r \left(1 + \frac t 2 + \frac{t^2} 3 + \cdots\right) \dd t \\\\
 &= -\lim_{r \to 1^-} \sum_{n=1}^\infty \frac{r^n}{n^2} \\\\
 &= -\sum_{n=1}^\infty \frac 1 {n^2}
 \end{split}
@@ -137,7 +137,7 @@ $$\lim_{n \to +\infty} f_n'(x) = f'(x)$$
 
 由逐项积分定理得到下式，然后使用微积分基本定理。
 
-$$f(x) - f(a) = \lim_{n \to \infty} \int_a^x f_n'(t)\mathrm dt = \int_a^x g(t) \mathrm dt$$
+$$f(x) - f(a) = \lim_{n \to \infty} \int_a^x f_n'(t) \dd t = \int_a^x g(t) \dd t$$
 
 {% <question title="习题 12.3:20"> %}
 设 $f(x) = \sum_{n=1}^{+\infty} \\{10^n x\\} / 10^n$，其中 $\\{t\\}$ 表示离最近的整数的距离，证明 $f(x)$ 处处连续、不可微。
@@ -179,7 +179,7 @@ $$\sum_{n=0}^{\infty} \left(\frac 1 {4n + 1} + \frac 1 {4n + 3} - \frac 1 {2n + 
 
 先由逐项积分得到下式。在 $1$ 处由 Leibniz 判别法收敛，再由 Abel 定理知取到 $\ln 2$：
 
-$$\sum_{k=1}^\infty \frac{(-1)^{k+1}} k x^k = \int_0^x \frac{\mathrm dt}{1 + t} = \ln(1 + x) \quad(|x| < 1)$$
+$$\sum_{k=1}^\infty \frac{(-1)^{k+1}} k x^k = \int_0^x \frac{\dd t}{1 + t} = \ln(1 + x) \quad(|x| < 1)$$
 
 原级数与交错和有如下精确关系：
 
@@ -203,17 +203,17 @@ $$f(x) \sim \sum_{n=0}^{+\infty} \frac{f^{(n)}(x_0)}{n!} (x - x_0)^n$$
 如果它在 $x_0$ 的某个邻域收敛于 $f$，则称为 **Taylor 展开式**。
 
 {% <question title="Sophomore's Dream"> %}
-$$\int_0^1 x^{-x} \mathrm{d}x = \sum_{n=1}^\infty n^{-n}$$
+$$\int_0^1 x^{-x} \dd x = \sum_{n=1}^\infty n^{-n}$$
 {% </question> %}
 
-$$x^{-x} = e^{-x \ln x} = \sum_{n=0}^\infty \frac{(-1)^n x^n \ln^n x}{n!}$$
+$$x^{-x} = \ee^{-x \ln x} = \sum_{n=0}^\infty \frac{(-1)^n x^n \ln^n x}{n!}$$
 
 在 $[0, 1]$ 绝对一致收敛，故：
 
 $$
-\int_0^1 x^{-x} \mathrm{d}x =
-\sum_{n=0}^\infty \int_0^1 \frac{(-1)^n x^n \ln^n x}{n!} \mathrm{d}x =
-\sum_{n=0}^\infty \frac{1}{(n+1)^{n+1}}
+\int_0^1 x^{-x} \dd x =
+\sum_{n=0}^\infty \int_0^1 \frac{(-1)^n x^n \ln^n x}{n!} \dd x =
+\sum_{n=0}^\infty \frac 1 {(n+1)^{n+1}}
 $$
 
 ### 幂级数的代数运算
@@ -317,7 +317,7 @@ $f(x) \in C^1(E)$ 是指在 $E$ 上各个偏导数都连续。$f(x) \in C^k(E)$ 
 
 若可微，则各个偏导数存在，有：
 
-$$\mathrm{d}f(x_0, y_0) = \frac{\partial f(x_0, y_0)}{\partial x} \mathrm{d}x + \frac{\partial f(x_0, y_0)}{\partial y} \mathrm{d}y$$
+$$\dd f(x_0, y_0) = \frac{\partial f(x_0, y_0)}{\partial x} \dd x + \frac{\partial f(x_0, y_0)}{\partial y} \dd y$$
 
 $f(x) \in C^1(E)$ 可以说明在 $E$ 上可微。
 
@@ -338,7 +338,7 @@ $$
 前两项使用微分中值定理及偏导连续性处理，最后一项使用定义即可。
 
 {% <definition title="方向导数"> %}
-对 $\lVert l \rVert = 1$ 定义方向导数：
+对 $\Abs l = 1$，定义 $f$ 沿着 $l$ 方向的导数是：
 
 $$\frac{\partial f(x_0, y_0)}{\partial l} \coloneqq \lim_{\rho \to 0^+} \frac{f(p_0 + \rho l) - f(p_0)}{\rho}$$
 {% </definition> %}
@@ -387,22 +387,16 @@ $$f_{xy}(x_0, y_0) = f_{yx}(x_0, y_0)$$
 {% </theorem> %}
 
 {% <definition title="Fréchet 导数"> %}
-若存在线性映射 $A$，使得 $\lVert h \rVert \to 0$ 时 $f(x_0 + h) - f(x_0) = Ah + r(h)$，其中 $\lVert r(h) \rVert = o(\lVert h \rVert)$ 成立，则称 $A$ 为 $f$ 在 $x_0$ 处的 Fréchet 导数。
+若存在线性映射 $A$，使得 $\Abs h \to 0$ 时 $f(x_0 + h) - f(x_0) = Ah + r(h)$，其中 $\Abs{r(h)} = o(\Abs h)$ 成立，则称 $A$ 为 $f$ 在 $x_0$ 处的 Fréchet 导数。
 {% </definition> %}
 
 {% <definition title="Jacobi 矩阵"> %}
-$$
-J f = \begin{pmatrix}
-	\frac{\partial f_1}{\partial x_1} & \cdots & \frac{\partial f_1}{\partial x_n} \cr
-	\vdots & \ddots & \vdots \cr
-	\frac{\partial f_m}{\partial x_1} & \cdots & \frac{\partial f_m}{\partial x_n}
-\end{pmatrix}
-$$
+$$J f = \left(\frac{\partial f_i}{\partial x_j}\right)_{1 \leq i \leq m, 1 \leq j \leq n}$$
 {% </definition> %}
 
 在 $x_0$ 处可微时有：
 
-$$\mathrm df(x_0) = J f(x_0) \mathrm dx$$
+$$\dd f(x_0) = J f(x_0) \dd x$$
 
 对 $h = g \circ f$ 满足 $f$ 在 $x_0$ 处可微，$g$ 在 $f(x_0)$ 处可微，则 $h$ 在 $x_0$ 处可微，且：
 
@@ -419,7 +413,7 @@ $$f(x) - f(y) = \nabla f(\lambda x + (1 - \lambda) y) \cdot (x - y)$$
 {% <theorem title="拟微分中值定理"> %}
 设 $D \subseteq \R^n$ 为凸域，函数 $f: D \to \R$ 在 $D$ 中处处可微，则任给 $x, y \in D$ 存在 $\xi \in D$ 使得：
 
-$$\lVert f(x) - f(y) \rVert \leq \lVert Jf(\xi) \rVert \cdot \lVert x - y \rVert$$
+$$\Abs{f(x) - f(y)} \leq \Abs{Jf(\xi)} \cdot \Abs{x - y}$$
 {% </theorem> %}
 
 取一组基，使用 Cauchy-Schwarz 不等式。
@@ -460,7 +454,7 @@ $$f'(x) = -\left.\frac{F_x(x, y)}{F_y(x, y)}\right|_{y = f(x)}$$
 
 多元情形的定理同理，在 $F$ 在对应区域 $C^1$ 时 $f(\mathbf{x})$ 可微。
 
-这使得 $x^2 + y^2 + z^2 = a^2 \implies x\mathrm dx + y\mathrm dy + z\mathrm dz = 0$ 之类的事情是合理的。
+这使得 $x^2 + y^2 + z^2 = a^2 \implies x\dd x + y\dd y + z\dd z = 0$ 之类的事情是合理的。
 
 {% <theorem title="隐映射定理"> %}
 设 $W \subseteq \R^n \times \R^m$ 为开集及其中 $(\mathbf{x}_0, \mathbf{y}_0)$，设 $C^1$ 的 $F(\mathbf{x}, \mathbf{y}) = (F_1(\mathbf{x}, \mathbf{y}), \dots, F_m(\mathbf{x}, \mathbf{y}))$；若满足 $F(\mathbf{x}_0, \mathbf{y}_0) = 0$ 且 $\det J_y F(\mathbf{x}_0, \mathbf{y}_0) \neq 0$，其中：

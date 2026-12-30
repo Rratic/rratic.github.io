@@ -65,7 +65,7 @@ $f \in C[a, b] \cap D(a, b)$ 满足 $f(a) = f(b)$，则存在 $\xi \in (a, b)$ �
 
 在构造函数使用 Rolle 中值定理时，⭐有时会用到：
 
-$$(f \cdot e^g)' = (f' + f \cdot g') \cdot e^g$$
+$$(f \cdot \ee^g)' = (f' + f \cdot g') \cdot \ee^g$$
 
 {% <theorem title="Lagrange 中值定理"> %}
 对 $f \in C[a, b] \cap D(a, b)$ 存在 $\xi \in (a, b)$ 使得 $f(b) - f(a) = f'(\xi) (b - a)$.
@@ -137,7 +137,7 @@ $$\lim_{x\to x_0} \frac{R(x)}{(x-x_0)^n} = \frac 1 {n!} \lim_{x\to x_0} \frac{R^
 
 | 函数 | 多项式 |
 | :-: | :-: |
-| $e^x$ | $1 + x + \frac 1 2 x^2 + \cdots + \frac 1 {n!}x^n$ |
+| $\ee^x$ | $1 + x + \frac 1 2 x^2 + \cdots + \frac 1 {n!}x^n$ |
 | $\sin x$ | $x - \frac 1 6 x^3 + \frac 1 {120} x^5 + \cdots + (-1)^{n-1} \frac{x^{2n-1}}{(2n-1)!}$ |
 | $\cos x$ | $1 - \frac 1 2 x^2 + \frac 1 {24} x^4 + \cdots + (-1)^{n} \frac{x^{2n}}{(2n)!}$ |
 | $\ln (1+x)$ | $x - \frac 1 2 x^2 + \frac 1 3 x^3 + \cdots + (-1)^{n-1} \frac{x^n} n$ |
@@ -169,7 +169,7 @@ $f(x)$ 在 $U(x_0, \delta)$ 连续，且在 $(x_0 - \delta, x_0)$ 与 $(x_0, x_0
 ### 不定积分
 我们给予以 $f(x)$ 生成的**原函数**（即满足 $F'(x) = f(x)$ 的函数 $F$）集合如下符号，称为**不定积分**：
 
-$$\int f(x) \mathrm dx$$
+$$\int f(x) \dd x$$
 
 {% <theorem> %}
 闭区间 $I$ 上连续函数必有原函数。
@@ -188,22 +188,22 @@ $$
 
 不定积分的计算常用分部积分法、换元积分法。此外有一些需补充记忆的结论：
 
-$$\int \frac 1 {\sqrt{1 + x^2}} \mathrm dx = \ln \left(x + \sqrt{1 + x^2}\right) + C$$
+$$\int \frac 1 {\sqrt{1 + x^2}} \dd x = \ln \left(x + \sqrt{1 + x^2}\right) + C$$
 
-如果忘记了，考虑换元 $x = \frac{e^t - e^{-t}} 2$（在其它情形下换元 $x = \tan t$ 可能更好）有：
+如果忘记了，考虑换元 $x = \frac{\ee^t - \ee^{-t}} 2$（在其它情形下换元 $x = \tan t$ 可能更好）有：
 
-$$\int \frac 1 {\sqrt{1 + x^2}} \mathrm dx = \int \frac 2 {e^t + e^{-t}} \mathrm d\left(\frac{e^t - e^{-t}}{2}\right) = t + C$$
+$$\int \frac 1 {\sqrt{1 + x^2}} \dd x = \int \frac 2 {\ee^t + \ee^{-t}} \dd \left(\frac{\ee^t - \ee^{-t}}{2}\right) = t + C$$
 
 这个结论将给出：
 
-$$\int \sqrt{1 + x^2} \mathrm dx = \frac 1 2 \left(x\sqrt{x^2 + 1} + \ln \left(x + \sqrt{1 + x^2}\right)\right) + C$$
+$$\int \sqrt{1 + x^2} \dd x = \frac 1 2 \left(x\sqrt{x^2 + 1} + \ln \left(x + \sqrt{1 + x^2}\right)\right) + C$$
 
-又，带绝对值的积分得到的可能是分段函数，如 $\int |\cos (x)| \mathrm dx$，不能直接写成 $\sin (x) \mathrm{sgn}(\cos x) + C$.
+又，带绝对值的积分得到的可能是分段函数，如 $\int |\cos (x)| \dd x$，不能直接写成 $\sin (x) \mathrm{sgn}(\cos x) + C$.
 
 积分有大量的技巧……如下：
 
 {% <question title="例题"> %}
-求 $I = \int \frac{\cos x}{a\cos x + b\sin x} \mathrm dx$ 与 $J = \int \frac{\sin x}{a\cos x + b\sin x} \mathrm dx$.
+求 $I = \int \frac{\cos x}{a\cos x + b\sin x} \dd x$ 与 $J = \int \frac{\sin x}{a\cos x + b\sin x} \dd x$.
 {% </question> %}
 
 使用：
@@ -215,17 +215,17 @@ bI - aJ = \ln |a\cos x + b\sin x| + C
 \end{cases}
 $$
 
-此外，对 $\int \frac{1}{a\cos x + b\sin x} \mathrm{d}x$ 可考虑 $a\cos x + b\sin x = \sqrt{a^2 + b^2} \cos (x + \phi)$.
+此外，对 $\int \frac{1}{a\cos x + b\sin x} \dd x$ 可考虑 $a\cos x + b\sin x = \sqrt{a^2 + b^2} \cos (x + \phi)$.
 
 {% <question title="例题"> %}
-计算 $I_n = \int \frac 1 {(x^2 + 1)^n} \mathrm dx$.
+计算 $I_n = \int \frac 1 {(x^2 + 1)^n} \dd x$.
 {% </question> %}
 
 $$
 \begin{split} I_n
-&= \int \frac 1 {(x^2 + 1)^n} \mathrm dx \\\\
-&= \frac x {(x^2 + 1)^n} - \int x \cdot \mathrm d\left(\frac{1}{(x^2 + 1)^n}\right) \\\\
-&= \frac x {(x^2 + 1)^n} + 2n \int \frac{x^2}{(x^2 + 1)^{n+1}} \mathrm dx \\\\
+&= \int \frac 1 {(x^2 + 1)^n} \dd x \\\\
+&= \frac x {(x^2 + 1)^n} - \int x \cdot \dd \left(\frac{1}{(x^2 + 1)^n}\right) \\\\
+&= \frac x {(x^2 + 1)^n} + 2n \int \frac{x^2}{(x^2 + 1)^{n+1}} \dd x \\\\
 &= \frac x {(x^2 + 1)^n} + 2n I_n - 2n I_{n+1}
 \end{split}
 $$
@@ -235,14 +235,14 @@ $$
 $$I_{n+1} = \frac x {2n(x^2+1)^n} + \frac{2n-1}{2n} I_n$$
 
 {% <question title="例题"> %}
-$y$ 是由 $y^2(x - y) = x^2$ 确定的隐函数，计算 $\int \frac 1 {y^2} \mathrm dx$.
+$y$ 是由 $y^2(x - y) = x^2$ 确定的隐函数，计算 $\int \frac 1 {y^2} \dd x$.
 {% </question> %}
 
 ⭐令 $y = tx$，则有 $x = 1 / (t^2(1-t))$ 与 $y = 1 / (t(1-t))$，可以算得：
 
 $$
-\begin{split} \int \frac 1 {y^2} \mathrm dx
-&= \int \frac {3t - 2} t \mathrm dt \\\\
+\begin{split} \int \frac 1 {y^2} \dd x
+&= \int \frac {3t - 2} t \dd t \\\\
 &= 3t - 2\ln |t| + C \\\\
 &= \frac{3y} x - 2\ln \left|\frac y x\right| + C
 \end{split}
@@ -267,21 +267,21 @@ $$f^{(n)}(0) = (n-2)^2 f^{(n-2)}(0)$$
 {% <question title="2019 P8"> %}
 计算：
 
-$$\int \frac{x^3 \arcsin x}{\sqrt{1 - x^2}} \mathrm dx$$
+$$\int \frac{x^3 \arcsin x}{\sqrt{1 - x^2}} \dd x$$
 {% </question> %}
 
 $$
-\begin{split} \int \frac{x^3}{\sqrt{1 - x^2}} \mathrm dx
-&= \frac 1 2 \int \frac{x^2}{\sqrt{1 - x^2}} \mathrm d(x^2) \\\\
+\begin{split} \int \frac{x^3}{\sqrt{1 - x^2}} \dd x
+&= \frac 1 2 \int \frac{x^2}{\sqrt{1 - x^2}} \dd (x^2) \\\\
 &= -\sqrt{1 - x^2} + \frac 1 3 (1 - x^2) \sqrt{1 - x^2} + C
 \end{split}
 $$
 
 $$
-\begin{split} \int \frac{x^3 \arcsin x}{\sqrt{1 - x^2}} \mathrm dx
-&= \int \arcsin x \cdot \mathrm d\left(-\sqrt{1-x^2} + \frac 1 3 (1-x^2)\sqrt{1-x^2}\right) \\\\
+\begin{split} \int \frac{x^3 \arcsin x}{\sqrt{1 - x^2}} \dd x
+&= \int \arcsin x \cdot \dd \left(-\sqrt{1-x^2} + \frac 1 3 (1-x^2)\sqrt{1-x^2}\right) \\\\
 &= \arcsin x \left(-\sqrt{1-x^2} + \frac 1 3 (1-x^2) \sqrt{1-x^2}\right) \\\\
-&\phantom{=} - \int \left[-\sqrt{1-x^2} + \frac 1 3 (1-x^2)\sqrt{1-x^2}\right] \mathrm d(\arcsin x) \\\\
+&\phantom{=} - \int \left[-\sqrt{1-x^2} + \frac 1 3 (1-x^2)\sqrt{1-x^2}\right] \dd (\arcsin x) \\\\
 &= \arcsin x \left(-\sqrt{1-x^2} + \frac 1 3 (1-x^2)\sqrt{1-x^2}\right) \\\\
 &\phantom{=} + \frac{2x}{3} + \frac{x^3}{9} + C
 \end{split}
@@ -290,14 +290,14 @@ $$
 {% <question title="2021 P4"> %}
 计算：
 
-$$\int \frac{1 - \sin x}{1 + \sin x} \mathrm{d}x$$
+$$\int \frac{1 - \sin x}{1 + \sin x} \dd x$$
 {% </question> %}
 
 考虑万能公式代换 $x = 2\arctan t$ 得：
 
 $$
-\begin{split} \int \frac{1 - \sin x}{1 + \sin x} \mathrm dx
-&= 2\int \left(\frac 2 {(t+1)^2} - \frac 1 {t^2+1}\right) \mathrm dt \\\\
+\begin{split} \int \frac{1 - \sin x}{1 + \sin x} \dd x
+&= 2\int \left(\frac 2 {(t+1)^2} - \frac 1 {t^2+1}\right) \dd t \\\\
 &= -\frac 4 {t + 1} - 2\arctan t \\\\
 &= -\frac 4 {1 + \tan \frac x 2} - x + C
 \end{split}
@@ -341,7 +341,7 @@ $$|f(x)| \leq (C|x-a|)^{n+1} \quad (n \geq 0)$$
 {% <question title="2023 P10 (1)"> %}
 求不定积分：
 
-$$\int \frac{x^2}{(x\sin x + \cos x)^2} \mathrm{d}x$$
+$$\int \frac{x^2}{(x\sin x + \cos x)^2} \dd x$$
 {% </question> %}
 
 猜测结果的分母，然后凑出结果（没有找到别的做法）：
@@ -440,13 +440,13 @@ $f$ 在 $[a, b]$ 上存在 $n + 1$ 阶导数，满足对 $k = 0, 1, \dots, n$ �
 2. 假设 $b - a \leq \pi$，则存在 $\eta \in (a, b)$ 使得 $f(\eta) = -f^{(n+1)}(\eta)$
 {% </question> %}
 
-对第一问，⭐首先 $h(a) = h(b) = 0$ 时其间有某个 $h(\xi) = h'(\xi)$，这是因为可以对 $e^{-x}h(x)$ 使用 Rolle 中值定理。然后令 $g(x) = \sum_{i=0}^n f^{(i)}(x)$ 就有 $g(a) = g(b) = 0$，存在 $g(\xi) - g'(\xi) = f(\xi) - f^{(n+1)}(\xi) = 0$.
+对第一问，⭐首先 $h(a) = h(b) = 0$ 时其间有某个 $h(\xi) = h'(\xi)$，这是因为可以对 $\ee^{-x} h(x)$ 使用 Rolle 中值定理。然后令 $g(x) = \sum_{i=0}^n f^{(i)}(x)$ 就有 $g(a) = g(b) = 0$，存在 $g(\xi) - g'(\xi) = f(\xi) - f^{(n+1)}(\xi) = 0$.
 
-对第二问，当 $n$ 为偶时可仿照第一问（对 $e^xh(x)$ 使用 Rolle 中值定理）。当 $n$ 为奇时，令 $\omega = e^{\mathrm{i}\frac{\pi}{n+1}}$ 及 $g(x) = \sum_{i=0}^n \omega^i f^{(i)}(x)$. 有 $g(x) - \omega g'(x) = f(x) + f^{(n+1)}(x)$.
+对第二问，当 $n$ 为偶时可仿照第一问（对 $\ee^x h(x)$ 使用 Rolle 中值定理）。当 $n$ 为奇时，令 $\omega = \ee^{\ii\pi / (n+1)}$ 及 $g(x) = \sum_{i=0}^n \omega^i f^{(i)}(x)$. 有 $g(x) - \omega g'(x) = f(x) + f^{(n+1)}(x)$.
 
-令 $h(x) = \mathrm{Re}(e^{-x/\omega} g(x))$，有：
+令 $h(x) = \mathrm{Re}(\ee^{-x/\omega} g(x))$，有：
 
-$$h'(x) = -e^{-x\cos \frac{\pi}{n+1}} \cdot \cos \left(x\sin\frac{\pi}{n+1} - \frac{\pi}{n+1}\right) \cdot (f(x) + f^{(n+1)}(x))$$
+$$h'(x) = -\ee^{-x\cos \frac{\pi}{n+1}} \cdot \cos \left(x\sin\frac{\pi}{n+1} - \frac{\pi}{n+1}\right) \cdot (f(x) + f^{(n+1)}(x))$$
 
 使用平移不变性设 $a = (-\frac{\pi}{2} + \frac{\pi}{n+1})/\sin \frac{\pi}{n+1}$ 即得结论。
 
@@ -455,10 +455,10 @@ $f$ 在 $[a, +\infty)$ 连续，在 $(a, +\infty)$ 可导，且存在常数 $c$ 
 
 $$f'(x) \leq cf(x)$$
 
-证明对任意 $x \in [a, +\infty)$ 有 $f(x) \leq f(a) e^{c(x-a)}$
+证明对任意 $x \in [a, +\infty)$ 有 $f(x) \leq f(a) \ee^{c(x-a)}$
 {% </question> %}
 
-$$\left(e^{-c(x-a)} f(x)\right)' = e^{-c(x-a)}(f'(x) - cf(x)) \leq 0$$
+$$\left(\ee^{-c(x-a)} f(x)\right)' = \ee^{-c(x-a)}(f'(x) - cf(x)) \leq 0$$
 
 {% <question title="W14 2"> %}
 证明以下命题：
@@ -469,7 +469,7 @@ $$\left(e^{-c(x-a)} f(x)\right)' = e^{-c(x-a)}(f'(x) - cf(x)) \leq 0$$
 
 对第一问，使用洛必达法则：
 
-$$\lim_{x\to+\infty} f(x) = \lim_{x\to+\infty} \frac{e^{ax}f(x)}{e^{ax}} = \lim_{x\to+\infty} \frac{e^{ax}(f'(x)+af(x))}{ae^{ax}} = \frac l a$$
+$$\lim_{x\to+\infty} f(x) = \lim_{x\to+\infty} \frac{\ee^{ax}f(x)}{\ee^{ax}} = \lim_{x\to+\infty} \frac{\ee^{ax}(f'(x)+af(x))}{a\ee^{ax}} = \frac l a$$
 
 第二问使用第一问的结论，看成 $\lim_{x\to+\infty} [f(x) + f'(x)] + [f(x) + f'(x)]' = l$.
 
@@ -477,14 +477,14 @@ $$\lim_{x\to+\infty} f(x) = \lim_{x\to+\infty} \frac{e^{ax}f(x)}{e^{ax}} = \lim_
 
 $$
 \begin{split} \lim_{x \to +\infty} f(x)
-&= \lim_{x \to +\infty} \frac{e^{x^2/2} f(x)}{e^{x^2/2}} \\\\
+&= \lim_{x \to +\infty} \frac{\ee^{x^2/2} f(x)}{\ee^{x^2/2}} \\\\
 &\stackrel{\text{洛}}{=} \lim_{x \to +\infty} \frac{xf(x) + f'(x)} x \\\\
 &\stackrel{\text{洛}}{=} \lim_{x \to +\infty} [xf(x) + f'(x)]' \\\\
 &= 0
 \end{split}
 $$
 
-$$\lim_{x\to+\infty} xf'(x) = \lim_{x\to+\infty} \frac{e^{x^2/2}f'(x)}{e^{x^2/2}/x} \stackrel{\text{洛}}{=} \lim_{x\to+\infty} \frac{xf'(x)+f''(x)}{-\frac{1}{x^2}+1} = 0$$
+$$\lim_{x\to+\infty} xf'(x) = \lim_{x\to+\infty} \frac{\ee^{x^2/2}f'(x)}{\ee^{x^2/2}/x} \stackrel{\text{洛}}{=} \lim_{x\to+\infty} \frac{xf'(x)+f''(x)}{-\frac{1}{x^2}+1} = 0$$
 
 {% <question title="W14 3"> %}
 $f$ 在 $[a, b]$ 上二阶可导，且 $f'(a) = f'(b) = 0$. 证明：存在 $\xi \in (a, b)$ 使得：
@@ -571,7 +571,7 @@ $$\left|\frac{F(x_n) - F(y_n)}{x_n + y_n}\right| \leq \left|\frac{F(x_n)}{x_n}\r
 
 $$
 \phi(x) = \begin{cases}
-e^{-\frac{1}{x^2}} & x > 0 \cr
+\ee^{-\frac{1}{x^2}} & x > 0 \cr
 0 & x \leq 0
 \end{cases}
 $$

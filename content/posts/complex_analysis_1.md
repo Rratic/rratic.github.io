@@ -160,7 +160,7 @@ $$\mathrm{Ln}(r\cdot e^{\mathrm{i}\theta}) = \mathrm{Ln}(r) + \mathrm{i}(\theta 
 ### 扩充复平面
 扩充复平面是指 $\bar{\Complex} = \Complex \cup \set{\infty}$，并不妨定义以无穷为圆心的邻域：
 
-$$D(\infty, \varepsilon) = \set{z\in\bar{\Complex} | \lVert z \rVert > \frac 1 \varepsilon}$$
+$$D(\infty, \varepsilon) = \set{z \in \bar{\Complex} | \abs z > \frac 1 \varepsilon}$$
 
 通过球极投影可以建立它与二维球面 $\mathbb{S}^2$ 的一一映射，显然它们的拓扑是一样。从而，可以在球面中看到扩充复平面的极限定义，并看到扩充复平面是 $\Complex$ 的一个紧致化。
 

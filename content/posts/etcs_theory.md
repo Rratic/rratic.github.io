@@ -109,7 +109,7 @@ $$
 
 ---
 
-通过一些麻烦的方式，我们可以用上述公理定义商 $X/\sim$ 与无交并 $X \sqcup Y$. 进而定义我们熟悉的 $\Z, \mathbb{Q}, \R$ 等。
+通过一些麻烦的方式，我们可以用上述公理定义商 $X/\sim$ 与无交并 $X \sqcup Y$. 进而定义我们熟悉的 $\Z, \Q, \R$ 等。
 
 大多数数学家永远不会使用比十条公理所保证的集合更多的性质。例如，McLarty 认为，在经典多卷作品 Éléments de Géométrie Algébrique (EGA) 和 Séminaire de Géométrie Algébrique (SGA) 中，任何地方都不再需要更多。
 

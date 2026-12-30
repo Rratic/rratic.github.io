@@ -113,7 +113,7 @@ $$
 
 则 $a(\Delta \setminus V_3) = V_1, b(\Delta \setminus V_4) = V_2, a^{-1}(\Delta \setminus V_1) = V_3, b^{-1}(\Delta \setminus V_2) = V_4$.
 
-这可以被做成 $\mathrm{SO}(3, \mathbb{Q}_5)$ 上的，进而做成 $\mathrm{SO}(3)$ 上的。
+这可以被做成 $\mathrm{SO}(3, \Q_5)$ 上的，进而做成 $\mathrm{SO}(3)$ 上的。
 
 ---
 

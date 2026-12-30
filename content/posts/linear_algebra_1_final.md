@@ -34,14 +34,14 @@ $$T_1(f) = \sum_{k=0}^3 f(k) (x-2019)^k,\ T_2(f) = \sum_{k=0}^3 (D^kf)(x-2020)^k
 $T_2$ 同理，得到对角矩阵。
 
 {% <question title="2019 P2"> %}
-取定 $z \in \Complex$，有 $f, g \in \mathbb{Q}[x] \setminus \set{0}$ 满足 $f(z) = 0, g(z) \neq 0$，证：
-1. 存在 $h_1 \in \mathbb{Q}[x]$ 使 $h_1(z) = g(z)^{-1}$
-2. 存在 $h_2 \in \mathbb{Q}[x] \setminus \set{0}$ 使 $h_2(g(z)) = 0$
+取定 $z \in \Complex$，有 $f, g \in \Q[x] \setminus \set{0}$ 满足 $f(z) = 0, g(z) \neq 0$，证：
+1. 存在 $h_1 \in \Q[x]$ 使 $h_1(z) = g(z)^{-1}$
+2. 存在 $h_2 \in \Q[x] \setminus \set{0}$ 使 $h_2(g(z)) = 0$
 {% </question> %}
 
 (1) 是因为可以对 $f$ 与 $g$ 作辗转相除，得到 $p(z)f(z) - q(z)g(z) = 1$.
 
-(2) 是因为设 $\deg f = n$，则 $\set{h(z) | h \in \mathbb{Q}[x]} \subset \Complex$ 作为 $\mathbb{Q}$-线性空间是至多 $n$ 维的，从而 $1, g(z), \dots, [g(z)]^n$ 线性相关。
+(2) 是因为设 $\deg f = n$，则 $\set{h(z) | h \in \Q[x]} \subset \Complex$ 作为 $\Q$-线性空间是至多 $n$ 维的，从而 $1, g(z), \dots, [g(z)]^n$ 线性相关。
 
 {% <question title="2019 P5"> %}
 设 $V$ 有限维实线性空间，$W_1, \dots, W_m \subset V$ 子空间，$\alpha_1, \dots, \alpha_m \in V$，假设：

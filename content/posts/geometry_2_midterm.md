@@ -125,7 +125,7 @@ $$K = \frac{LN-M^2}{EG-F^2}$$
 称 $\lambda^2 - 2H\lambda + K = 0$ 的两根 $\kappa_1, \kappa_2$ 为主曲率。
 
 {% <tip title="几何直观"> %}
-考察曲面上的曲线 $\gamma(r) = \phi(u(r))$ 是弧长参数的。由于 $\ddot\gamma \bot \dot\gamma$ 存在分解：
+考察曲面上的曲线 $\gamma(r) = \phi(u(r))$ 是弧长参数的。由于 $\ddot\gamma \perp \dot\gamma$ 存在分解：
 
 $$\ddot\gamma = \kappa_n\mathbf{n} + \kappa_g\mathbf{n} \times \dot\gamma$$
 
@@ -152,7 +152,7 @@ $$
 \end{aligned}
 $$
 
-我们定义 Weingarten 映射 $W$ 从 $\mathbf{n}(u)^\bot$ 映到自身（更准确地说从 $T_uU$ 映到自身）：对 $\mathbf{v} \in \mathbf{n}(u)^\bot$ 任取弧长参数曲线 $\gamma(r) = \phi(u(r))$ 使得 $\dot\gamma(0) = \mathbf{v}$. 此时令：
+我们定义 Weingarten 映射 $W$ 从 $\mathbf{n}(u)^\perp$ 映到自身（更准确地说从 $T_uU$ 映到自身）：对 $\mathbf{v} \in \mathbf{n}(u)^\perp$ 任取弧长参数曲线 $\gamma(r) = \phi(u(r))$ 使得 $\dot\gamma(0) = \mathbf{v}$. 此时令：
 
 $$W(v) = -\frac{\mathrm{d}(\mathcal{G} \circ \gamma)}{\mathrm{d}r}\Big|_{r=0}$$
 
@@ -330,7 +330,7 @@ $$2x''(0) + 2y''(0) + z''(0) = -1$$
 
 $$\gamma(s) = \gamma(0) + s\gamma'(0) + \frac{1}{2}s^2\gamma''(0) + o(s^2)$$
 
-由极大性知 $\gamma(0) \bot \gamma'(0)$, 由弧长参数的特性 $\gamma'(0) \bot \gamma''(0)$, 进而：
+由极大性知 $\gamma(0) \perp \gamma'(0)$, 由弧长参数的特性 $\gamma'(0) \perp \gamma''(0)$, 进而：
 
 $$\lVert \gamma(s) \rVert^2 = \lVert \gamma(0) \rVert^2 + s^2 + s^2 \gamma(0) \cdot \gamma''(0) + o(s^2)$$
 

@@ -22,7 +22,7 @@ $$\mathrm{Gal}(K/F) \coloneqq \mathrm{Aut}_F(K)$$
 {% </theorem> %}
 
 {% <example> %}
-$\\#\mathrm{Gal}(\mathbb Q(\sqrt 2, \sqrt 3) / \mathbb Q) = 4$，具体来说它是 $\set{\mathrm{id}, \sigma, \tau, \sigma\tau}$，其中 $\sigma(\sqrt 2) = -\sqrt 2$，$\tau(\sqrt 3) = -\sqrt 3$.
+$\\#\mathrm{Gal}(\Q(\sqrt 2, \sqrt 3) / \Q) = 4$，具体来说它是 $\set{\mathrm{id}, \sigma, \tau, \sigma\tau}$，其中 $\sigma(\sqrt 2) = -\sqrt 2$，$\tau(\sqrt 3) = -\sqrt 3$.
 {% </example> %}
 
 从此例子可以发现，若 $H$ 是以同构作用在 $K$ 上的群，则以下 $K^H$ 是子域：
@@ -63,12 +63,12 @@ $$
 {% <example> %}
 $$
 \begin{tikzcd}[column sep=scriptsize, row sep=tiny]
-&& \mathbb Q(\sqrt[3]{2}, \zeta_3) \\\\
-\mathbb Q(\sqrt[3]{2}) \arrow[urr, dash] \arrow[ddrr, dash] &
-\mathbb Q(\sqrt[3]{2} \zeta_3) \arrow[ur, dash] \arrow[ddr, dash] &
-\mathbb Q(\sqrt[3]{2} \zeta_3^2) \arrow[u, dash] \arrow[dd, dash] \\\\
-&&& \mathbb Q(\zeta_3) \arrow[uul, dash] \arrow[dl, dash] \\\\
-&& \mathbb Q
+&& \Q(\sqrt[3]{2}, \zeta_3) \\\\
+\Q(\sqrt[3]{2}) \arrow[urr, dash] \arrow[ddrr, dash] &
+\Q(\sqrt[3]{2} \zeta_3) \arrow[ur, dash] \arrow[ddr, dash] &
+\Q(\sqrt[3]{2} \zeta_3^2) \arrow[u, dash] \arrow[dd, dash] \\\\
+&&& \Q(\zeta_3) \arrow[uul, dash] \arrow[dl, dash] \\\\
+&& \Q
 \end{tikzcd}
 $$
 
@@ -83,18 +83,18 @@ $$
 \end{tikzcd}
 $$
 
-类似地，Galois 群为 $D_8$ 的例子是 $\mathbb Q(\sqrt[4]{2}, \mathrm i)/\mathbb Q$.
+类似地，Galois 群为 $D_8$ 的例子是 $\Q(\sqrt[4]{2}, \mathrm i)/\Q$.
 {% </example> %}
 
 对于有限域来说，$\mathrm{Gal}(\mathbb F_{q^n}/\mathbb F_q) \cong \Z_n$，其中的生成元是 $a \mapsto a^q$.
 
 {% <theorem> %}
-$$\mathrm{Gal}(\mathbb Q(\zeta_n)/\mathbb Q) = \Z_n^\times$$
+$$\mathrm{Gal}(\Q(\zeta_n)/\Q) = \Z_n^\times$$
 {% </theorem> %}
 
 $$\Phi_n(x) \coloneqq \prod_{a \in \Z_n^\times} (x - \zeta_n^a) = \frac{x^n - 1}{\prod_{d \mid n,\ d \neq n} \Phi_d(x)}$$
 
-之后证明 $\mathbb Q[x]/(\Phi_n(x)) \cong \mathbb Q(\zeta_n)$；上式来自于如下推导：
+之后证明 $\Q[x]/(\Phi_n(x)) \cong \Q(\zeta_n)$；上式来自于如下推导：
 
 $$
 \begin{split} x^n - 1
@@ -106,10 +106,10 @@ $$
 \end{split}
 $$
 
-现在来证明 $\zeta$ 在 $\mathbb Q$ 上最小多项式就是 $\Phi_n(x)$，设最小多项式 $f(x)$，对 $p \nmid n$，设 $\zeta^p$ 的最小多项式 $g(x)$，则 $f(x) \mid g(x^p)$，故有 $\Z[x]$ 中 $f(x^p) = g(x)h(x)$，我们模 $p$ 约化，在 $\mathbb F_p[x]$ 中有 $\bar g(x) \bar h(x) = \bar f(x^p) = (\bar f(x))^p$，故 $\bar g(x)$ 与 $\bar h(x)$ 有公因式。与此同时 $\bar g(x) \bar h(x) \mid x^n - 1$，而 $(x^n - 1, nx^{n-1}) = (1)$，故 $h(x) = 1$，结论成立。
+现在来证明 $\zeta$ 在 $\Q$ 上最小多项式就是 $\Phi_n(x)$，设最小多项式 $f(x)$，对 $p \nmid n$，设 $\zeta^p$ 的最小多项式 $g(x)$，则 $f(x) \mid g(x^p)$，故有 $\Z[x]$ 中 $f(x^p) = g(x)h(x)$，我们模 $p$ 约化，在 $\mathbb F_p[x]$ 中有 $\bar g(x) \bar h(x) = \bar f(x^p) = (\bar f(x))^p$，故 $\bar g(x)$ 与 $\bar h(x)$ 有公因式。与此同时 $\bar g(x) \bar h(x) \mid x^n - 1$，而 $(x^n - 1, nx^{n-1}) = (1)$，故 $h(x) = 1$，结论成立。
 
 {% <theorem> %}
-对任意有限 Abel 群 $G$，存在有穷 Galois 扩张 $K/\mathbb Q$ 的 Galois 群是 $G$.
+对任意有限 Abel 群 $G$，存在有穷 Galois 扩张 $K/\Q$ 的 Galois 群是 $G$.
 {% </theorem> %}
 
 设 $G = (\Z/n_1\Z) \times \cdots \times (\Z/n_r\Z)$，对每个 $n_r$ 使用 Dirichlet 大定理找到一个 $p_i \equiv 1 \pmod{n_i}$，则 $G$ 是 $\Z_{p_1}^\times \times \cdots \times \Z_{p_r}^\times$ 的商群。
@@ -118,9 +118,9 @@ $$
 
 $$
 \begin{tikzcd}
-\mathbb Q(\zeta_{p_1 \cdots p_r}) \arrow[dr, dash, "H"] \\\\
-&K = \mathbb Q(\zeta_{p_1 \cdots p_r})^H \arrow[dl, dash, "G"'] \\\\
-\mathbb Q \arrow[uu, dash]
+\Q(\zeta_{p_1 \cdots p_r}) \arrow[dr, dash, "H"] \\\\
+&K = \Q(\zeta_{p_1 \cdots p_r})^H \arrow[dl, dash, "G"'] \\\\
+\Q \arrow[uu, dash]
 \arrow[uu, bend left, dash, "\prod_i \Z_{p_i}^\times"]
 \end{tikzcd}
 $$
@@ -146,7 +146,7 @@ $\theta$ 的极小多项式是 $x^3 + x^2 - 2x - 1$.
 扩张 $K/F$ 称为 Abel 的，如果 $K/F$ Galois 且 Galois 群交换。
 {% </definition> %}
 
-Kronecker–Weber 定理说，所有 $\mathbb Q$ 的有穷 Abel 扩张被包含在某个 $\mathbb Q(\zeta_n)$ 中。例如说，$\sqrt 5$ 是二次扩张，是 Abel 的，可以写成 $e^{2\pi\mathrm i/5} - e^{4\pi\mathrm i/5} - e^{6\pi\mathrm i/5} + e^{8\pi\mathrm i/5}$. 对 $\mathbb Q$ 以外数域的讨论即 Hilbert 第十二问题。
+Kronecker–Weber 定理说，所有 $\Q$ 的有穷 Abel 扩张被包含在某个 $\Q(\zeta_n)$ 中。例如说，$\sqrt 5$ 是二次扩张，是 Abel 的，可以写成 $e^{2\pi\mathrm i/5} - e^{4\pi\mathrm i/5} - e^{6\pi\mathrm i/5} + e^{8\pi\mathrm i/5}$. 对 $\Q$ 以外数域的讨论即 Hilbert 第十二问题。
 
 ### 域的复合的 Galois 理论
 $$
@@ -175,7 +175,7 @@ $$
 $$\mathrm{Gal}(KE/F) = \set{(g_1, g_2) \in \mathrm{Gal}(K/F) \times \mathrm{Gal}(E/F) | g _1| _{K \cap E} = g _2| _{K \cap E}}$$
 {% </theorem> %}
 
-证明略。作为其应用，有 $\mathrm{Gal}(\mathbb Q(\sqrt 2, \sqrt 3, \sqrt 5, \sqrt 7)/\mathbb Q) = (\Z/2\Z)^4$.
+证明略。作为其应用，有 $\mathrm{Gal}(\Q(\sqrt 2, \sqrt 3, \sqrt 5, \sqrt 7)/\Q) = (\Z/2\Z)^4$.
 
 ## 多项式的 Galois 理论
 ### 背景
@@ -257,10 +257,10 @@ $$
 实际上，如果考虑 $F(x_1, \dots, x_n)$，设对称多项式 $t_1 = x_1 + \cdots + x_n$，$t_2 = \sum_{i < j} x_ix_j$，$t_n = x_1 \cdots x_n$，则有 $F(x_1, \dots, x_n) / F(t_1, \dots, t_n)$ 的 Galois 群就是 $S_n$.
 
 {% <note> %}
-存在 Hilbert 不可约定理：设 $P(y, t_1, \dots, t_n) \in \mathbb Q(t_1, \dots, t_n)[y]$ 不可约，则存在无穷多个 $n$-元组，使得 $P(y, a_1, \dots, a_n)$ 不可约。
+存在 Hilbert 不可约定理：设 $P(y, t_1, \dots, t_n) \in \Q(t_1, \dots, t_n)[y]$ 不可约，则存在无穷多个 $n$-元组，使得 $P(y, a_1, \dots, a_n)$ 不可约。
 {% </note> %}
 
-其推论是，存在无穷多 $n$ 次多项式 $f(x) \in \mathbb Q[x]$，使得 Galois 群是 $S_n$，此外 Selmer 与 Nart-Vila 指出 $x^n - x - 1$ 就是满足 Galois 群是 $S_n$ 的例子。回忆 $A_5$ 是单群，$S_5$ 不可解，故有 Abel-Ruffini 定理：五次方程不存在通用根式解。
+其推论是，存在无穷多 $n$ 次多项式 $f(x) \in \Q[x]$，使得 Galois 群是 $S_n$，此外 Selmer 与 Nart-Vila 指出 $x^n - x - 1$ 就是满足 Galois 群是 $S_n$ 的例子。回忆 $A_5$ 是单群，$S_5$ 不可解，故有 Abel-Ruffini 定理：五次方程不存在通用根式解。
 
 {% <note> %}
 对首一多项式 $f \in F[x]$，可以定义其判别式 $\mathrm{disc}(f)$ 是：

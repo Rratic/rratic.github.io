@@ -251,7 +251,7 @@ $A$ 与 $A^\top$ 相似。
 $$\det (xI_k - C_g)^\top = \det (xI_k - C_g)$$
 
 {% <example title="求有理标准型"> %}
-$$A = \begin{pmatrix} 5 & -6 & -6 \cr -1 & 4 & 2 \cr 3 & -6 & -4 \end{pmatrix} = \mathbb{Q}^{3\times 3}$$
+$$A = \begin{pmatrix} 5 & -6 & -6 \cr -1 & 4 & 2 \cr 3 & -6 & -4 \end{pmatrix} = \Q^{3\times 3}$$
 {% </example> %}
 
 算得 $f_A = (x-1)(x-2)^2$ 从而 $p_A = (x-1)(x-2)$. 故 $p_1 = (x-1)(x-2), p_2 = x-2$.

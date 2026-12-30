@@ -93,7 +93,7 @@ $$\varphi: R \xrightarrow{f} S \twoheadrightarrow S/\mathfrak p$$
 
 ---
 
-对整数 $D \neq 0, 1$ 且无平方因子，考虑二次域 $\mathbb Q(\sqrt D) = \set{x + y\sqrt D | x, y \in \mathbb Q}$，其对应的二次整数环（要求极小多项式是整系数的）是：
+对整数 $D \neq 0, 1$ 且无平方因子，考虑二次域 $\Q(\sqrt D) = \set{x + y\sqrt D | x, y \in \Q}$，其对应的二次整数环（要求极小多项式是整系数的）是：
 
 $$
 \mathcal O = \begin{cases}
@@ -106,7 +106,7 @@ $$
 
 $$
 \begin{aligned}
-    \mathrm N: \mathbb Q(\sqrt D) &\longrightarrow \mathbb Q \\\\
+    \mathrm N: \Q(\sqrt D) &\longrightarrow \Q \\\\
         x + y \sqrt D &\longmapsto x^2 - Dy^2
 \end{aligned}
 $$

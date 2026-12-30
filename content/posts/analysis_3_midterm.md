@@ -27,7 +27,7 @@ $$m(E) = \sup m(\mathcal A_E) \\\\ M(E) = \inf M(\mathcal A_E)$$
 有界集合 $E$ 在 $m(E) = M(E)$ 时称它可求体积，此时这个值定义为它的体积，记作 $V(E)$.
 {% </definition> %}
 
-易证有界集 $E \subset \R^n$ 可求体积当且仅当 $V(\partial E) = 0$. 其推论是，若 $E$ 可求体积，则 $\bar E$ 也可求体积，且体积相等；逆命题的反例有 $\mathbb Q \cap [0, 1]$.
+易证有界集 $E \subset \R^n$ 可求体积当且仅当 $V(\partial E) = 0$. 其推论是，若 $E$ 可求体积，则 $\bar E$ 也可求体积，且体积相等；逆命题的反例有 $\Q \cap [0, 1]$.
 
 {% <definition title="重积分"> %}
 设 $f$ 是 $\R^n$ 中可求体积有界闭区域 $D$ 上函数，称 $\Delta = \set{\Delta D_1, \dots, \Delta D_k}$ 为一个分割，若 $\Delta D_i$ 均是可求体积闭子集，两两交集体积零，且并是 $D$ 整体。
@@ -38,17 +38,17 @@ $$\left|\sum f(\xi_i)V(\Delta D_i) - I\right| < \varepsilon$$
 
 则称 $I$ 为 $f$ 在 $D$ 上的 $n$ 重积分，记作：
 
-$$\underbrace{\iint \cdots \int_D}_n f(\mathbf x) \mathrm d\sigma$$
+$$\underbrace{\iint \cdots \int_D}_n f(\mathbf x) \dd \sigma$$
 {% </definition> %}
 
-$\mathrm dx_1 \cdots \mathrm dx_n$ 是 $\mathrm d\sigma$ 的一种记法。
+$\dd x_1 \cdots \dd x_n$ 是 $\dd \sigma$ 的一种记法。
 
 类似于一维的 Riemann 和，我们可以用 Darboux 和来分析，给出 Lebesgue 定理：$f$ 在可求体积的有界闭区域 $D$ 上有界，则 $f \in R(D)$ 当且仅当其间断点集为 Lebesgue 零测集。
 
 {% <theorem title="转化为累次积分"> %}
-设 $f(x, y) \in R([a, b] \times [c, d])$，若对任意 $x \in [a, b]$ 有 $\int_c^d f(x, y) \mathrm dy$ 存在，则：
+设 $f(x, y) \in R([a, b] \times [c, d])$，若对任意 $x \in [a, b]$ 有 $\int_c^d f(x, y) \dd y$ 存在，则：
 
-$$\int_a^b \mathrm dx \int_c^d f(x, y) \mathrm dy = \iint_{[a, b] \times [c, d]} f(x, y) \mathrm d\sigma$$
+$$\int_a^b \dd x \int_c^d f(x, y) \dd y = \iint_{[a, b] \times [c, d]} f(x, y) \dd \sigma$$
 {% </theorem> %}
 
 更多重积分同理。若定义域不规则，可以补成一个矩形区域并令未定义区域值为零。
@@ -56,16 +56,16 @@ $$\int_a^b \mathrm dx \int_c^d f(x, y) \mathrm dy = \iint_{[a, b] \times [c, d]}
 {% <theorem title="变量替换"> %}
 设 $E$ 可求体积有界闭区域，$\mathbf y = \varphi(\mathbf x)$ 是定义在 $E$ 的某开邻域上的 $C^1$ 微分同胚，$f\in \mathcal R(\varphi(E))$，则：
 
-$$\int_E f(\varphi(\mathbf x)) |\det J\varphi| \mathrm d\mathbf x = \int_{\varphi(E)} f(\mathbf y) \mathrm d\mathbf y$$
+$$\int_E f(\varphi(\mathbf x)) \abs{\det J\varphi} \dd \mathbf x = \int_{\varphi(E)} f(\mathbf y) \dd \mathbf y$$
 {% </theorem> %}
 
 先证明对初等线性变换成立，从而对仿射变换成立，然后分析。
 
 极坐标、球坐标在退化位置或周期接缝处不满足全局微分同胚条件，可先在避开这些位置的子区域应用公式，再取极限，得到圆、球上积分分别等于：
 
-$$\int_0^{2\pi} \mathrm d\theta \int_0^R f(r\cos\theta, r\sin\theta) r \mathrm dr$$
+$$\int_0^{2\pi} \dd \theta \int_0^R f(r\cos\theta, r\sin\theta) r \dd r$$
 
-$$\int_0^{\pi} \mathrm d\theta \int_0^{2\pi} \mathrm d\varphi \int_0^R f(r\cos\theta, r\sin\theta\cos\varphi, r\sin\theta\sin\varphi) r^2\sin\theta \mathrm dr$$
+$$\int_0^{\pi} \dd \theta \int_0^{2\pi} \dd \varphi \int_0^R f(r\cos\theta, r\sin\theta\cos\varphi, r\sin\theta\sin\varphi) r^2\sin\theta \dd r$$
 
 ### 广义、瑕重积分
 称一列有界可求面积闭集 $\\{D_n\\}_{n=1}^\infty$ 为闭集 $D$ 的穷竭，如果 $D_1 \subset D_2 \subset \cdots \subset D$，且任意有界闭集 $F \subset D$ 存在 $D_i \supset F$.
@@ -73,7 +73,7 @@ $$\int_0^{\pi} \mathrm d\theta \int_0^{2\pi} \mathrm d\varphi \int_0^R f(r\cos\t
 {% <definition title="广义重积分"> %}
 “内闭可积”即在任意可求面积有界闭子集上可积。在此及任意 $B(0, R) \cap D$ 可求面积的基础上，如果对 $D$ 的任意穷竭列 $\set{D_n}$ 都有右式存在且唯一，则定义：
 
-$$\iint_D f(\mathbf x) \mathrm d\sigma \coloneqq \lim_{n \to \infty} \iint_{D_n} f(\mathbf x) \mathrm d\sigma$$
+$$\iint_D f(\mathbf x) \dd \sigma \coloneqq \lim_{n \to \infty} \iint_{D_n} f(\mathbf x) \dd \sigma$$
 {% </definition> %}
 
 任意 $B(0, R) \cap D$ 可求面积即有界范围内边界集零体积。绝对收敛的定义易见。
@@ -104,7 +104,7 @@ $$\iint_A f = \lim_{\varepsilon \to 0^+} \iint_{A \setminus B_{\varepsilon}(p)} 
 
 对可求长参数曲线及有界实值函数，仿照 Riemann 和容易定义Ⅰ型曲线积分：
 
-$$\int_{\gamma} f(\mathbf x) \mathrm ds \coloneqq \lim_{\lVert\Delta\rVert \to 0} \sum_{i=1}^n f(\gamma(\xi_i)) \Delta s_i$$
+$$\int_{\gamma} f(\mathbf x) \dd s \coloneqq \lim_{\Abs \Delta \to 0} \sum_{i=1}^n f(\gamma(\xi_i)) \Delta s_i$$
 
 对可求长简单曲线 $\gamma$ 及 $f \in C(\gamma)$，该极限存在。
 
@@ -112,28 +112,28 @@ $$\int_{\gamma} f(\mathbf x) \mathrm ds \coloneqq \lim_{\lVert\Delta\rVert \to 0
 
 对向量场 $\mathbf F$，定义Ⅱ型曲线积分是：
 
-$$\int_\gamma f_1 \mathrm dx_1 + \cdots + f_n \mathrm dx_n = \int_\gamma \mathbf F \cdot \mathrm d\vec s \coloneqq \lim_{\lVert\Delta\rVert \to 0} \sum_{i=1}^n \mathbf F(\gamma(\xi_i)) \cdot [\gamma(t_i) - \gamma(t_{i-1})]$$
+$$\int_\gamma f_1 \dd x_1 + \cdots + f_n \dd x_n = \int_\gamma \mathbf F \cdot \dd \vec s \coloneqq \lim_{\Abs \Delta \to 0} \sum_{i=1}^n \mathbf F(\gamma(\xi_i)) \cdot [\gamma(t_i) - \gamma(t_{i-1})]$$
 
 对于分段 $C^1$ 曲线，可以转化为 Riemann 积分：
 
-$$\int_\gamma \mathbf F \cdot \mathrm d\vec s = \int_\alpha^\beta \mathbf F(\gamma(t)) \cdot \gamma'(t) \mathrm dt$$
+$$\int_\gamma \mathbf F \cdot \dd \vec s = \int_\alpha^\beta \mathbf F(\gamma(t)) \cdot \gamma'(t) \dd t$$
 
 两端点重合时，约定了方向后，积分值与起点选取无关，记作（此时 $\gamma$ 常用点集表示）：
 
-$$\oint_{\gamma} f_1 \mathrm dx_1 + \cdots + f_n \mathrm dx_n$$
+$$\oint_{\gamma} f_1 \dd x_1 + \cdots + f_n \dd x_n$$
 
 ### 曲面积分
 设 $\Omega \subseteq \R^m$ 可求体积有界闭区域，$m\leq n$，$\varphi$ 在 $\Omega$ 的某开邻域上为 $C^1$ 映射，在 $\Omega$ 上单射且 $\operatorname{rank} J\varphi = m$. 对 $\varphi(\Omega)$ 上的连续函数 $f$，定义Ⅰ型曲面积分：
 
-$$\int_{\varphi(\Omega)} f \mathrm d\sigma = \int_\Omega f \circ \varphi \sqrt{\det (J\varphi)^\top (J\varphi)} \mathrm du_1 \cdots \mathrm du_m$$
+$$\int_{\varphi(\Omega)} f \dd \sigma = \int_\Omega f \circ \varphi \sqrt{\det (J\varphi)^\top (J\varphi)} \dd u_1 \cdots \dd u_m$$
 
 对于 $\mathbb E^3$ 中的可定向曲面 $\Sigma$ 及连续的单位法向量场 $\mathbf n$，定义连续向量值函数 $\mathbf X$ 的Ⅱ型曲面积分：
 
-$$\iint_\Sigma \mathbf X \cdot \mathrm d\vec \sigma = \iint_\Sigma \mathbf X \cdot \mathbf n \mathrm d\sigma$$
+$$\iint_\Sigma \mathbf X \cdot \dd \vec \sigma = \iint_\Sigma \mathbf X \cdot \mathbf n \dd \sigma$$
 
 使用[微分形式](@/posts/smooth_manifolds_2.md)的语言它等于下式：
 
-$$\int_\Sigma X_x \mathrm dy \wedge \mathrm dz + X_y \mathrm dz \wedge \mathrm dx + X_z \mathrm dx \wedge \mathrm dy$$
+$$\int_\Sigma X_x \dd y \wedge \dd z + X_y \dd z \wedge \dd x + X_z \dd x \wedge \dd y$$
 
 这里（对可定向曲面）$\mathbf n$ 的选取有两种，规定闭曲面的标准定向对应的是向外。题目中可能使用别的表述方式来约定，对此约定使用右手坐标系。
 
@@ -141,7 +141,7 @@ $$\int_\Sigma X_x \mathrm dy \wedge \mathrm dz + X_y \mathrm dz \wedge \mathrm d
 {% <theorem title="散度定理"> %}
 设 $\Omega$ 是 $\R^n$ 中有 $C^1$ 边界的有界开集，$\mathbf X$ 是 $\bar \Omega$ 上的 $C^1$ 向量场，$\mathbf n$ 是边界上的单位外法向量场，则：
 
-$$\int_\Omega \mathrm{div}(\mathbf X) \mathrm d\mathbf x = \int_{\partial \Omega} \mathbf X \cdot \mathbf n \mathrm d\sigma$$
+$$\int_\Omega \mathrm{div}(\mathbf X) \dd \mathbf x = \int_{\partial \Omega} \mathbf X \cdot \mathbf n \dd \sigma$$
 {% </theorem> %}
 
 这里散度是 $\nabla \cdot \mathbf X$，可以看成通量密度。使用单位分解与重积分化累次积分证明。
@@ -150,7 +150,7 @@ $$\int_\Omega \mathrm{div}(\mathbf X) \mathrm d\mathbf x = \int_{\partial \Omega
 
 取 $\mathbf X = (Q, -P)$ 就可得到 Green 公式：
 
-$$\int_\Omega \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right) \mathrm dx\mathrm dy = \int_{\partial \Omega} P \mathrm dx + Q \mathrm dy$$
+$$\int_\Omega \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right) \dd x\dd y = \int_{\partial \Omega} P \dd x + Q \dd y$$
 
 这里定向取的是诱导定向。实际上所有的转换都可以使用微分形式的 Stokes 定理直接得到，故这里略去。
 

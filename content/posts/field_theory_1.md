@@ -13,12 +13,12 @@ tags = ["代数学"]
 
 ## 基本概念
 ### 特征
-域 $F$ 的**特征** $\operatorname{char} F$ 是使得 $n \cdot 1 = 0$ 成立的最小正整数 $n$，如果不存在，则称特征是 $0$. 对于前一情形来说，易见特征一定是素数，有子域 $\mathbb F_p$；对于后一情形，有子域 $\mathbb{Q}$.
+域 $F$ 的**特征** $\operatorname{char} F$ 是使得 $n \cdot 1 = 0$ 成立的最小正整数 $n$，如果不存在，则称特征是 $0$. 对于前一情形来说，易见特征一定是素数，有子域 $\mathbb F_p$；对于后一情形，有子域 $\Q$.
 
 不那么平凡但重要的例子如下：
 
 {% <example title="p-进数域"> %}
-对 $q = p^n a / b$，其中 $a, b$ 与 $p$ 互素，定义 $p$-进绝对值 $|q|_p = p^{-n}$. $\mathbb{Q}$ 由 $p$-进绝对值完备化为 $\mathbb{Q}_p$，它是特征零的。
+对 $q = p^n a / b$，其中 $a, b$ 与 $p$ 互素，定义 $p$-进绝对值 $|q|_p = p^{-n}$. $\Q$ 由 $p$-进绝对值完备化为 $\Q_p$，它是特征零的。
 {% </example> %}
 
 {% <example title="形式 Laurent 级数域"> %}
@@ -38,9 +38,9 @@ $$
 
 $$
 \begin{tikzcd}
-\mathbb Q(\sqrt[6]{2}) \arrow[d, dash] \arrow[d, dash, bend left, "? = 3"] \arrow[dd, dash, bend right=45, "6"'] \\\\
-\mathbb Q(\sqrt{2}) \arrow[d, dash] \arrow[d, dash, bend left, "2"] \\\\
-\mathbb Q
+\Q(\sqrt[6]{2}) \arrow[d, dash] \arrow[d, dash, bend left, "? = 3"] \arrow[dd, dash, bend right=45, "6"'] \\\\
+\Q(\sqrt{2}) \arrow[d, dash] \arrow[d, dash, bend left, "2"] \\\\
+\Q
 \end{tikzcd}
 $$
 
@@ -100,7 +100,7 @@ $L/K, K/F$ 是代数扩张，则 $L/F$ 是代数扩张。
 
 对于同构 $\eta: F \cong F'$ 及 $p(x) \in F[x]$ 不可约，有 $\eta$ 诱导的 $p'(x) \in F'[x]$ 不可约，且同构 $F[x]/(p(x)) \cong F'[x]/(p'(x))$ 是典范的。
 
-考虑这个平凡的结论的应用。取 $\mathbb Q(\sqrt 2)$ 的自同构 $\eta(a + b\sqrt 2) = a - b\sqrt 2$，于是有同构 $\mathbb Q(\sqrt 2)[x]/(x^2 - 5 - \sqrt 2) \cong \mathbb Q(\sqrt 2)[x]/(x^2 - 5 + \sqrt 2)$，故，$\mathbb Q(\sqrt{5 + \sqrt 2}) \cong \mathbb Q(\sqrt{5 - \sqrt 2})$.
+考虑这个平凡的结论的应用。取 $\Q(\sqrt 2)$ 的自同构 $\eta(a + b\sqrt 2) = a - b\sqrt 2$，于是有同构 $\Q(\sqrt 2)[x]/(x^2 - 5 - \sqrt 2) \cong \Q(\sqrt 2)[x]/(x^2 - 5 + \sqrt 2)$，故，$\Q(\sqrt{5 + \sqrt 2}) \cong \Q(\sqrt{5 - \sqrt 2})$.
 
 {% <theorem title="分裂域的唯一性"> %}
 设同构 $\eta: F \cong F'$，$f(x) \in F[x]$ 及 $\eta$ 诱导的 $f'(x) \in F'[x]$，若 $E$ 是 $f(x)$ 在 $F$ 上的分裂域，$E'$ 是 $f(x)$ 在 $F'$ 上的分裂域，则存在同构 $\sigma: E \cong E'$ 使得 $\sigma|_E = \eta$.
@@ -171,7 +171,7 @@ $$f(x) \coloneqq \prod_{i=1}^r m_{\alpha_i, F}(x) \in F[x]$$
 $f(x)$ 在 $K$ 上分裂域即所求正规闭包。唯一性同之前定理的论述即得。
 
 {% <example> %}
-$x^n - 1$ 的分裂域是 $\mathbb Q(\zeta_n)$，称为 $n$ 次分圆域。实际上有 $[\mathbb Q(\zeta_n):\mathbb Q] = \varphi(n)$.
+$x^n - 1$ 的分裂域是 $\Q(\zeta_n)$，称为 $n$ 次分圆域。实际上有 $[\Q(\zeta_n):\Q] = \varphi(n)$.
 {% </example> %}
 
 {% <example> %}
