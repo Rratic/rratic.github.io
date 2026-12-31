@@ -58,14 +58,14 @@ $$\dim W_i = \dim V - 1, \quad \bigcap_{i=1}^m W_i = \set{0}, \quad \alpha_i \no
 现在我们知道 $T^t(E) = E$，故存在某个 $(T^t|_E)^k = \mathrm{id}$.
 
 {% <question title="2020 P4"> %}
-$A \in \Z^{n\times n}$ 满足 $|\det A| = 2$，证存在 $Z \in \Z^{n\times 1}$，使得对任意 $Y \in \Z^{n\times 1}$ 存在 $X \in \Z^{n\times 1}$ 使得 $AX - Y$ 为 $\mathbf{0}$ 或 $Z$.
+$A \in \Z^{n\times n}$ 满足 $\abs{\det A} = 2$，证存在 $Z \in \Z^{n\times 1}$，使得对任意 $Y \in \Z^{n\times 1}$ 存在 $X \in \Z^{n\times 1}$ 使得 $AX - Y$ 为 $\mathbf{0}$ 或 $Z$.
 {% </question> %}
 
 对 $n$ 维整列向量称 $v \sim w$ 如果 $v - w$ 是 $A$ 乘以某个 $n$ 维整列向量的值。考虑将 $\det A$ 视作体积考虑格点，知只有两个等价类。但是这不容易严格说明。
 
 ---
 
-先证对 $A$ 可找到 $|\det P|, |\det Q| = 1$ 的整系数矩阵使得 $PAQ$ 是对角阵。首先，通过初等行变换（注意对应矩阵都有行列式为 $1$）进行辗转相除、交换两行可以得到一个行阶梯阵。可以通过初等列变换得到对角阵。
+先证对 $A$ 可找到 $\abs{\det P}, \abs{\det Q} = 1$ 的整系数矩阵使得 $PAQ$ 是对角阵。首先，通过初等行变换（注意对应矩阵都有行列式为 $1$）进行辗转相除、交换两行可以得到一个行阶梯阵。可以通过初等列变换得到对角阵。
 
 此时 $AX = Y$ 有解即 $(PA)(QX) = PY$ 有解，易见。
 
@@ -84,10 +84,10 @@ $$\sum_{k=1}^n (T^t f_{2k-1}) \wedge (T^t f_{2k}) = \sum_{k=1}^n f_{2k-1} \wedge
 $$n! (T^t f_1)\wedge \cdots \wedge (T^t f_{2n}) = n! f_1\wedge \cdots \wedge f_{2n}$$
 
 {% <question title="2022 P8"> %}
-考虑 $\Complex[x]$ 的子空间 $V = \mathrm{span}\set{x^{k^2} | k \in \set{0, 1, \dots, 8}}$，求正整数 $n$ 的最小值，使得对 $\Complex$ 的任意 $n$ 元子集 $S$ 总存在 $z_1, \dots, z_9 \in S$ 与 $f_1, \dots, f_9 \in V$ 使得 $f_i(z_j) = \delta_{ij}$.
+考虑 $\Complex[x]$ 的子空间 $V = \span \set{x^{k^2} | k \in \set{0, 1, \dots, 8}}$，求正整数 $n$ 的最小值，使得对 $\Complex$ 的任意 $n$ 元子集 $S$ 总存在 $z_1, \dots, z_9 \in S$ 与 $f_1, \dots, f_9 \in V$ 使得 $f_i(z_j) = \delta_{ij}$.
 {% </question> %}
 
-记 $L_z(f) = f(z)$，则对 $|S| = 65$ 有 $\bigcap_{z \in S} \ker(L_z) = \set{0}$，从而 $\mathrm{span}\set{L_z | z \in S} = V^\ast$，存在 $L_{z_1}, \dots, L_{z_9}$ 为基。
+记 $L_z(f) = f(z)$，则对 $|S| = 65$ 有 $\bigcap_{z \in S} \ker(L_z) = \set{0}$，从而 $\span\set{L_z | z \in S} = V^\ast$，存在 $L_{z_1}, \dots, L_{z_9}$ 为基。
 
 另一方面，取 $x^{64}-1$ 的根知 $|S| = 64$ 不行。
 
@@ -200,7 +200,7 @@ $n = 2024$，任意域 $F$，令 $V = \set{h \in F[x] | \deg h < n}$，设 $f, g
 
 在最后提出了子空间的 $(+, \cap)$ 生成问题，给出了 3 个子空间对应的 28 节点 Hasse 图（实际上是“3 个生成元的自由模格 $M_{28}$”）。
 
-4 个子空间可以生成无穷多个子空间（考虑 $\langle e_1 \rangle, \langle e_2 \rangle, \langle e_3 \rangle, \langle e_1+e_2+e_3 \rangle$）。子空间的 $(+, \cap)$ 还可以与射影几何对应（Fano 公理）。
+4 个子空间可以生成无穷多个子空间（考虑 $\braket{e_1}, \braket{e_2}, \braket{e_3}, \braket{e_1 + e_2 + e_3}$）。子空间的 $(+, \cap)$ 还可以与射影几何对应（Fano 公理）。
 
 ---
 
@@ -248,7 +248,7 @@ $$
 
 矩阵运算技术：
 - 分块运算，本质是直和分解
-- 多项式 $f(A), g(A)$ 可交换，甚至可以定义指数运算 $e^x = 1 + x + \frac{1}{2!}x^2 + \frac{1}{3!}x^3 + \cdots$
+- 多项式 $f(A), g(A)$ 可交换，甚至可以定义指数运算 $\ee^x = 1 + x + \frac{1}{2!}x^2 + \frac{1}{3!}x^3 + \cdots$
 
 例如，对二阶矩阵 $A = \begin{pmatrix} a & b \cr c & d \end{pmatrix}$ 有 $A^2 - (a+d)A + (ad-bc)I_2 = 0$，求 $f(A)$ 时只需先作带余除法。
 
@@ -317,9 +317,9 @@ $$
 
 $(\bigoplus V_\alpha)^\ast \cong \bigotimes V_\alpha$，而 $(\bigotimes V_\alpha)^\ast$ 则是更大的东西。
 
-强调很多题可以通过构造双线性形式做。对双线性 $\Phi: V\times W \to F$，自然地诱导出 $L: V \to W^\ast$ 与 $R: W \to V^\ast$，有 $\operatorname{rank} L = \operatorname{rank} R$，记作 $\operatorname{rank} \Phi$.
+强调很多题可以通过构造双线性形式做。对双线性 $\Phi: V\times W \to F$，自然地诱导出 $L: V \to W^\ast$ 与 $R: W \to V^\ast$，有 $\rank L = \rank R$，记作 $\rank \Phi$.
 
-有 $L$ 单等价于 $R$ 满等价于 $\operatorname{rank} \Phi = \dim V$.
+有 $L$ 单等价于 $R$ 满等价于 $\rank \Phi = \dim V$.
 
 ---
 

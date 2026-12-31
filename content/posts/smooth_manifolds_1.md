@@ -11,7 +11,7 @@ categories = ["数学"]
 tags = ["几何学"]
 +++
 
-本文原本动机是了解 $\partial/\partial x$，$\mathrm{d}/\mathrm{d}x$ 及更复杂的记号在一般的流形上的推广是什么。由于学校本学期（2026秋）开不出《微分流形与拓扑》“几何三”，此系列被重新整理，结合 GTM 218 (*Introduction to Smooth Manifolds*) 及 [2024 课程大纲](http://scholar.pku.edu.cn/liuyi/fall_2024_course_00137914)、[2022 课程笔记](https://zhuanlan.zhihu.com/p/580953949)。
+本文原本动机是了解 $\partial/\partial x$，$\dd/\dd x$ 及更复杂的记号在一般的流形上的推广是什么。由于学校本学期（2026秋）开不出《微分流形与拓扑》“几何三”，此系列被重新整理，结合 GTM 218 (*Introduction to Smooth Manifolds*) 及 [2024 课程大纲](http://scholar.pku.edu.cn/liuyi/fall_2024_course_00137914)、[2022 课程笔记](https://zhuanlan.zhihu.com/p/580953949)。
 
 <!-- more -->
 
@@ -53,7 +53,7 @@ $p$ 处 $C^\infty (M)$ 的全体导子构成 $M$ 在 $p$ 处的**切空间**，�
 
 作为一个简单的例子，我们来证明 $T_p\R^n$ 是由多元微积分意义下的 $\frac{\partial}{\partial x_ i}|_ p$（即把 $\frac{\partial}{\partial x_ i}$ 看作 $e_i$，$\frac{\partial f}{\partial x_ i}|_ p$ 是指方向导数 $\nabla_ {\frac{\partial}{\partial x_ i}} f|_ p$）张成的空间：
 1. 使用 Leibniz 律知 $D(\mathbf{1}) = 0$，故常值函数对应到 $0$
-2. 考虑 $f(x) = f(p) + \sum (x_i-p_i)g_i(x)$，其中 $g_i(x) = \int_0^1 \frac{\partial f}{\partial x_i} (p+t(x-p)) \mathrm{d}t$ 是光滑的，我们将值看作常值函数，$x_i$ 看作投射函数，然后让 $D$ 作用在该式上
+2. 考虑 $f(x) = f(p) + \sum (x_i-p_i)g_i(x)$，其中 $g_i(x) = \int_0^1 \frac{\partial f}{\partial x_i} (p+t(x-p)) \dd t$ 是光滑的，我们将值看作常值函数，$x_i$ 看作投射函数，然后让 $D$ 作用在该式上
 
 使用此可进一步证明：若 $M$ 是 $n$ 维光滑流形，则任一 $T_pM$ 都是 $n$ 维向量空间，此结论甚至可以推广到带边光滑流形的边界上。
 
@@ -65,13 +65,13 @@ $$\frac{\partial f}{\partial x_ i} = \frac{\partial}{\partial x_ i}(f)$$
 
 $M$ 上的一个**光滑曲线**是指光滑映射 $\gamma: J \to M$，其中 $J \subseteq \R$ 是区间。曲线在 $t_0$ 处的**速度**是指：
 
-$$\gamma '(t_ 0) = \mathrm{d}\gamma \left(\left.\frac{\mathrm{d}}{\mathrm{d}t}\right|_ {t_ 0}\right) \in T_ {\gamma(t_ 0)}M$$
+$$\gamma '(t_ 0) = \dd \gamma \left(\left.\frac{\dd}{\dd t}\right|_ {t_ 0}\right) \in T_ {\gamma(t_ 0)}M$$
 
 考虑有序对 $(f, U)$，其中 $U$ 是开集，$f$ 是 $U \to \R$ 的光滑函数，称 $(f, U)$ 与 $(g, V)$ 等价，如果它们在 $p$ 的某个邻域恒同，称这个等价类为 $f$ 在 $p$ 处的**函数芽**。全体等价类构成一个函数芽环，记作 $C_p^\infty (M)$ 或 $\mathcal{E}(p)$，它构成 $\R$-线性空间且与运算 $[(f, U)]_ p[(g, V)]_ p = [(fg, U\cap V)]_ p$ 构成结合代数。
 
 现在，我们可以给出切空间另一定义为曲线的等价类。考虑 $\gamma(0) = p$ 的曲线，让 $\gamma_1 \sim \gamma_2$，如果对任一函数芽 $[f]$ 有：
 
-$$\frac{\mathrm{d}}{\mathrm{d}t} (f \circ \gamma_1) \Big| _{t=0} = \frac{\mathrm{d}}{\mathrm{d}t} (f \circ \gamma_2) \Big| _{t=0}$$
+$$\frac{\dd}{\dd t} (f \circ \gamma_1) \Big| _{t=0} = \frac{\dd}{\dd t} (f \circ \gamma_2) \Big| _{t=0}$$
 
 {% <example title="李括号"> %}
 我们定义李括号算子 $[X, Y]$ 是 $[X, Y]f = X(Yf) - Y(Xf)$，读者可以验证 $[X, Y]$ 总是切向量，且满足李代数要求的 Jacobi 恒等式。
@@ -82,14 +82,14 @@ $$\frac{\mathrm{d}}{\mathrm{d}t} (f \circ \gamma_1) \Big| _{t=0} = \frac{\mathrm
 
 $$
 \begin{aligned}
-\mathrm{d}F|_ p \colon T_pM & \to T_{F(p)}N \cr
+\dd F|_ p \colon T_pM & \to T_{F(p)}N \cr
     v & \mapsto (f \mapsto v(f \circ F))
 \end{aligned}
 $$
 
-如果我们选取一个指定的坐标卡，继而把 $x^i$ 看作投射函数，那么 $\mathrm{d}x^i|_ p$ 就是指对应的 $\mathrm{d}(\pi_i \circ \varphi)|_ p$，其中 $\pi_i(x_1, \dots, x_n) = x_i$.
+如果我们选取一个指定的坐标卡，继而把 $x^i$ 看作投射函数，那么 $\dd x^i|_ p$ 就是指对应的 $\dd(\pi_i \circ \varphi)|_ p$，其中 $\pi_i(x_1, \dots, x_n) = x_i$.
 
-例如对于 $\mathrm{d}f|_ p: T_p\R^n \to T_{f(p)}\R^m$，考虑 $T_p\R^n \cong \R^n$ 可以将它表示成 [**Jacobi 矩阵**](@/posts/analysis_2_final.md)：
+例如对于 $\dd f|_ p: T_p\R^n \to T_{f(p)}\R^m$，考虑 $T_p\R^n \cong \R^n$ 可以将它表示成 [**Jacobi 矩阵**](@/posts/analysis_2_final.md)：
 
 $$\mathrm{Jac}(f) = \left(\frac{\partial f^a}{\partial x^i}\right)_{1\leq a\leq m, 1\leq i\leq n}$$
 
@@ -108,7 +108,7 @@ $$T^\ast M = \bigsqcup_{p\in M} T_p^\ast M$$
 
 在此基础上，一个 $s: B \to E$ 是**截面**，如果 $\pi \circ s = \mathrm{id}_B$. 我们用 $\Gamma(E)$ 表示所有光滑截面的集合。
 
-因此我们说对光滑的 $F: M \to \R$，整个 $\mathrm{d}F$ 实际上是余切丛的一个截面。一般的 $\mathrm{d}F$ 则是向量丛 $\mathrm{Hom}(TM, F^\ast TN)$ 的截面。
+因此我们说对光滑的 $F: M \to \R$，整个 $\dd F$ 实际上是余切丛的一个截面。一般的 $\dd F$ 则是向量丛 $\hom(TM, F^\ast TN)$ 的截面。
 
 切丛的光滑截面则称为**向量场**，其全体记作：
 
@@ -136,9 +136,9 @@ $$v = \sum_{i=1}^n v^i\left.\frac{\partial}{\partial x^i}\right|_q$$
 
 $$\frac{\partial}{\partial x^i} \in \Gamma(TU)$$
 
-另一方面，每个坐标函数 $x^i: U \to \R$ 都可以取前述微分，得到 $\mathrm{d}x^i$，这与上式局部向量场互为对偶基：
+另一方面，每个坐标函数 $x^i: U \to \R$ 都可以取前述微分，得到 $\dd x^i$，这与上式局部向量场互为对偶基：
 
-$$\mathrm{d}x^i \left(\frac{\partial}{\partial x^j}\right) = \delta^i_j$$
+$$\dd x^i \left(\frac{\partial}{\partial x^j}\right) = \delta^i_j$$
 
 ## 微分形式
 ### 张量
@@ -189,16 +189,16 @@ $$\omega\wedge\eta = \frac{(k+l)!}{k!l!}\mathrm{Alt}(\omega\otimes\eta)$$
 
 $$
 \begin{align*}
-    & (\mathrm{d}x \wedge \mathrm{d}y)(v, w) \cr
-    = & (\mathrm{d}x \otimes \mathrm{d}y)(v, w) - (\mathrm{d}x \otimes \mathrm{d}y)(w, v) \cr
-    = & \mathrm{d}x(v)\mathrm{d}y(w) - \mathrm{d}x(w)\mathrm{d}y(v) \cr
+    & (\dd x \wedge \dd y)(v, w) \cr
+    = & (\dd x \otimes \dd y)(v, w) - (\dd x \otimes \dd y)(w, v) \cr
+    = & \dd x(v) \dd y(w) - \dd x(w) \dd y(v) \cr
     = & v_1w_2 - v_2w_1
 \end{align*}
 $$
 
 对光滑映射 $F: M \to N$ 与协变 $k$-张量场 $A$ 我们定义拉回：
 
-$$(F^\ast A) _p(v _1, \dots, v_k) = A _{F(p)}(\mathrm{d}F(p)v _1, \dots, \mathrm{d}F(p)v_k)$$
+$$(F^\ast A) _p(v _1, \dots, v_k) = A _{F(p)}(\dd F(p)v _1, \dots, \dd F(p)v_k)$$
 
 ### 微分形式
 回到流形上来，我们定义：
@@ -207,48 +207,48 @@ $$T^{(k, l)}TM = \bigsqcup_{p\in M}T^{(k, l)}(T_pM)$$
 
 就有对 $\Gamma(T^{(k, l)}TM)$ 的元素 $A$，它将形如：
 
-$$A = \sum A_{j_1\cdots j_l}^{i_1\cdots i_k} \frac{\partial}{\partial x^{i_1}}\otimes\cdots\otimes\frac{\partial}{\partial x^{i_k}}\otimes\mathrm{d}x^{j_1}\otimes\cdots\otimes\mathrm{d}x^{j_l}$$
+$$A = \sum A_{j_1\cdots j_l}^{i_1\cdots i_k} \frac{\partial}{\partial x^{i_1}}\otimes\cdots\otimes\frac{\partial}{\partial x^{i_k}}\otimes \dd x^{j_1}\otimes\cdots\otimes \dd x^{j_l}$$
 
 我们称**微分 $k$-形式**是指下式的截面，记 $\Omega^k(M) = \Gamma (\Lambda^kT^\ast M)$：
 
 $$\Lambda^kT^\ast M = \bigsqcup_{p\in M}\Lambda^k(T_p^\ast M)$$
 
-根据交错条件，一个 $k$-形式 $\omega$ 可以被分解为 $\sum_I \omega_I \mathrm{d}x^I$，其中 $\mathrm{d}x^I$ 是 $\mathrm{d}x^{i_1} \wedge \cdots \wedge\mathrm{d}x^{i_k}$，$1 \leq i_1 < \cdots < i_k \leq n$.
+根据交错条件，一个 $k$-形式 $\omega$ 可以被分解为 $\sum_I \omega_I \dd x^I$，其中 $\dd x^I$ 是 $\dd x^{i_1} \wedge \cdots \wedge \dd x^{i_k}$，$1 \leq i_1 < \cdots < i_k \leq n$.
 
-对一般的 $f$ 是 $0$-形式，就有 $\mathrm{d}f$ 是 $1$-形式，且：
+对一般的 $f$ 是 $0$-形式，就有 $\dd f$ 是 $1$-形式，且：
 
-$$\mathrm{d}f = \sum \frac{\partial f}{\partial x_i} \mathrm{d}x_i$$
+$$\dd f = \sum \frac{\partial f}{\partial x_i} \dd x_i$$
 
-在一维情形下，$\mathrm{d}f / \mathrm{d}x$ 被看成是一个 $0$-形式，可以定义为切映射的商。一般不会考虑多维情形的 $\mathrm{d}f / \mathrm{d}x_i$，有时它会定义为 [Fréchet 导数](@/posts/analysis_2_final.md)，结果是 $m\times n$ 的矩阵。
+在一维情形下，$\dd f / \dd x$ 被看成是一个 $0$-形式，可以定义为切映射的商。一般不会考虑多维情形的 $\dd f / \dd x_i$，有时它会定义为 [Fréchet 导数](@/posts/analysis_2_final.md)，结果是 $m\times n$ 的矩阵。
 
 作为一个有关 $1$-形式与 $2$-形式的例子，我们有：
 
 $$
 \begin{align*}
-    & \mathrm{d}x \wedge \mathrm{d}y \cr
-    = & \mathrm{d}(r\cos\theta) \wedge \mathrm{d}(r\sin\theta) \cr
-    = & (\cos\theta\mathrm{d}r - r\sin\theta\mathrm{d}\theta) \wedge (\sin\theta\mathrm{d}r + r\cos\theta\mathrm{d}\theta) \cr
-    = & r\mathrm{d}r \wedge \mathrm{d}\theta
+    & \dd x \wedge \dd y \cr
+    = & \dd(r\cos\theta) \wedge \dd(r\sin\theta) \cr
+    = & (\cos\theta \dd r - r\sin\theta \dd \theta) \wedge (\sin\theta \dd r + r\cos\theta \dd \theta) \cr
+    = & r \dd r \wedge \dd \theta
 \end{align*}
 $$
 
 ### 外微分
-**外微分** $\mathrm{d}: \Omega^k(M) \to \Omega^{k+1}(M)$ 被定义为在每个光滑坐标卡上是：
+**外微分** $\dd: \Omega^k(M) \to \Omega^{k+1}(M)$ 被定义为在每个光滑坐标卡上是：
 
-$$\mathrm{d}\left(\sum_J \omega_J \mathrm{d}x^J\right) = \sum_J \mathrm{d}\omega_J\wedge\mathrm{d}x^J$$
+$$\dd \left(\sum_J \omega_J \dd x^J\right) = \sum_J \dd \omega_J\wedge \dd x^J$$
 
-特别地，$k = 0$ 时，对 $f \in \Omega^0(M) = C^\infty(M)$，有 $\mathrm{d}f$ 是 $f$ 的微分：
+特别地，$k = 0$ 时，对 $f \in \Omega^0(M) = C^\infty(M)$，有 $\dd f$ 是 $f$ 的微分：
 
-$$\mathrm{d}f = \sum_{i=1}^n \frac{\partial f}{\partial x_i} \mathrm{d}x_i$$
+$$\dd f = \sum_{i=1}^n \frac{\partial f}{\partial x_i} \dd x_i$$
 
-外微分在 $\R$ 上线性，满足 $\mathrm{d} \circ \mathrm{d} = 0$，且对 $\omega\in\Omega^k(M)$ 及 $\eta\in\Omega^l(M)$，有：
+外微分在 $\R$ 上线性，满足 $\dd \circ \dd = 0$，且对 $\omega\in\Omega^k(M)$ 及 $\eta\in\Omega^l(M)$，有：
 
-$$\mathrm{d}(\omega \wedge \eta) = \mathrm{d}\omega \wedge \eta + (-1)^k\omega \wedge \mathrm{d}\eta$$
+$$\dd(\omega \wedge \eta) = \dd \omega \wedge \eta + (-1)^k\omega \wedge \dd \eta$$
 
-我们称一个 $\omega \in \Omega^k(M)$ 是**闭**的，如果 $\mathrm{d}\omega = 0$，称它是**恰当**（exact）的，如果存在 $\eta \in \Omega^{k-1}(M)$ 使 $\omega = \mathrm{d}\eta$.
+我们称一个 $\omega \in \Omega^k(M)$ 是**闭**的，如果 $\dd \omega = 0$，称它是**恰当**（exact）的，如果存在 $\eta \in \Omega^{k-1}(M)$ 使 $\omega = \dd \eta$.
 
 {% <example> %}
-在 $U = \R^2 - \set{(0, 0)}$ 上，$x\mathrm dx + y\mathrm dy / (x^2 + y^2)$ 闭且恰当，$y\mathrm dx - x\mathrm dy / (x^2 + y^2)$ 闭但不恰当。
+在 $U = \R^2 - \set{(0, 0)}$ 上，$x \dd x + y \dd y / (x^2 + y^2)$ 闭且恰当，$y \dd x - x \dd y / (x^2 + y^2)$ 闭但不恰当。
 {% </example> %}
 
 {% <question title="辛流形"> %}
@@ -262,7 +262,7 @@ $$\mathrm{d}(\omega \wedge \eta) = \mathrm{d}\omega \wedge \eta + (-1)^k\omega \
 ## 流
 对光滑向量场 $X$，其**流**是一族映射 $\phi_t: M \to M$，满足 $\phi_0(q) = q$ 及：
 
-$$\frac{\mathrm d}{\mathrm dt} \phi_t(q) = X(\phi_t(q))$$
+$$\frac{\dd}{\dd t} \phi_t(q) = X(\phi_t(q))$$
 
 由 ODE，其局部存在唯一且光滑；在 $X$ 有紧支集时是全局的。
 
@@ -270,19 +270,19 @@ $$\frac{\mathrm d}{\mathrm dt} \phi_t(q) = X(\phi_t(q))$$
 
 ---
 
-$\mathrm{d}f / \mathrm{d}x$ 的另一种看法是**缩并** $\iota_X(\mathrm{d}f)$，其中取 $X = \partial / \partial x$，则运算 $\iota_X$ 或 $X \lrcorner$ 是：
+$\dd f / \dd x$ 的另一种看法是**缩并** $\iota_X(\dd f)$，其中取 $X = \partial / \partial x$，则运算 $\iota_X$ 或 $X \lrcorner$ 是：
 
 $$(\iota_X\omega)(Y_1, \dots, Y_{k-1}) = \omega(X, Y_1, \dots, Y_{k-1})$$
 
 ---
 
-$\mathrm{d}f / \mathrm{d}x$ 也可看成**李导数** $\mathcal{L}_X f$，这里：
+$\dd f / \dd x$ 也可看成**李导数** $\mathcal{L}_X f$，这里：
 
 $$(\mathcal{L} _X A) _p = \lim _{t \to 0} \frac{(\phi _t^\ast A) _p - A _p}{t}$$
 
 对 $A$ 是微分形式 $\omega$ 有 Cartan 魔法公式：
 
-$$\mathcal{L}_X \omega = \mathrm{d}(\iota_X \omega) + \iota_X(\mathrm{d}\omega)$$
+$$\mathcal{L}_X \omega = \dd(\iota_X \omega) + \iota_X(\dd \omega)$$
 
 ---
 

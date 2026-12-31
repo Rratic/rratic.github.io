@@ -43,14 +43,14 @@ $$W' = W^\perp = \set{w' | \braket{\braket{w', gw}} = 0, \\, \forall g, w}$$
 若有限群 $G$ 的不可约表示 $V, W$，则：
 
 $$
-\dim \mathrm{Hom}_G(V, W) = \begin{cases}
+\dim \hom_G(V, W) = \begin{cases}
 	1 & V \cong W \\\\
 	0 & V \ncong W
 \end{cases}
 $$
 {% </theorem> %}
 
-对 $f \in \mathrm{Hom}_G(V, W)$，有 $\ker f$ 与 $\im f$ 都是 $G$-不变子空间。由不可约性 $f$ 要么是同构要么是零同态。不妨设 $V = W$，存在非零的 $v$ 使得 $f(v) = \lambda v$，有 $\ker (f - \lambda \mathbf 1_V)$ 非零，故 $\ker (f - \lambda \mathbf 1_V) = V$，只有 $f = \lambda \mathbf 1_V$ 得证。
+对 $f \in \hom_G(V, W)$，有 $\ker f$ 与 $\im f$ 都是 $G$-不变子空间。由不可约性 $f$ 要么是同构要么是零同态。不妨设 $V = W$，存在非零的 $v$ 使得 $f(v) = \lambda v$，有 $\ker (f - \lambda \mathbf 1_V)$ 非零，故 $\ker (f - \lambda \mathbf 1_V) = V$，只有 $f = \lambda \mathbf 1_V$ 得证。
 
 {% <definition title="类函数"> %}
 类函数是指满足下式的 $f: G \to \Complex$，其全体记为 $\mathrm{Cf}(G)$：
@@ -83,10 +83,10 @@ $$\chi_{V \otimes W}(g) = \chi_V(g) \chi_W(g)$$
 {% <theorem title="映射空间的特征标"> %}
 对有限维的 $V, W$：
 
-$$\chi_{\mathrm{Hom}(V, W)}(g) = \overline{\chi_V(g)} \chi_W(g)$$
+$$\chi_{\hom(V, W)}(g) = \overline{\chi_V(g)} \chi_W(g)$$
 {% </theorem> %}
 
-$\mathrm{Hom}(V, W)$ 上的表示是由 $gF = g^{-1} \circ F \circ g$ 给出的，即按如下图表：
+$\hom(V, W)$ 上的表示是由 $gF = g^{-1} \circ F \circ g$ 给出的，即按如下图表：
 
 $$
 \begin{CD}
@@ -100,7 +100,7 @@ $$
 
 $$
 \begin{aligned}
-	\Phi: V^\ast \otimes W &\to \mathrm{Hom}(V, W) \cr
+	\Phi: V^\ast \otimes W &\to \hom(V, W) \cr
 	f \otimes w &\mapsto (v \mapsto f(v) \cdot w)
 \end{aligned}
 $$
@@ -124,7 +124,7 @@ $$
 
 按定义有：
 
-$$\braket{\chi_{X_1}, \chi_{X_2}} = \frac 1 {|G|} \sum_{g \in G} \chi_{\mathrm{Hom}(W, V)}(g)$$
+$$\braket{\chi_{X_1}, \chi_{X_2}} = \frac 1 {|G|} \sum_{g \in G} \chi_{\hom(W, V)}(g)$$
 
 然后我们考虑对 $V$ 上表示定义以下 $V \to V$ 线性映射：
 
@@ -134,7 +134,7 @@ $$P = \frac 1 {|G|} \sum_{g \in G} \rho(g)$$
 
 $$\im P = \set{v \in V | \rho(g)v = v, \forall g}$$
 
-考虑 $V = \im P \oplus \ker P$ 有 $\mathrm{tr}(P) = \dim (\im P)$，现在代入 $\mathrm{Hom}(W, V)$ 即可。
+考虑 $V = \im P \oplus \ker P$ 有 $\mathrm{tr}(P) = \dim (\im P)$，现在代入 $\hom(W, V)$ 即可。
 
 ---
 
@@ -157,7 +157,7 @@ $$
 \end{split}
 $$
 
-作为一个例子，考虑 $S^3$，有两个 $1$ 维表示分别是全部映到 $1$ 与映射到 $\mathrm{sgn}(g)$. 通过对正则表示分解 $V_{\mathrm{reg}} = \mathrm{span}\set{a + b + c} \oplus \mathrm{span}\set{a - b, b - c}$ 有一个二维表示将 $(1)$ 映到 $I$，将 $(1 \\; 2)$ 映到 $\begin{pmatrix} -1 & ~ \cr 1 & 1 \end{pmatrix}$，将 $(1 \\; 2 \\; 3)$ 映到 $\begin{pmatrix} ~ & 1 \cr -1 & -1 \end{pmatrix}$. 由定理知这些就是所有不同构的不可约复表示。
+作为一个例子，考虑 $S^3$，有两个 $1$ 维表示分别是全部映到 $1$ 与映射到 $\mathrm{sgn}(g)$. 通过对正则表示分解 $V_{\mathrm{reg}} = \span\set{a + b + c} \oplus \span\set{a - b, b - c}$ 有一个二维表示将 $(1)$ 映到 $I$，将 $(1 \\; 2)$ 映到 $\begin{pmatrix} -1 & ~ \cr 1 & 1 \end{pmatrix}$，将 $(1 \\; 2 \\; 3)$ 映到 $\begin{pmatrix} ~ & 1 \cr -1 & -1 \end{pmatrix}$. 由定理知这些就是所有不同构的不可约复表示。
 
 {% <theorem title="不可约表示与共轭等价类"> %}
 $$\\# \mathrm{Irr}(G) = \\# \set{[a] | a \sim gag^{-1}}$$

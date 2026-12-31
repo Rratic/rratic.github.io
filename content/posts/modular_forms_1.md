@@ -41,11 +41,11 @@ $$\Im(\gamma z) = \frac{\Im(z)}{|cz+d|^2} \tag{1}$$
 
 $$f\left(\frac{az + b}{cz + d}\right) = (cz + d)^k f(z) \tag{2}$$
 
-对于尖点处的全纯性，对应的是次指数增长，对任意 $C > 0$ 有 $f(x + \mathrm{i}y) = O(e^{Cy}), c \to +\infty$ 及 $f(x + \mathrm{i}y) = O(e^{C/y}), c \to 0$.
+对于尖点处的全纯性，对应的是次指数增长，对任意 $C > 0$ 有 $f(x + \ii y) = O(\ee^{Cy}), c \to +\infty$ 及 $f(x + \ii y) = O(\ee^{C/y}), c \to 0$.
 
 在 (2) 中取 $\gamma(z) = z + 1$ 知 $f$ 有周期 $1$，从而可以表达为如下 Fourier development，这给出了模形式与其它数学领域的重大关联。
 
-$$f(z) = \sum_{n=0}^\infty a_nq^n, q = e^{2\pi\mathrm{i}z} \tag{3}$$
+$$f(z) = \sum_{n=0}^\infty a_nq^n, q = \ee^{2\pi\ii z} \tag{3}$$
 
 ### 基本区域
 我们可以考虑 $\overline{\Gamma_1} = \Gamma_1/\set{\pm 1}$. 由 (2) 知奇权的 $f$ 一定是 $0$，从而只需讨论偶权的 $M_k(\overline{\Gamma_1})$.
@@ -59,10 +59,10 @@ $$f(-1/z) = z^k f(z), z \in \mathfrak{H} \tag{4}$$
 {% <theorem title="全模群的基本区域"> %}
 全模群的基本区域是：
 
-$$\mathcal{F}_1 = \set{z \in \mathfrak{H} | |z| > 1, |\Re(z)| < \frac 1 2}$$
+$$\mathcal{F}_1 = \set{z \in \mathfrak{H} | \abs{z} > 1, \abs{\Re(z)} < \frac 1 2}$$
 {% </theorem> %}
 
-设 $\Lambda_z$ 中模长最小点 $cz + d$，则存在 $\gamma_1 = \begin{pmatrix} a & b \cr c & d \end{pmatrix} \in \Gamma_1$. 由 (1) 知 $\Im(\gamma_1z)$ 在轨道上最大。取 $n$ 使 $|\Re(\gamma_1z + n)| < 1/2$ 即知在 $\mathcal{F}_1$ 中。
+设 $\Lambda_z$ 中模长最小点 $cz + d$，则存在 $\gamma_1 = \begin{pmatrix} a & b \cr c & d \end{pmatrix} \in \Gamma_1$. 由 (1) 知 $\Im(\gamma_1z)$ 在轨道上最大。取 $n$ 使 $\abs{\Re(\gamma_1z + n)} < 1/2$ 即知在 $\mathcal{F}_1$ 中。
 
 假设 $\mathcal{F}_1$ 中有 $z_2 = \gamma z_1$，则通过下式枚举讨论即可：
 
@@ -73,7 +73,7 @@ $$\frac{\sqrt 3}{2} < \Im(z_2) = \frac{\Im(z_1)}{|cz_1 + d|^2} \leq \frac{\Im(z_
 ### 有限维数性
 现在来证 $M_k(\Gamma_1)$ 是有限维的。
 
-$f$ 的[零点阶数](@/posts/complex_analysis_2.md) $\mathrm{ord}_z(f)$ 在 $z$ 的轨道上是一致的，从而对 $P \in \mathfrak{H}/\Gamma_1$ 有 $\mathrm{ord}_P(f)$ 是合法的。$\widetilde{\mathcal{F}_1}$ 有奇点/椭圆点，因为 $\omega = e^{2\pi\mathrm{i}/3}$ 在 $ST$ 作用下不动，$\mathrm{i}$ 在 $S$ 作用下不动，我们用 $n_P$ 表示 $P$ 在 $\overline{\Gamma_1}$ 中的稳定化子的阶数。$\mathfrak{H}/\Gamma_1$ 需要被紧化，这可以通过添加一个 $\infty$ 实现（此时 $\overline{\mathcal{F}_1} = (\mathfrak{H} \cup \Q \cup \set{\infty}) / \Gamma_1$）。
+$f$ 的[零点阶数](@/posts/complex_analysis_2.md) $\mathrm{ord}_z(f)$ 在 $z$ 的轨道上是一致的，从而对 $P \in \mathfrak{H}/\Gamma_1$ 有 $\mathrm{ord}_P(f)$ 是合法的。$\widetilde{\mathcal{F}_1}$ 有奇点/椭圆点，因为 $\omega = \ee^{2\pi\ii/3}$ 在 $ST$ 作用下不动，$\ii$ 在 $S$ 作用下不动，我们用 $n_P$ 表示 $P$ 在 $\overline{\Gamma_1}$ 中的稳定化子的阶数。$\mathfrak{H}/\Gamma_1$ 需要被紧化，这可以通过添加一个 $\infty$ 实现（此时 $\overline{\mathcal{F}_1} = (\mathfrak{H} \cup \Q \cup \set{\infty}) / \Gamma_1$）。
 
 我们定义 $\mathrm{ord}_\infty(f)$ 是 (3) 式中满足 $a_n \neq 0$ 的最小指标 $n$，则：
 
@@ -85,14 +85,14 @@ $$\sum _{P \in \widetilde{\mathcal{F} _1}} \frac{1}{n _P} \mathrm{ord} _P(f) + \
 
 ![挖去零点](/images/complex/modular_zeros.jpg)
 
-在 $\overline{\mathcal{F}_1}$ 中挖去所有零点与无穷的邻域（$\Im(z) > Y$），使这些邻域不交，设得到 $D$. 对 $\mathrm{d}(\ln f) = f'(z)/f(z) \mathrm{d}z$ 沿着 $D$ 的边界积分使用 Cauchy 定理知为 $0$.
+在 $\overline{\mathcal{F}_1}$ 中挖去所有零点与无穷的邻域（$\Im(z) > Y$），使这些邻域不交，设得到 $D$. 对 $\dd(\ln f) = f'(z)/f(z) \dd z$ 沿着 $D$ 的边界积分使用 Cauchy 定理知为 $0$.
 
-另一方面可以分段积分，两边的竖直线积分值被抵消。对水平线 $l$ 从 $-1/2+\mathrm{i}Y$ 到 $1/2+\mathrm{i}Y$，设在 $\infty$ 处 Fourier 展开写为 $q^{\mathrm{ord}_\infty (f)} \cdot h(q)$，其中 $h$ 在 $0$ 处全纯，则：
+另一方面可以分段积分，两边的竖直线积分值被抵消。对水平线 $l$ 从 $-1/2+\ii Y$ 到 $1/2+\ii Y$，设在 $\infty$ 处 Fourier 展开写为 $q^{\mathrm{ord}_\infty (f)} \cdot h(q)$，其中 $h$ 在 $0$ 处全纯，则：
 
 $$
-\int _l \mathrm{d}(\ln f) =
-\int _l \left(\mathrm{ord} _\infty (f) \frac{\mathrm{d}q} q + \frac{\mathrm{d}h} h\right) =
-2\pi\mathrm{i} \cdot \mathrm{ord} _\infty (f)
+\int _l \dd(\ln f) =
+\int _l \left(\mathrm{ord} _\infty (f) \frac{\dd q} q + \frac{\dd h} h\right) =
+2\pi\ii \cdot \mathrm{ord} _\infty (f)
 $$
 
 其它零点就是正常使用[留数定理](@/posts/complex_analysis_3.md)（如果稳定化子不是中心则拼起来）。
@@ -100,12 +100,12 @@ $$
 对圆弧 $a_1$ 从角度 $\pi/3$ 到 $\pi/2$，圆弧 $a_2$ 从角度 $\pi/2$ 到 $2\pi/3$，使用 (4) 有：
 
 $$
-\int _{a_1} \mathrm{d}(\ln f) =
-\int _{a_1} \mathrm{d}(\ln f(-1/z)) - k\mathrm{d}z / z =
--\int _{a_2} \mathrm{d}(\ln f) - \int _{a_1} k\mathrm{d}z / z
+\int _{a_1} \dd(\ln f) =
+\int _{a_1} \dd(\ln f(-1/z)) - k \dd z / z =
+-\int _{a_2} \dd(\ln f) - \int _{a_1} k \dd z / z
 $$
 
-$$\int _{a_1} k\mathrm{d}z / z = k\int _{\pi/3}^{\pi/2} \mathrm{i} \mathrm{d}\theta = \mathrm{i} \frac {k\pi} 6$$
+$$\int _{a_1} k \dd z / z = k\int _{\pi/3}^{\pi/2} \ii \dd \theta = \ii \frac {k\pi} 6$$
 
 整理得到 (5) 式。
 
@@ -133,12 +133,12 @@ $$
 
 ---
 
-我们设置一个双曲度规（$\mathrm{d}(x + \mathrm{i}y) = y^{-2}\mathrm{d}x\mathrm{d}y$），则：
+我们设置一个双曲度规（$\dd(x + \ii y) = y^{-2} \dd x \dd y$），则：
 
 $$
 \mathrm{Vol}(\mathfrak{H} / \Gamma_1) =
-\int_{-1/2}^{1/2} \left(\int_{\sqrt{1-x^2}}^\infty \frac{\mathrm{d}y}{y^2}\right) \mathrm{d}x =
-\int_{-1/2}^{1/2} \frac{\mathrm{d}x}{\sqrt{1 - x^2}} =
+\int_{-1/2}^{1/2} \left(\int_{\sqrt{1-x^2}}^\infty \frac{\dd y}{y^2}\right) \dd x =
+\int_{-1/2}^{1/2} \frac{\dd x}{\sqrt{1 - x^2}} =
 \frac \pi 3
 $$
 
@@ -202,7 +202,7 @@ $$G_k(z) = \zeta(k)E_k(z) \tag{11}$$
 
 实际上还存在如下正则化方式，使得 Fourier 系数都是有理数：
 
-$$\mathbb{G}_k(z) = \frac{(k-1)!}{(2\pi\mathrm{i})^k} G_k(z) \tag{12}$$
+$$\mathbb{G}_k(z) = \frac{(k-1)!}{(2\pi\ii)^k} G_k(z) \tag{12}$$
 
 {% <theorem title="环的结构"> %}
 环 $M_\ast(\Gamma_1) \coloneqq \bigoplus_k M_k(\Gamma)$ 由 $E_4$ 与 $E_6$ 中的 Eisenstein 级数自由生成。
@@ -220,7 +220,7 @@ $$-\frac{B_k}{2k} + \sum_{n=1}^\infty \sigma_{k-1}(n) q^n \tag{13}$$
 
 其中 $B_k$ 表示第 $k$ 个 Bernoulli 数，即：
 
-$$\sum_{k=0}^\infty \frac{B_k}{k!} x^k = \frac{x}{e^x - 1}$$
+$$\sum_{k=0}^\infty \frac{B_k}{k!} x^k = \frac{x}{\ee^x - 1}$$
 
 $\sigma_{k-1}(n)$ 表示 $n$ 的所有正因数的 $k-1$ 次方和。
 {% </theorem> %}
@@ -255,7 +255,7 @@ $$G_2(z) = \frac 1 2 \sum_{n \neq 0} \frac 1 {n^2} + \frac 1 2 \sum_{m \neq 0} \
 由于没有绝对收敛性，我们不再有 $G_2(-1/z) = z^2 G_2(z)$，而是：
 
 {% <theorem title="命题"> %}
-$$G_2\left(\frac{az + b}{cz + d}\right) = (cz + d)^2 G_2(z) - \pi\mathrm{i}c(cz + d) \tag{15}$$
+$$G_2\left(\frac{az + b}{cz + d}\right) = (cz + d)^2 G_2(z) - \pi\ii c(cz + d) \tag{15}$$
 {% </theorem> %}
 
 我们考察以下 (10) 式的改造：
@@ -278,7 +278,7 @@ $\Delta$ 是 $\Gamma_1$ 的权 $12$ 的模形式。
 由于 $\Delta \neq 0$ 我们可以考虑：
 
 $$
-\frac 1 {2\pi\mathrm{i}} \frac{\mathrm{d}}{\mathrm{d}z} \ln \Delta(z) =
+\frac 1 {2\pi\ii} \frac{\dd}{\dd z} \ln \Delta(z) =
 1 - 24\sum_{n=1}^\infty \frac{nq^n}{1 - q^n} =
 1 - 24\sum_{n=1}^\infty \sigma_1(n)q^n = E_2(z)
 $$
@@ -286,10 +286,10 @@ $$
 这会给出：
 
 $$
-\frac 1 {2\pi\mathrm{i}} \frac{\mathrm{d}}{\mathrm{d}z} \ln \left(\frac{\Delta(\frac{az + b}{cz + d})}{(cz + d)^{12}\Delta(z)}\right) = 0
+\frac 1 {2\pi\ii} \frac{\dd}{\dd z} \ln \left(\frac{\Delta(\frac{az + b}{cz + d})}{(cz + d)^{12}\Delta(z)}\right) = 0
 $$
 
-我们回忆 $\dim M_{12}(\Gamma_1) = 2$，也就是说 $M_{12}(\Gamma_1) = \mathrm{span} \set{E_4(z)^3, E_6(z)^2}$，只需要观察两者 Fourier 展开的常数项及一次项即知：
+我们回忆 $\dim M_{12}(\Gamma_1) = 2$，也就是说 $M_{12}(\Gamma_1) = \span \set{E_4(z)^3, E_6(z)^2}$，只需要观察两者 Fourier 展开的常数项及一次项即知：
 
 $$\Delta(z) = \frac 1 {1728} (E_4(z)^3 - E_6(z)^2) \tag{17}$$
 
@@ -317,9 +317,9 @@ $\tau(n)$ 的值列表可以参考 [A000594](https://oeis.org/A000594). Ramanuja
 
 $$|f(z)| \leq cy^{-k/2}$$
 
-对任意 $y$ 我们有下式，从而可取 $y = 1/n$ 及 $C = ce^{2\pi}$：
+对任意 $y$ 我们有下式，从而可取 $y = 1/n$ 及 $C = c \ee^{2\pi}$：
 
-$$a_n = e^{2\pi ny} \int_0^1 f(x + \mathrm{i}y) e^{-2\pi\mathrm{i}nx} \mathrm{d}x$$
+$$a_n = \ee^{2\pi ny} \int_0^1 f(x + \ii y) \ee^{-2\pi\ii nx} \dd x$$
 
 ---
 

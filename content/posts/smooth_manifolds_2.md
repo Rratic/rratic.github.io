@@ -23,7 +23,7 @@ tags = ["几何学"]
 流形 $M$ 上的一个定向是指，对每一点处的切空间选择一个定向，且是连续的。此时称 $M$ 是**可定向**的。或者把定向结构看成一族与光滑结构相容的图卡，其中转移函数的 Jacobi 行列式处处为正。故如果一个流形“可平行化”（有光滑的全局标架），则易见它可定向。
 
 {% <example title="复流形可定向"> %}
-考虑复 $n$ 维流形作为实 $2n$ 维流形，将复的坐标卡拆开成 $(x_1, y_1, \dots, x_n, y_n)$，则这是定向结构，因为有 $\det J(\varphi^\R) = |\det J(\varphi^\Complex)|^2 > 0$.
+考虑复 $n$ 维流形作为实 $2n$ 维流形，将复的坐标卡拆开成 $(x_1, y_1, \dots, x_n, y_n)$，则这是定向结构，因为有 $\det J(\varphi^\R) = \abs{\det J(\varphi^\Complex)}^2 > 0$.
 
 典型的复流形是复射影空间 $\Complex \mathbf P^n$，令 $U_i = \set{z_i \neq 0}$，其上的坐标形如：
 
@@ -72,7 +72,7 @@ $$\omega_g = \varepsilon^1 \wedge \cdots \wedge \varepsilon^n$$
 
 对定向的光滑坐标 $x^i$ 如果考虑写为：
 
-$$\omega_g = f \mathrm{d}x^1 \wedge \cdots \wedge \mathrm{d}x^n$$
+$$\omega_g = f \dd x^1 \wedge \cdots \wedge \dd x^n$$
 
 则可以计算（设 $\partial / \partial x^i = A_i^j E_j$；遵循 Einstein 求和约定）：
 
@@ -83,7 +83,7 @@ f = \omega_g\left(\frac{\partial}{\partial x^1}, \dots, \frac{\partial}{\partial
 $$
 
 $$
-g_{ij} = \left\langle\frac{\partial}{\partial x^i}, \frac{\partial}{\partial x^j}\right\rangle_g =
+g_{ij} = \Braket{\frac{\partial}{\partial x^i}, \frac{\partial}{\partial x^j}}_g =
 \braket{A_i^k E_k, A_j^l E_l}_g =
 A_i^k A_j^l \braket{E_k, E_l}_g =
 A_i^k A_j^k
@@ -95,7 +95,7 @@ $$
 设 $\widetilde{M}$ 是连通、可定向的光滑流形（可带边），且 $\pi: \widetilde{M} \to M$ 是光滑正则复叠，则 $M$ 可定向当且仅当 $\mathrm{Aut}_\pi(\widetilde{M})$ 在 $\widetilde{M}$ 上的作用是保定向的。
 {% </theorem> %}
 
-记 $\widetilde{M}$ 的给定定向 $\mathcal{O} _{\widetilde{M}}$. 假设 $M$ 可定向，任取其一点 $q$，由于 $M$ 连通，恰有两个定向，其一使得 $\mathrm{d}\pi _q: T _q\widetilde{M} \to T _{\pi(q)}M$ 保定向，记作 $\mathcal{O} _M$. 对 $\varphi \in \mathrm{Aut} _\pi(\widetilde{M})$ 由 $\pi \circ \varphi = \pi$ 知保定向。
+记 $\widetilde{M}$ 的给定定向 $\mathcal{O} _{\widetilde{M}}$. 假设 $M$ 可定向，任取其一点 $q$，由于 $M$ 连通，恰有两个定向，其一使得 $\dd \pi _q: T _q\widetilde{M} \to T _{\pi(q)}M$ 保定向，记作 $\mathcal{O} _M$. 对 $\varphi \in \mathrm{Aut} _\pi(\widetilde{M})$ 由 $\pi \circ \varphi = \pi$ 知保定向。
 
 假设所有的作用都保定向，设 $p \in M$，$U$ 是 $p$ 的被均匀覆盖的邻域，则存在光滑截面 $\sigma: U \to \widetilde{M}$ 诱导一个 $U$ 上的定向。对另外的局部光滑截面 $\sigma_1: U \to \widetilde{M}$ 存在复叠变换 $\varphi$ 使得 $\sigma_1 = \varphi \circ \sigma$. 由此，可以用局部光滑截面诱导的拉回定向定义 $M$ 的定向。
 
@@ -108,20 +108,20 @@ $$
 
 $$A^\ast \Omega = A^\ast \pi^\ast \omega = (\pi \circ A)^\ast \omega = \pi^\ast \omega = \Omega$$
 
-然而 $\R^3$ 中 $\det (\mathrm dA) = -1$，故 $A^\ast \Omega = -\Omega$，矛盾。
+然而 $\R^3$ 中 $\det (\dd A) = -1$，故 $A^\ast \Omega = -\Omega$，矛盾。
 {% </example> %}
 
 ## 流形上的积分
 ### 微分形式的积分
 在流形上，如果不附加 Riemann 度规这样的额外结构，没有办法独立于坐标系对实值函数积分。例如闭球的体积会被坐标系变换影响。而另一方面，我们可以沿着曲线对 $1$-形式积分：
 
-$$\int_{[a, b]} (f(t) \mathrm{d}t) = \int_a^b f(t) \mathrm{d}t$$
+$$\int_{[a, b]} (f(t) \dd t) = \int_a^b f(t) \dd t$$
 
 为了符合关于体积的直觉，可以发现我们需要积的东西是线性、交错的，因此考虑对微分形式积分。
 
 先考虑在的积分域（边界零测的有界集）上积分。对其上的（连续）$n$-形式 $\omega$，我们用多元微积分定义：
 
-$$\int_D f \mathrm{d}x^1 \wedge \cdots \wedge \mathrm{d}x^n = \int_D f \mathrm{d}x^1 \cdots \mathrm{d}x^n$$
+$$\int_D f \dd x^1 \wedge \cdots \wedge \dd x^n = \int_D f \dd x^1 \cdots \dd x^n$$
 
 而如果定义在 $\R^n$（或 $\mathbb{H}^n$）的子集 $U$ 上的 $\omega$ 有紧支集是积分域 $D$，则我们定义（与 $D$ 的选取无关）：
 
@@ -144,43 +144,43 @@ $$\int_M \omega = \sum_i \int_M \psi_i \omega$$
 {% <example title="球面"> %}
 考虑单位球面上由 $\R^3$ 给出的 $2$-形式：
 
-$$\omega = x\mathrm{d}y\wedge\mathrm{d}z + y\mathrm{d}z\wedge\mathrm{d}x + z\mathrm{d}x\wedge\mathrm{d}y$$
+$$\omega = x \dd y\wedge \dd z + y \dd z\wedge \dd x + z \dd x\wedge \dd y$$
 {% </example> %}
 
 令 $D = (0, \pi) \times (0, 2\pi)$，映射 $F: \bar D \to \mathbb S^2$，其中 $F(\varphi, \theta) = (\sin\varphi \cos\theta, \sin\varphi \sin\theta, \cos\varphi)$ 保定向，这使得：
 
 $$
 \begin{cases}
-	F^\ast \mathrm{d}x = \cos\varphi \cos\theta \\,\mathrm{d}\varphi - \sin\varphi \sin\theta \\,\mathrm{d}\theta \cr
-	F^\ast \mathrm{d}y = \cos\varphi \sin\theta \\,\mathrm{d}\varphi + \sin\varphi \cos\theta \\,\mathrm{d}\theta \cr
-	F^\ast \mathrm{d}z = -\sin\varphi \\,\mathrm{d}\varphi
+	F^\ast \dd x = \cos\varphi \cos\theta \dd \varphi - \sin\varphi \sin\theta \dd \theta \cr
+	F^\ast \dd y = \cos\varphi \sin\theta \dd \varphi + \sin\varphi \cos\theta \dd \theta \cr
+	F^\ast \dd z = -\sin\varphi \dd \varphi
 \end{cases}
 $$
 
 从而有：
 
-$$\int_{\mathbb S^2} \omega = \int_D \sin\varphi \\,\mathrm{d}\varphi \wedge \mathrm{d}\theta = 4\pi$$
+$$\int_{\mathbb S^2} \omega = \int_D \sin\varphi \dd \varphi \wedge \dd \theta = 4\pi$$
 
 ### Stokes 定理
 {% <theorem title="Stokes 定理"> %}
 设 $M$ 是可定向光滑 $n$-维带边流形，$\omega$ 是其上的光滑紧支 $(n - 1)$ 形式，则：
 
-$$\int_M \mathrm{d}\omega = \int_{\partial M} \omega$$
+$$\int_M \dd \omega = \int_{\partial M} \omega$$
 {% </theorem> %}
 
 先假设 $M$ 是上半空间 $\mathbb{H}^n$，由 $\omega$ 紧支只需考虑某个 $A = [-R, R] \times \cdots \times [-R, R] \times [0, R]$. 我们设（用 hat 表示跳过）：
 
-$$\omega = \sum_{i=1}^n \omega_i \mathrm{d}x^1 \wedge \cdots \wedge \widehat{\mathrm{d}x^i} \wedge \cdots \wedge \mathrm{d}x^n$$
+$$\omega = \sum_{i=1}^n \omega_i \dd x^1 \wedge \cdots \wedge \widehat{\dd x^i} \wedge \cdots \wedge \dd x^n$$
 
 然后强行计算即可，$\R^n$ 也是同理。对一般的带边流形，用图卡拆分即可。
 
 {% <theorem title="Green 定理"> %}
 对 $\R^2$ 的紧正则区域 $D$，及其上光滑实值函数 $P, Q$，有：
 
-$$\int_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right) \mathrm{d}x\mathrm{d}y = \int_{\partial D} P\mathrm{d}x + Q\mathrm{d}y$$
+$$\int_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right) \dd x \dd y = \int_{\partial D} P \dd x + Q \dd y$$
 {% </theorem> %}
 
-对 $P\mathrm{d}x + Q\mathrm{d}y$ 用 Stokes 定理即可。
+对 $P \dd x + Q \dd y$ 用 Stokes 定理即可。
 
 为了更广泛地使用 Stokes 定理，我们也会考虑带角落的流形，证法类似。
 
@@ -192,23 +192,23 @@ $$\int_{\gamma} \omega = \int_{\gamma'} \omega$$
 
 考察光滑同伦 $H: [a, b] \times I \to M$，有：
 
-$$\int_{\partial ([a, b] \times I)} H^\ast \omega = \int_{[a, b] \times I} \mathrm{d}(H^\ast \omega) = \int_{[a, b] \times I} H^\ast \mathrm{d}\omega = 0$$
+$$\int_{\partial ([a, b] \times I)} H^\ast \omega = \int_{[a, b] \times I} \dd(H^\ast \omega) = \int_{[a, b] \times I} H^\ast \dd \omega = 0$$
 
 然后分析即可。其推论是，在单连通的光滑流形上，所有闭的 $1$-形式是恰当的。
 
 ### Riemann 流形上的积分
-我们将度规对应的 Riemann 体积形式 $\omega_g$ 写作 $\mathrm{d}V_g$，这并不意味着 $\omega_g$ 是恰当的，只是记号上的便利。
+我们将度规对应的 Riemann 体积形式 $\omega_g$ 写作 $\dd V_g$，这并不意味着 $\omega_g$ 是恰当的，只是记号上的便利。
 
 回忆之前结论，对紧支的连续实值非负的 $f$，只需考虑 $f$ 在单个定向光滑图卡上被支撑，有：
 
-$$\int_M f \mathrm{d}V_g = \int_{\varphi(U)} f(x) \sqrt{\det (g_{ij})} \mathrm{d}x^1 \cdots \mathrm{d}x^n \geq 0$$
+$$\int_M f \dd V_g = \int_{\varphi(U)} f(x) \sqrt{\det (g_{ij})} \dd x^1 \cdots \dd x^n \geq 0$$
 
 ### 密度
 对 $n$ 维线性空间 $V$ 来说，其上的密度是函数：
 
 $$\mu: \underbrace{V \times \cdots \times V}_{n \text{ copies}} \to \R$$
 
-且满足对线性映射 $T$ 有 $\mu(Tv_1, \dots, Tv_n) = |\det T| \mu(v_1, \dots, v_n)$. 用 $\mathcal{D}(V)$ 表示 $V$ 上所有的密度。
+且满足对线性映射 $T$ 有 $\mu(Tv_1, \dots, Tv_n) = \abs{\det T} \mu(v_1, \dots, v_n)$. 用 $\mathcal{D}(V)$ 表示 $V$ 上所有的密度。
 
 {% <theorem title="密度的性质"> %}
 1. $\mathcal{D}(V)$ 是线性空间
@@ -233,26 +233,26 @@ $$H^p_{\mathrm{dR}}(M) \cong H^p_{\mathrm{sing}}(M; \R)$$
 {% <definition title="de Rham 上同调"> %}
 光滑流形 $M$ 的 $p$ 阶 de Rham 上同调是向量空间（按向量加法构成上同调群）：
 
-$$H^p_{\mathrm{dR}}(M) = \frac{\ker(\mathrm d:\Omega^p(M)\to\Omega^{p+1}(M))}{\im(\mathrm d:\Omega^{p-1}(M)\to\Omega^p(M))}$$
+$$H^p_{\mathrm{dR}}(M) = \frac{\ker(\dd:\Omega^p(M) \to \Omega^{p+1}(M))}{\im(\dd: \Omega^{p-1}(M) \to \Omega^p(M))}$$
 {% </definition> %}
 
 一个非平凡上同调群的例子是，在 $\R^2 \setminus \set{0}$ 中存在闭但非恰的 $1$-形式：
 
-$$\omega = \frac{x\mathrm{d}y - y\mathrm{d}x}{x^2 + y^2}$$
+$$\omega = \frac{x \dd y - y \dd x}{x^2 + y^2}$$
 
 对光滑流形（可带边）的光滑映射 $f: M \to N$，其拉回 $f^\ast: \Omega^p(N) \to \Omega^p(M)$ 会诱导一个上同调映射 $f^\ast: H^p_{\mathrm{dR}}(N) \to H^p_{\mathrm{dR}}(M)$.
 
 $$
 \begin{CD}
-	\cdots @>>> \Omega^{p-1}(N) @>\mathrm{d}>> \Omega^p(N) @>\mathrm{d}>> \Omega^{p+1}(N) @>>> \cdots \cr
+	\cdots @>>> \Omega^{p-1}(N) @>\dd>> \Omega^p(N) @>\dd>> \Omega^{p+1}(N) @>>> \cdots \cr
 	@. @Vf^\ast VV @Vf^\ast VV @Vf^\ast VV @. \cr
-	\cdots @>>> \Omega^{p-1}(M) @>\mathrm{d}>> \Omega^p(M) @>\mathrm{d}>> \Omega^{p+1}(M) @>>> \cdots
+	\cdots @>>> \Omega^{p-1}(M) @>\dd>> \Omega^p(M) @>\dd>> \Omega^{p+1}(M) @>>> \cdots
 \end{CD}
 $$
 
 我们称一族 $h: \Omega^p(N) \to \Omega^{p-1}(M)$ 是一个**同伦算子/上链同伦**，如果：
 
-$$\mathrm{d}h + h\mathrm{d} = g^\ast - f^\ast$$
+$$\dd h + h \dd = g^\ast - f^\ast$$
 
 {% <theorem title="同伦不变性"> %}
 若 $f, g: M \to N$ 光滑同伦，则它们诱导相同的 $f^\ast = g^\ast: H^p_{\mathrm{dR}}(N) \to H^p_{\mathrm{dR}}(M)$.
@@ -260,7 +260,7 @@ $$\mathrm{d}h + h\mathrm{d} = g^\ast - f^\ast$$
 
 令 $i_t: M \to M \times I, i_t(x) = (x, t)$，令 $M \times \R$ 上的向量场 $S$ 是 $S_{(q, s)} = (0, \partial / \partial s|_s)$. 则 $i_0^\ast, i_1^\ast: \Omega^\ast(M \times I) \to \Omega^\ast(M)$ 间存在同伦算子：
 
-$$h\omega = \int_0^1 i_t^\ast (S \lrcorner \omega) \mathrm{d}t$$
+$$h\omega = \int_0^1 i_t^\ast (S \lrcorner \omega) \dd t$$
 
 我们实际上可以定义 de Rham 上同调上的一个乘积：
 

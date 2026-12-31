@@ -38,7 +38,7 @@ $$\varphi_1, \dots, \varphi_n = \varphi$$
 
 ---
 
-一个 $L_{\text{all}}^S$ 的**模型** $\mathcal{M}$ 是 $\langle O, I \rangle$, 其中 $O$ 称为对象域是非空集合，$I: S \to \mathcal{P}(O)$ 是解释函数，满足：
+一个 $L_{\text{all}}^S$ 的**模型** $\mathcal{M}$ 是 $\braket{O, I}$, 其中 $O$ 称为对象域是非空集合，$I: S \to \mathcal{P}(O)$ 是解释函数，满足：
 
 $$\mathcal{M} \models \text{All } X \text{ are } Y \iff I(X) \subseteq I(Y)$$
 

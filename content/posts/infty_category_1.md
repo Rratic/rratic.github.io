@@ -54,7 +54,7 @@ $$\sigma_i(k) = \begin{cases} k & k \leq i \cr k - 1 & k > i \end{cases}$$
 
 易见对 $x \in \mathrm{Ob}(\mathcal C)$ 有一个可表预层是：
 
-$$\mathrm{Hom}_{\mathcal C}(-, x): \mathcal C^{\mathrm{op}} \to \mathbf{Set}$$
+$$\hom_{\mathcal C}(-, x): \mathcal C^{\mathrm{op}} \to \mathbf{Set}$$
 
 {% <definition title="单纯集（simplicial set）"> %}
 单纯集是指 $\Delta$ 上的一个预层。
@@ -71,7 +71,7 @@ $$\mathrm{Hom}_{\mathcal C}(-, x): \mathcal C^{\mathrm{op}} \to \mathbf{Set}$$
 
 ![simplicial set](/images/misc/2026_08_08.jpg)
 
-我们取 $\Delta^n \in P(\Delta)$ 是 $\mathrm{Hom}_\Delta(-, [n])$，则：
+我们取 $\Delta^n \in P(\Delta)$ 是 $\hom_\Delta(-, [n])$，则：
 
 $$X \cong \operatorname*{colimit}_{[n] \in \Delta \downarrow X} \Delta^n$$
 
@@ -79,12 +79,12 @@ $$X \cong \operatorname*{colimit}_{[n] \in \Delta \downarrow X} \Delta^n$$
 
 ### 单纯范畴
 {% <theorem title="引理"> %}
-对 $X \in \mathrm{Ob}(P(\Delta))$，将 $Y$ 打到 $X \times Y$ 的函子 $P(\Delta) \to P(\Delta)$ 有一个右伴随 $\underline{\mathrm{Hom}}(X, -): P(\Delta) \to P(\Delta)$，由下式决定：
+对 $X \in \mathrm{Ob}(P(\Delta))$，将 $Y$ 打到 $X \times Y$ 的函子 $P(\Delta) \to P(\Delta)$ 有一个右伴随 $\underline{\hom}(X, -): P(\Delta) \to P(\Delta)$，由下式决定：
 
-$$\mathrm{Hom} _{P(\Delta)}(\Delta^n, \underline{\mathrm{Hom}}(X, Z)) = \mathrm{Hom} _{P(\Delta)}(\Delta^n \times X, Z)$$
+$$\hom _{P(\Delta)}(\Delta^n, \underline{\hom}(X, Z)) = \hom _{P(\Delta)}(\Delta^n \times X, Z)$$
 {% </theorem> %}
 
-由于 Yoneda 引理给出 $\mathrm{Hom}_{P(\Delta)}(\Delta^n, X) \cong X_n$. 我们令 $(\underline{\mathrm{Hom}}(X, Z))_n = \mathrm{Hom} _{P(\Delta)}(\Delta^n \times X, Z)$ 然后诱导面映射和退化映射即可。
+由于 Yoneda 引理给出 $\hom_{P(\Delta)}(\Delta^n, X) \cong X_n$. 我们令 $(\underline{\hom}(X, Z))_n = \hom _{P(\Delta)}(\Delta^n \times X, Z)$ 然后诱导面映射和退化映射即可。
 
 {% <definition title="充实范畴（enriched category）"> %}
 充实范畴是范畴的推广。一个幺半范畴 $K$ 上的充实范畴拥有某个对象集 $\mathrm{Ob}(\mathcal{C})$；对两个对象 $X, Y$，有一个态射对象“hom-object” $\mathrm{Map}(X, Y) \in K$. 复合被定义为态射 $\circ: \mathrm{Map}(Y, Z) \otimes \mathrm{Map}(X, Y) \to \mathrm{Map}(X, Z)$，满足结合律、单位律公理。
@@ -96,9 +96,9 @@ $$\mathrm{Hom} _{P(\Delta)}(\Delta^n, \underline{\mathrm{Hom}}(X, Z)) = \mathrm{
 单纯范畴是指 $P(\Delta)$ 上的充实范畴。
 {% </definition> %}
 
-我们取对象集是 $\mathrm{Ob}(P(\Delta))$，然后让 $\mathrm{Map}(X, Y)$ 是引理得到的 $\underline{\mathrm{Hom}}(X, Y)$.
+我们取对象集是 $\mathrm{Ob}(P(\Delta))$，然后让 $\mathrm{Map}(X, Y)$ 是引理得到的 $\underline{\hom}(X, Y)$.
 
-现在定义态射如何复合。只需定义 $\circ_n: (\underline{\mathrm{Hom}}(Y, Z))_n \times (\underline{\mathrm{Hom}}(X, Y))_n \to (\underline{\mathrm{Hom}}(X, Z))_n$. 由引理，只需对 $\alpha: \Delta^n \times Y \to Z$ 及 $\beta: \Delta^n \times X \to Y$ 找到 $\gamma: \Delta^n \times X \to Z$，这是通过：
+现在定义态射如何复合。只需定义 $\circ_n: (\underline{\hom}(Y, Z))_n \times (\underline{\hom}(X, Y))_n \to (\underline{\hom}(X, Z))_n$. 由引理，只需对 $\alpha: \Delta^n \times Y \to Z$ 及 $\beta: \Delta^n \times X \to Y$ 找到 $\gamma: \Delta^n \times X \to Z$，这是通过：
 
 $$\Delta^n \times X \xrightarrow{(\mathrm{diag}, \mathrm{id}_X)} \Delta^n \times \Delta^n \times X \xrightarrow{\mathrm{id} \times \beta} \Delta^n \times Y \xrightarrow{\alpha} Z$$
 
@@ -111,7 +111,7 @@ $\mathbf{sSet}$ 有时也指代上文 $P(\Delta)$，此时采取的观点是充�
 {% </note> %}
 
 ### 几何实现
-回忆拓扑 $n$-单形是 $\Delta^n_{\text{top}} = \set{(t_0, \dots, t_n) | \sum t_i = 1, t_i \geq 0}$，而一个拓扑空间 $X$ 上的奇异单纯集 $S(X) \in P(\Delta)$ 就是由[奇异单形](@/posts/homology_1.md) $S(X)_n = \mathrm{Hom} _{\mathbf{Top}}(\Delta^n _{\text{top}}, X)$ 给出的。
+回忆拓扑 $n$-单形是 $\Delta^n_{\text{top}} = \set{(t_0, \dots, t_n) | \sum t_i = 1, t_i \geq 0}$，而一个拓扑空间 $X$ 上的奇异单纯集 $S(X) \in P(\Delta)$ 就是由[奇异单形](@/posts/homology_1.md) $S(X)_n = \hom _{\mathbf{Top}}(\Delta^n _{\text{top}}, X)$ 给出的。
 
 {% <definition title="几何实现"> %}
 几何实现 $|\cdot| \in \mathrm{Fun}(P(\Delta), \mathbf{Top})$ 定义为唯一的保余极限的将 $\Delta^n$ 打到 $\Delta^n_{\mathrm{top}}$ 的函子。
@@ -122,15 +122,15 @@ $\mathbf{sSet}$ 有时也指代上文 $P(\Delta)$，此时采取的观点是充�
 {% <theorem title="引理"> %}
 $S(\cdot)$ 是 $|\cdot|$ 的右伴随，即：
 
-$$\mathrm{Hom} _{\mathbf{Top}}(|X|, Y) \cong \mathrm{Hom} _{P(\Delta)}(X, S(Y))$$
+$$\hom _{\mathbf{Top}}(|X|, Y) \cong \hom _{P(\Delta)}(X, S(Y))$$
 {% </theorem> %}
 
 $$
 \begin{split} \text{LHS}
-&= \mathrm{Hom} _{\mathbf{Top}}(\operatorname*{colim} _{\Delta \downarrow X} |\Delta^n|, Y) \cr
-&= \operatorname*{lim} _{\Delta \downarrow X} \mathrm{Hom} _{\mathbf{Top}}(|\Delta^n|, Y) \cr
-&\cong \operatorname*{lim} _{\Delta \downarrow X} \mathrm{Hom} _{P(\Delta)}(\Delta^n, S(Y)) \cr
-&= \mathrm{Hom} _{P(\Delta)}(\operatorname*{colim} _{\Delta \downarrow X} \Delta^n, S(Y)) \cr
+&= \hom _{\mathbf{Top}}(\operatorname*{colim} _{\Delta \downarrow X} |\Delta^n|, Y) \cr
+&= \operatorname*{lim} _{\Delta \downarrow X} \hom _{\mathbf{Top}}(|\Delta^n|, Y) \cr
+&\cong \operatorname*{lim} _{\Delta \downarrow X} \hom _{P(\Delta)}(\Delta^n, S(Y)) \cr
+&= \hom _{P(\Delta)}(\operatorname*{colim} _{\Delta \downarrow X} \Delta^n, S(Y)) \cr
 &\cong \text{RHS}
 \end{split}
 $$
@@ -158,7 +158,7 @@ $$\Delta^n \cong N([n])$$
 由此引出的问题是，什么样的单纯集恰好是某个范畴的脉？
 
 {% <definition title="Serre fibration"> %}
-$f \in \mathrm{Hom}_{\mathbf{Top}}(X, Y)$ 是一个 Serre fibration，如果对所有形如下图的交换图表存在 $h: D^n \times I \to X$ 使图表交换：
+$f \in \hom_{\mathbf{Top}}(X, Y)$ 是一个 Serre fibration，如果对所有形如下图的交换图表存在 $h: D^n \times I \to X$ 使图表交换：
 
 $$
 \begin{CD}

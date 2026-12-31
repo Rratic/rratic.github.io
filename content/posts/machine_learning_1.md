@@ -55,7 +55,7 @@ $$\min_\theta J(\theta) \coloneqq \hat R(\theta) + \lambda \underbrace{P(f_\thet
 
 Step 2.1 是设计优化器。如梯度下降迭代：
 
-$$\theta_{k+1} = \theta_k - \eta \nabla J(\theta_k)$$
+$$\theta_{k+1} = \theta_k - \eta \grad J(\theta_k)$$
 
 在公司中，Step 1 会对应一个架构/模型组，Step 2 对应一个优化器组。这两个组有时合并，因为取决于算力，架构设计时需要让收敛更快。
 
@@ -71,7 +71,7 @@ $$\hat f \leftarrow \argmin_{f \in \mathcal H_m} \hat R(f)$$
 
 我们定义**泛化误差**/期望损失（generalization error / expected risk）：
 
-$$R(f) \coloneqq \mathbb E_{x \sim \rho}[l(f(x), f^\ast(x))]$$
+$$R(f) \coloneqq \Exp_{x \sim \rho}[l(f(x), f^\ast(x))]$$
 
 这里我们假设存在一个客观存在的分布 $\rho$，并有 $x_i \stackrel {\text {iid}} \sim \rho$. 无法直接计算泛化误差，因此取测试集 $S_{\text{test}} = \set{(x_j, f^\ast(x_j))}$ 满足 $\tilde x_j \stackrel {\text {iid}} \sim \rho$，定义测试误差（test error）是：
 
@@ -82,14 +82,14 @@ $$
 \end{split}
 $$
 
-这就是 Monte Carlo 近似。记 $z_i = l(f(\tilde x_i), \tilde y_i)$，$\mu = \mathbb E[z]$，由于独立同分布，
+这就是 Monte Carlo 近似。记 $z_i = l(f(\tilde x_i), \tilde y_i)$，$\mu = \Exp[z]$，由于独立同分布，
 
 $$
-\begin{split} \mathbb E(R(f) - \hat R(f))^2
-&= \mathbb E\left(\frac 1 N \sum (z_j - \mu)\right)^2 \cr
-&= \frac 1 {N^2} \sum_{i \neq j} \mathbb E[(z_i - \mu)(z_j - \mu)] + \frac 1 {N^2} \sum \mathbb E[(z_i - \mu)^2] \cr
-&= \frac 1 {N^2} \sum_{i \neq j} \mathbb E[z_i - \mu] \mathbb E[z_j - \mu] + \frac 1 {N^2} \sum \mathbb E[(z_i - \mu)^2] \cr
-&= \frac 1 {N^2} \sum \mathbb E[(z_i - \mu)^2] \cr
+\begin{split} \Exp(R(f) - \hat R(f))^2
+&= \Exp \left(\frac 1 N \sum (z_j - \mu)\right)^2 \cr
+&= \frac 1 {N^2} \sum_{i \neq j} \Exp[(z_i - \mu)(z_j - \mu)] + \frac 1 {N^2} \sum \Exp[(z_i - \mu)^2] \cr
+&= \frac 1 {N^2} \sum_{i \neq j} \Exp[z_i - \mu] \Exp[z_j - \mu] + \frac 1 {N^2} \sum \Exp[(z_i - \mu)^2] \cr
+&= \frac 1 {N^2} \sum \Exp[(z_i - \mu)^2] \cr
 &= \frac {\mathrm{Var}(z)} N
 \end{split}
 $$
@@ -168,13 +168,13 @@ X = (\mathbf x_1, \dots, \mathbf x_n)^\top \in \R^{n \times d} \\\\
 $$
 
 ### 最小二乘法
-最小二乘法（Ordinary Least Squares, OLS）使用以下经验误差。注意使用 square loss 并不是天然的：这会带来解析解，在噪声 $\varepsilon_i \sim N(0, \sigma^2)$ 时适用，但在 $P(|\varepsilon_i| \geq R) \propto R^{-\beta}$ 这样尾部较大的情形可能不适用。
+最小二乘法（Ordinary Least Squares, OLS）使用以下经验误差。注意使用 square loss 并不是天然的：这会带来解析解，在噪声 $\varepsilon_i \sim N(0, \sigma^2)$ 时适用，但在 $\Prob(|\varepsilon_i| \geq R) \propto R^{-\beta}$ 这样尾部较大的情形可能不适用。
 
-$$\hat R(\beta) \coloneqq \frac 1 {2n} \lVert\mathbf X\beta - \mathbf y\rVert^2$$
+$$\hat R(\beta) \coloneqq \frac 1 {2n} \norm{\mathbf X\beta - \mathbf y}^2$$
 
 将其最小化只需要通过让梯度为零：
 
-$$\nabla \hat R(\beta) = \frac 1 n X^\top (X\beta - \mathbf y) = 0$$
+$$\grad \hat R(\beta) = \frac 1 n X^\top (X\beta - \mathbf y) = 0$$
 
 其解即下式（其中 $X^\top X$ 是 Gram 矩阵）：
 
@@ -193,7 +193,7 @@ $$\min_\beta \hat R(\beta) + \lambda r(\beta)$$
 ### 岭回归
 岭回归（Ridge Regression）是指使用 $\ell_2$ 正则化：
 
-$$\min_\beta \frac 1 n \lVert X\beta - \mathbf y\rVert^2 + \lambda \lVert \beta \rVert^2$$
+$$\min_\beta \frac 1 n \norm{X\beta - \mathbf y}^2 + \lambda \norm{\beta}^2$$
 
 $$\hat \beta_\lambda = \left(\frac 1 n X^\top X + \lambda I_d\right)^{-1} \frac 1 n X^\top \mathbf y$$
 
@@ -206,8 +206,8 @@ $$\Delta = \lambda (\Sigma + \lambda)^{-1} \beta^\ast - (\Sigma + \lambda)^{-1} 
 于是有下式，可以发现通常正则化增⼤时，偏差增⼤，⽅差减⼩，因此存在一个权衡。
 
 $$
-\begin{split} \mathbb E \lVert \Delta \rVert^2
-&= \lambda^2 \beta^\ast (\Sigma + \lambda)^{-2} \beta^\ast + \frac 1 {n^2} \mathbb E[\varepsilon^\top X (\Sigma + \lambda)^{-2} X^\top \varepsilon] \cr
+\begin{split} \Exp \norm{\Delta}^2
+&= \lambda^2 \beta^\ast (\Sigma + \lambda)^{-2} \beta^\ast + \frac 1 {n^2} \Exp[\varepsilon^\top X (\Sigma + \lambda)^{-2} X^\top \varepsilon] \cr
 &= \lambda^2 \beta^\ast (\Sigma + \lambda)^{-2} \beta^\ast + \frac{\sigma^2}{n} \mathrm{tr}[(\Sigma + \lambda)^{-2} \Sigma]
 \end{split}
 $$
@@ -219,7 +219,7 @@ $$
 \beta^\ast = \sum_{j=1}^d \beta_j^\ast u_j
 $$
 
-$$\mathbb E \lVert \Delta \rVert^2 = \lambda^2 \sum_{j=1}^d \frac{|\beta_j^\ast|^2}{(\lambda_j + \lambda)^2} + \frac{\sigma^2}{n} \sum_{j=1}^d \frac{\lambda_j}{(\lambda_j + \lambda)^2}$$
+$$\Exp \norm{\Delta}^2 = \lambda^2 \sum_{j=1}^d \frac{|\beta_j^\ast|^2}{(\lambda_j + \lambda)^2} + \frac{\sigma^2}{n} \sum_{j=1}^d \frac{\lambda_j}{(\lambda_j + \lambda)^2}$$
 
 假设各向同性 $\lambda_i = 1$，则算得：
 
@@ -228,15 +228,15 @@ $$\lambda_{\text{opt}} \propto \frac 1 n$$
 另外可分析得绝大部分误差来自于 $\lambda_j \ll \lambda$ 的方向的噪声。这样看正则化可以降低该部分误差。
 
 ### Lasso 回归
-思考上面在使用 $\lambda \lVert \beta \rVert_2^q$ 时为什么选取 $q = 2$？一方面是为了更好算，另一方面是为了让量纲一致。
+思考上面在使用 $\lambda \norm{\beta}_2^q$ 时为什么选取 $q = 2$？一方面是为了更好算，另一方面是为了让量纲一致。
 
 考虑 $\ell_0$ 正则化（相当于考察稀疏性（sparsity））：
 
-$$\lVert\beta\rVert_0 \coloneqq \\#\set{\beta_j \neq 0 | j \in [d]}$$
+$$\norm{\beta}_0 \coloneqq \\#\set{\beta_j \neq 0 | j \in [d]}$$
 
-最终会有 $\lVert\beta\rVert_0 \ll d$，这使得结果有较好的可解释性。但 $\ell_0$ 正则化不连续且非凸，无法梯度下降，因此考虑用一般的 $p$ norm，由于 $p \geq 1$ 时函数才凸，考虑 $\ell_1$ 正则化，得到的是 Lasso 回归（Least Absolute Shrinkage and Selection Operator, Lasso）。
+最终会有 $\norm{\beta}_0 \ll d$，这使得结果有较好的可解释性。但 $\ell_0$ 正则化不连续且非凸，无法梯度下降，因此考虑用一般的 $p$ norm，由于 $p \geq 1$ 时函数才凸，考虑 $\ell_1$ 正则化，得到的是 Lasso 回归（Least Absolute Shrinkage and Selection Operator, Lasso）。
 
-一般用 $\ell_1$ 正则化的时候不会平方，一方面可能因为实际中会把数据归一化，另一方面 $\ell_0$ 正则化是没有量纲的，我们本质上考虑的是 $\ell_0$ 而不是 $\lambda \lVert \beta \rVert_2^2$.
+一般用 $\ell_1$ 正则化的时候不会平方，一方面可能因为实际中会把数据归一化，另一方面 $\ell_0$ 正则化是没有量纲的，我们本质上考虑的是 $\ell_0$ 而不是 $\lambda \norm{\beta}_2^2$.
 
 可解释是指对于人类可解释，如 $\beta = (1, 0, 0, 0)$ 误差 $0.02$，$\beta = (0.6, 0.15, 0.15, 0.1)$ 误差 $0.01$，则人类心智偏向于前者。也许对 AI 来说并不如此。
 
@@ -267,22 +267,22 @@ $$X\beta = \mathbf y, \quad X \in \R^{n \times d}$$
 
 这个方程可能有无穷多的解，为了选出有意义的解，要求 $\beta$ 稀疏：
 
-$$\min \lVert\beta\rVert_0 \text{ s.t. } X\beta = \mathbf y \tag{*}$$
+$$\min \norm{\beta}_0 \text{ s.t. } X\beta = \mathbf y \tag{*}$$
 
-当 $\lVert\beta\rVert_0 \leq k$ 时称 $\beta$ 为 $k$-稀疏的。为了能够唯一地恢复信号，我们希望：
+当 $\norm{\beta}_0 \leq k$ 时称 $\beta$ 为 $k$-稀疏的。为了能够唯一地恢复信号，我们希望：
 
-$$\lVert X\beta - \mathbf y\rVert = \lVert X(\beta - \beta^\ast)\rVert = \lVert\beta - \beta^\ast\rVert$$
+$$\norm{X\beta - \mathbf y} = \norm{X(\beta - \beta^\ast)} = \norm{\beta - \beta^\ast}$$
 
 {% <definition title="Restricted Isometry Property (RIP)"> %}
 称 $X$ 满足关于常量 $\delta_s \in (0, 1)$ 阶 $s$ 的 RIP 性质，如果对所有 $s$-稀疏的向量 $\beta$ 都有：
 
-$$(1 - \delta_s) \lVert\beta\rVert_2^2 \leq \lVert X\beta\rVert_2^2 \leq (1 + \delta_s) \lVert\beta\rVert_2^2$$
+$$(1 - \delta_s) \norm{\beta}_2^2 \leq \norm{X\beta}_2^2 \leq (1 + \delta_s) \norm{\beta}_2^2$$
 {% </definition> %}
 
 {% <theorem title="Candes-Tao (2006)"> %}
 设 $\beta_0$ 是问题 $(\ast)$ 的解，$\beta_1$ 是其 $\ell_1$ 版本的解。若 $X$ 满足 $2s$ 阶 RIP，且 $\delta_{2s} < \sqrt 2 - 1$，则有：
 
-$$\lVert\beta_1 - \beta_0\rVert_1 \leq C_0 \\, \lVert\beta_0 - T_s(\beta_0)\rVert_1$$
+$$\norm{\beta_1 - \beta_0}_1 \leq C_0 \\, \norm{\beta_0 - T_s(\beta_0)}_1$$
 
 其中 $T_s$ 是 top-$s$ 稀疏近似，即保留绝对值最大的 $s$ 个分量，其余分量置零。
 {% </theorem> %}
@@ -305,14 +305,14 @@ $$\phi: \mathcal X \to \underbrace{\mathcal H}_{\text{feature space}}$$
 
 $$X \xrightarrow{\phi} \mathcal H \xrightarrow{\text{linear}} \R$$
 
-$$\min_\theta \frac 1 n \sum_{i=1}^n (\braket{\phi(x_i), \theta} - y_i)^2 + \lambda \lVert\theta\rVert^2$$
+$$\min_\theta \frac 1 n \sum_{i=1}^n (\braket{\phi(x_i), \theta} - y_i)^2 + \lambda \norm{\theta}^2$$
 
 但在特征空间 $m \gg 1$ 时，朴素地按此式计算有很高的成本，以下的 kernel trick 给出了更好的算法。
 
 {% <theorem title="Representer Theorem"> %}
 最优解一定在如下 $\phi(\mathbf x_i)$ 张成空间中：
 
-$$V_n = \operatorname{span}\set{\phi(\mathbf x_1), \dots, \phi(\mathbf x_n)}$$
+$$V_n = \span \set{\phi(\mathbf x_1), \dots, \phi(\mathbf x_n)}$$
 {% </theorem> %}
 
 考虑正交分解 $\theta = \theta^\parallel + \theta^\perp$，
@@ -329,7 +329,7 @@ $$k(\mathbf x_i, \mathbf x_j) \coloneqq \braket{\phi(\mathbf x_i), \phi(\mathbf 
 
 因此只需要考虑以下问题（Kernel Ridge Regression, KRR）：
 
-$$\min_{\alpha \in \R^n} \frac 1 n \lVert K\alpha - \mathbf y \rVert^2 + \lambda \alpha^\top K\alpha$$
+$$\min_{\alpha \in \R^n} \frac 1 n \norm{K\alpha - \mathbf y}^2 + \lambda \alpha^\top K\alpha$$
 
 ### 核函数与半正定
 我们称函数 $k: \mathcal X \times \mathcal X$ 是核，如果存在特征映射 $\phi$ 使得：
@@ -349,12 +349,12 @@ $$\sum_{i, j = 1}^n \alpha_i \alpha_j k(\mathbf x, \mathbf x') \geq 0$$
 | 名称 | 表达式 |
 | :-: | :-: |
 | 多项式核 | $(1 + \mathbf{x^\top x'})^s$ |
-| Gaussian 核 | $\exp(-\lVert\mathbf{x - x'}\rVert^2 / 2\sigma^2)$ |
-| Laplace 核 | $\exp(-\lVert\mathbf{x - x'}\rVert_2 / \sigma)$ |
+| Gaussian 核 | $\exp(-\norm{\mathbf{x - x'}}^2 / 2\sigma^2)$ |
+| Laplace 核 | $\exp(-\norm{\mathbf{x - x'}}_2 / \sigma)$ |
 
 例如，一维、$\sigma = 1$ 的 Gaussian 核对应的特征映射：
 
-$$\phi(x) = e^{-\frac{x^2}{2}} \left(1, x, \frac 1 {\sqrt {2!}} x^2, \frac 1 {\sqrt {3!}} x^3, \dots\right)$$
+$$\phi(x) = \ee^{-\frac{x^2}{2}} \left(1, x, \frac 1 {\sqrt {2!}} x^2, \frac 1 {\sqrt {3!}} x^3, \dots\right)$$
 
 ### 随机特征方法
 可以算得 KRR 的解析解是：
@@ -365,7 +365,7 @@ $$\hat \alpha = (K + n\lambda I)^{-1} y$$
 
 在数值线性代数中，优化靠的是稀疏矩阵，在这里我们不妨考虑：
 
-$$k(\mathbf x, \mathbf x') = \mathbb E_{\omega \sim \pi}[\varphi(\mathbf x; \omega_j) \varphi(\mathbf x'; \omega_j)]$$
+$$k(\mathbf x, \mathbf x') = \Exp_{\omega \sim \pi}[\varphi(\mathbf x; \omega_j) \varphi(\mathbf x'; \omega_j)]$$
 
 这里 $\varphi: \mathcal X \times \Omega \to \R$，$\pi$ 是 $\Omega$ 上的概率测度。
 
@@ -379,7 +379,7 @@ $$f(\mathbf x; \beta) = \frac 1 m \sum_{j=1}^m \beta_j \varphi(\mathbf x; \omega
 
 对应的岭回归问题是：
 
-$$\min_\beta \frac 1 {2n} \sum_{i=1}^n \left(\frac 1 m \sum_{j=1}^m \beta_j \varphi(\mathbf x_i; \omega_j) - y_i\right)^2 + \frac \lambda {2m} \lVert\beta\rVert_2^2$$
+$$\min_\beta \frac 1 {2n} \sum_{i=1}^n \left(\frac 1 m \sum_{j=1}^m \beta_j \varphi(\mathbf x_i; \omega_j) - y_i\right)^2 + \frac \lambda {2m} \norm{\beta}_2^2$$
 
 记 $\Phi = (\varphi(\mathbf x_i; \omega_j)) \in \R^{n \times m}$，则解是：
 
@@ -394,21 +394,21 @@ $$\hat \beta = m (\Phi^\top \Phi + n\lambda I)^{-1} \Phi^\top y$$
 采取如下 Fourier 变换约定：
 
 $$
-\hat f(x) = \frac 1 {(2\pi)^{d/2}} \int f(x) e^{-\mathrm i\omega x} \mathrm d\omega \\\\
-\check g(x) = \frac 1 {(2\pi)^{d/2}} \int g(x) e^{\mathrm i\omega x} \mathrm d\omega
+\hat f(x) = \frac 1 {(2\pi)^{d/2}} \int f(x) \ee^{-\ii \omega x} \dd \omega \\\\
+\check g(x) = \frac 1 {(2\pi)^{d/2}} \int g(x) \ee^{\ii \omega x} \dd \omega
 $$
 
 对于 $\hat \kappa(\omega) \geq 0$，可以让 $\hat \kappa(\omega) / c$ 是一个密度，
 
-$$k(x, x') = (\hat \kappa)^\vee(x - x') = \frac c {(2\pi)^{d/2}} \int \frac{\hat \kappa(\omega)}{c} e^{\mathrm i\omega x} \cdot \overline{e^{\mathrm i\omega x'}} \mathrm d\omega$$
+$$k(x, x') = (\hat \kappa)^\vee(x - x') = \frac c {(2\pi)^{d/2}} \int \frac{\hat \kappa(\omega)}{c} \ee^{\ii \omega x} \cdot \overline{\ee^{\ii \omega x'}} \dd \omega$$
 
 设这个密度决定的分布 $\pi$，则上式即：
 
-$$\frac c {(2\pi)^{d/2}} \mathbb E_{\omega \sim \pi}[e^{\mathrm i\omega x} \cdot \overline{e^{\mathrm i\omega x'}}]$$
+$$\frac c {(2\pi)^{d/2}} \Exp_{\omega \sim \pi}[\ee^{\ii \omega x} \cdot \overline{\ee^{\ii \omega x'}}]$$
 
 于是有随机 Fourier 特征（random Fourier features, RFFs）：
 
-$$\varphi(\mathbf x; \omega) = e^{\mathrm i\omega\mathbf x}$$
+$$\varphi(\mathbf x; \omega) = \ee^{\ii \omega\mathbf x}$$
 
 例如说，对 Gaussian kernel，其 Fourier 变换是它自身，对应的分布 $\pi$ 是高斯分布。
 
@@ -416,4 +416,4 @@ $$\varphi(\mathbf x; \omega) = e^{\mathrm i\omega\mathbf x}$$
 
 回顾核方法将基函数变成核，再将核拆成随机特征。尽管数学上这两个操作互逆，其 modeling 不同：一开始的特征是人类认为的那些特征，而之后的则是一些人类无法想象的“随机特征”。
 
-回忆 Gaussian kernel $\exp(-\lVert\mathbf{x - x'}\rVert^2 / 2\sigma^2)$，在 $\lVert\mathbf{x - x'}\rVert \ll \sigma$ 时，它约等于 $1 - \lVert\mathbf{x - x'}\rVert^2 / 2\sigma^2$，反之 $\gg$ 则约等于零。直观上这说的是只关心临近的点。
+回忆 Gaussian kernel $\exp(-\norm{\mathbf{x - x'}}^2 / 2\sigma^2)$，在 $\norm{\mathbf{x - x'}} \ll \sigma$ 时，它约等于 $1 - \norm{\mathbf{x - x'}}^2 / 2\sigma^2$，反之 $\gg$ 则约等于零。直观上这说的是只关心临近的点。

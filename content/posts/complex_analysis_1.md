@@ -16,7 +16,7 @@ tags = ["分析学"]
 <!-- more -->
 
 ## 基本定义
-复值函数就是定义域为 $\Complex$ 的子集，陪域为 $\Complex$ 的函数。可以按 $f = u + \mathrm{i}v$ 拆分成实值函数的组合。普通的复值函数相当于是多元的实函数，并不是这里研究的主题。我们之后会看一些性质更好的函数。
+复值函数就是定义域为 $\Complex$ 的子集，陪域为 $\Complex$ 的函数。可以按 $f = u + \ii v$ 拆分成实值函数的组合。普通的复值函数相当于是多元的实函数，并不是这里研究的主题。我们之后会看一些性质更好的函数。
 
 $\Complex$ 上的曲线被定义为：
 
@@ -37,7 +37,7 @@ $$\gamma: [\alpha, \beta] \to \Complex$$
 
 以类似的方式，我们可以定义导数。
 
-易知，若复值函数 $f = u + \mathrm iv$ 在 $x + y\mathrm i$ 处可导，则 $\partial u / \partial x$，$\partial u / \partial y$，$\partial v / \partial x$ 与 $\partial v / \partial y$ 在 $z$ 处存在，且满足如下 Cauchy-Riemann 条件：
+易知，若复值函数 $f = u + \ii v$ 在 $x + y\ii$ 处可导，则 $\partial u / \partial x$，$\partial u / \partial y$，$\partial v / \partial x$ 与 $\partial v / \partial y$ 在 $z$ 处存在，且满足如下 Cauchy-Riemann 条件：
 
 $$
 \begin{cases}
@@ -48,7 +48,7 @@ $$
 
 定义全微分是指：
 
-$$\mathrm{d}f = \mathrm{d}u + \mathrm{i}\cdot\mathrm{d}v = \frac{\partial f}{\partial x}\mathrm{d}x + \frac{\partial f}{\partial y}\mathrm{d}y$$
+$$\dd f = \dd u + \ii \cdot \dd v = \frac{\partial f}{\partial x} \dd x + \frac{\partial f}{\partial y} \dd y$$
 
 现在，我们可以定义：若函数 $f$ 在区域 $D$ 内每一点都是复可导的，则称其在 $D$ 上是**全纯**的（holomorphic）。用定义即知全纯函数在 $f'(z_0) \neq 0$ 处是保角的，也就是说 $\gamma_1(t)$ 与 $\gamma_2(t)$ 的夹角等于 $f(\gamma_1(t))$ 与 $f(\gamma_2(t))$ 的夹角。
 
@@ -59,18 +59,18 @@ $$\mathrm{d}f = \mathrm{d}u + \mathrm{i}\cdot\mathrm{d}v = \frac{\partial f}{\pa
 我们在[之后](@/posts/complex_analysis_2.md)会说明，全纯函数的导数仍然是全纯的，并且全纯函数和解析函数是等价的条件。
 
 ### 初等函数
-现在我们希望定义复数版的 $e^z$，有三种定义方式：
-1. 使用实函数：$e^{x + \mathrm{i}y} = e^x(\cos y + \mathrm{i}\sin y)$
-2. 令 $e^z = \lim_{n\to\infty} \sum_{k=0}^n z^k / k!$，收敛性易证
+现在我们希望定义复数版的 $\ee^z$，有三种定义方式：
+1. 使用实函数：$\ee^{x + \ii y} = \ee^x(\cos y + \ii \sin y)$
+2. 令 $\ee^z = \lim_{n\to\infty} \sum_{k=0}^n z^k / k!$，收敛性易证
 3. 定义为满足 $f'(z)=f(z)$ 及 $f(0)=1$ 的微分方程的解，解存在且唯一
 
-易知它们是等价的，其中 (2) 与 (3) 均可以推出 $e^{z+w}=e^z\cdot e^w$，分别是因为：
+易知它们是等价的，其中 (2) 与 (3) 均可以推出 $\ee^{z+w}=\ee^z\cdot \ee^w$，分别是因为：
 
 $$\left(\sum_{k=0}^\infty \frac{z^k}{k!}\right)\left(\sum_{k=0}^\infty \frac{w^k}{k!}\right) = \sum_{k=0}^\infty \frac{1}{k!} \sum_{i+j=k}\frac{k!}{i!j!}z^iw^j = \sum_{k=0}^\infty \frac{1}{k!} (z+w)^k$$
 
-$$(e^z\cdot e^{a-z})' = e^z\cdot e^{a-z}+e^z\cdot (-e^{a-z}) = 0$$
+$$(\ee^z\cdot \ee^{a-z})' = \ee^z\cdot \ee^{a-z}+\ee^z\cdot (-\ee^{a-z}) = 0$$
 
-从而可以定义 $\cos z = (e^{\mathrm{i}z} + e^{-\mathrm{i}z}) / 2$ 与 $\sin z = (e^{\mathrm{i}z} - e^{-\mathrm{i}z}) / 2\mathrm{i}$ 为对应的复值函数。
+从而可以定义 $\cos z = (\ee^{\ii z} + \ee^{-\ii z}) / 2$ 与 $\sin z = (\ee^{\ii z} - \ee^{-\ii z}) / 2\ii$ 为对应的复值函数。
 
 ### 调和函数
 我们称满足 $\Delta u = 0$ 的函数 $u$ 为**调和函数**，其中 $\Delta$ 是 Laplace 算子：
@@ -99,20 +99,20 @@ $$
 对单连通区域 $\Omega$ 及调和函数 $u$，存在函数 $v$ 为它的共轭调和，且在差一个常数下唯一。
 {% </theorem> %}
 
-我们定义 $\omega = (\partial u / \partial x) \mathrm{d}y - (\partial u / \partial y) \mathrm{d}x$，就有：
+我们定义 $\omega = (\partial u / \partial x) \dd y - (\partial u / \partial y) \dd x$，就有：
 
-$$\mathrm{d}\omega = \left(\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}\right)\mathrm{d}x\wedge \mathrm{d}y = 0$$
+$$\dd \omega = \left(\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}\right) \dd x\wedge \dd y = 0$$
 
 从而对区域 $D \subseteq \Omega$，有：
 
-$$\int_{\partial D} \omega = \int_{D}\mathrm{d}\omega = 0$$
+$$\int_{\partial D} \omega = \int_{D} \dd \omega = 0$$
 
 在差一个常数下，只需取下式即可：
 
 $$v(x, y) = \int_{(x_0, y_0)}^{(x, y)} \omega$$
 
 {% <theorem title=`存在 $\\ln f$`> %}
-$f$ 为单连通区域 $D$ 上的处处非零全纯函数，则存在全纯函数 $g$ 使得 $e^g = f$.
+$f$ 为单连通区域 $D$ 上的处处非零全纯函数，则存在全纯函数 $g$ 使得 $\ee^g = f$.
 {% </theorem> %}
 
 令 $u = \ln |f|$，然后取 $v$ 为它的共轭调和，平移调整即可。
@@ -150,7 +150,7 @@ $$\frac 1 r = \lim_{n \to \infty} \sup \sqrt[n]{|a_n|}$$
 
 例如，因为复数上的 $\exp$ 不是单的，它的反函数形如：
 
-$$\mathrm{Ln}(r\cdot e^{\mathrm{i}\theta}) = \mathrm{Ln}(r) + \mathrm{i}(\theta + 2k\pi),\quad k \in \Z$$
+$$\mathrm{Ln}(r\cdot \ee^{\ii \theta}) = \mathrm{Ln}(r) + \ii(\theta + 2k\pi),\quad k \in \Z$$
 
 一般来说，我们希望找到多值函数的一个单值分支 $f$，即在 $D$ 上有 $f(z) \in F(z)$ 且 $f$ 是解析的。例如，在 $\Complex$ 去掉一个原点引出的射线这一区域上，$\mathrm{Ln}$ 可以定义单值分支。
 

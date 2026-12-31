@@ -55,7 +55,7 @@ Let $\mathbf{N}$ be the discrete category of natural numbers. Describe the funct
 看 $\mathbf{N} \to \mathbf{Ab}$ 的函子是什么。每个 $n$ 对应到一个交换群，且 $n$ 到自己的箭头对应到那个交换群的平凡自同构。验证和 [Graded](https://stacks.math.columbia.edu/tag/09MF) 所说相符。
 
 {% <question title="Ⅱ 4.7"> %}
-Given categories $B$, $C$, and the functor category $B^\mathbf{2}$, show that each functor $H: C \to B^\mathbf{2}$ determines two functors $S, T: C \to B$ and a natural transformation $\tau: S \stackrel{\bullet}{\to} T$, and show this assignment $H\mapsto \langle S, T, \tau \rangle$ is a bijection.
+Given categories $B$, $C$, and the functor category $B^\mathbf{2}$, show that each functor $H: C \to B^\mathbf{2}$ determines two functors $S, T: C \to B$ and a natural transformation $\tau: S \stackrel{\bullet}{\to} T$, and show this assignment $H\mapsto \braket{S, T, \tau}$ is a bijection.
 {% </question> %}
 
 这里 $\mathbf{2}$ 是指 $\bullet \to \bullet$，那么发现 $B^\mathbf{2}$ 可以看成是 the category of arrows of $B$.
@@ -72,7 +72,7 @@ and show it natural in $A$, $B$, and $C$. Hence show that $-\times B: \mathbf{Ca
 
 这里 $\mathbf{Cat}(X, Y)$ 是指以 $\mathcal{U}$-小范畴的范畴 $\mathbf{Cat}$ 中的对象 $X$，$Y$ 间的态射为对象的范畴，含义与 $Y^X$ 一样。
 
-我们回顾对范畴 $A, B$，其积可以显示地表达为以 $\langle a, b\rangle$ 为对象，以 $\langle a\to a', b\to b'\rangle$ 为态射的范畴。那么对 $A\times B \to C$ 的函子 $f$ 满足，考虑 $g$ 把 $a$ 映到 $b\mapsto f(a, b)$ 是对应的函子。自然变换也是相对应的。
+我们回顾对范畴 $A, B$，其积可以显示地表达为以 $\braket{a, b}$ 为对象，以 $\braket{a\to a', b\to b'}$ 为态射的范畴。那么对 $A\times B \to C$ 的函子 $f$ 满足，考虑 $g$ 把 $a$ 映到 $b\mapsto f(a, b)$ 是对应的函子。自然变换也是相对应的。
 
 现在验证右伴随 [right adjoint](https://ncatlab.org/nlab/show/right+adjoint) 的定义，对 $F: \mathcal{C} \to \mathcal{D}$ 及 $G: \mathcal{D} \to \mathcal{C}$，称 $G$ 是 $F$ 的右伴随 $F \dashv G$，如果存在自然同构：
 

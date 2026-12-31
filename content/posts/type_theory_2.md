@@ -27,7 +27,7 @@ categories = ["基石"]
 ## 简单类型论
 类型论起源于 Russell 悖论，他本人走向了与 ZFC 不同的解决方案。一个由 Alonzo Church 简化的版本（及其变体）是**简单类型论**，[我们已经比较熟悉了](@/posts/haskell_1.md)。注意，元素不能独立于类型存在：我们不能先假设有一个元素，然后讨论它属于什么类型。[^similar-to-set]如果用 $o$ 表示所有命题的类型，则对类型 $s$ 可以将“任意”表述成一个 $\forall: (s \to o) \to o$，由此简单类型论会被称为**高阶逻辑**。[^higher-order-logic]
 
-简单类型论的 **Henkin 模型**是对每个类型 $s$ 选取一个集合 $M_s$ 并要求 $M_{s_1 \to s_2} \subseteq \mathrm{Hom}(M_{s_1}, M_{s_2})$，它是可靠、完全的。标准模型进一步要求把“$\subseteq$”换成相等。
+简单类型论的 **Henkin 模型**是对每个类型 $s$ 选取一个集合 $M_s$ 并要求 $M_{s_1 \to s_2} \subseteq \hom(M_{s_1}, M_{s_2})$，它是可靠、完全的。标准模型进一步要求把“$\subseteq$”换成相等。
 
 如果单独研究其中函数的形成与使用部分，去除类型约束，就得到我们熟悉的[无类型 λ 演算](@/posts/lambda_calculus.md)，而 Moses Schönfinkel 提出了组合子逻辑，不使用变量来描述函数。不过这不能直接用于逻辑，我们知道存在[不动点组合子](@/posts/lambda_calculus.md#fixed-point) $\mathrm{fix}$，考虑 $\neg$ 就会有 $\mathrm{fix} \neg = \neg (\mathrm{fix} \neg)$，导致不一致。
 
@@ -112,7 +112,7 @@ Martin-Löf 类型论的一个缺憾是，很难加入**商类型**，而让类�
 
 $$\prod_{a, b: A} \prod_{p, q: a = b} p = q$$
 
-用 J 原理可以证明每个类型上有一个群胚（groupoid）[^groupoid]结构。我们可以构造一个将每个类型解释成群胚的模型，特别地，将相等类型 $x = y$ 解释为 $\mathrm{Hom}(x, y)$ 上的离散群胚，可以验证模型满足 J 原理，而 K 原理对应于“所有类型的群胚都是离散群胚”，不成立，因此 J 原理无法证明 K 原理。
+用 J 原理可以证明每个类型上有一个群胚（groupoid）[^groupoid]结构。我们可以构造一个将每个类型解释成群胚的模型，特别地，将相等类型 $x = y$ 解释为 $\hom(x, y)$ 上的离散群胚，可以验证模型满足 J 原理，而 K 原理对应于“所有类型的群胚都是离散群胚”，不成立，因此 J 原理无法证明 K 原理。
 
 ### 群胚
 从之前的模型中我们注意到有高一层的 K 原理：
@@ -185,4 +185,4 @@ data S¹ : Type where
 [^intuitionistic-real]: 因为不能证明实数一定成立 $(x < 0) \vee (x = 0) \vee (x > 0)$，Brouwer 采取的是分离性概念 $x \\# y \coloneqq \exists \varepsilon > 0: |x - y| > \varepsilon$，回忆这里需要具体构造出 $\varepsilon$. Brouwer 进一步提出了一些公理，由此出发会得到一些矛盾于经典逻辑的结论，如任何 $f: [0, 1] \to [0, 1]$ 都是一致连续函数。
 [^predicative]: “直谓”理解为，一个量词所界定的对象不能包含该量词自身所涵盖的全部范围。在这里即不再有所有类型，而是有开放的宇宙层级。
 [^translation]: 在另外的翻译选择中，这称为正规/既约。
-[^groupoid]: 乘法运算是 $\ast: \mathrm{Hom}(y, z) \times \mathrm{Hom}(x, y) \to \mathrm{Hom}(x, z)$，其余同理。未指定时默认乘法运算是复合，此时即所有态射可逆的范畴。
+[^groupoid]: 乘法运算是 $\ast: \hom(y, z) \times \hom(x, y) \to \hom(x, z)$，其余同理。未指定时默认乘法运算是复合，此时即所有态射可逆的范畴。

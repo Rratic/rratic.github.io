@@ -72,12 +72,12 @@ o.backward()
 
 | 名称 | 效果 |
 | :-: | :-: |
-| Sigmoid | $1 / (1 + e^{-x})$ |
+| Sigmoid | $1 / (1 + \ee^{-x})$ |
 | Leaky ReLU | $\max(0.1x, x)$ |
 | tanh | $\tanh(x)$ |
 | Maxout | $\max(w_1^\top x + b_1, w_2^\top x + b_2)$ |
 | ReLU | $\max(0, x)$ |
-| ELU | $\begin{cases} x & x \geq 0 \cr \alpha (e^x-1) & x < 0 \end{cases}$ |
+| ELU | $\begin{cases} x & x \geq 0 \cr \alpha (\ee^x-1) & x < 0 \end{cases}$ |
 
 ```py
 class Neuron:
@@ -366,4 +366,4 @@ with torch.no_grad():
 class torch.nn.BatchNorm1d(num_features, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True, device=None, dtype=None, *, bias=True)
 ```
 
-$$y = \frac{x - \mathrm E[x]}{\sqrt{\mathrm{Var}[x] + \epsilon}} \ast \gamma + \beta$$
+$$y = \frac{x - \Exp[x]}{\sqrt{\mathrm{Var}[x] + \epsilon}} \ast \gamma + \beta$$

@@ -33,7 +33,7 @@ $$\left(\frac{\partial^2 f}{\partial x^i \partial x^j}(p)\right)$$
 
 $$f_{\ast\ast} \coloneqq \tilde v_p(\tilde w(f))$$
 
-对临界点 $p$，有 $[\tilde v, \tilde w]_p(f) = \mathrm df_p([\tilde v, \tilde w]_p) = 0$，故 $f$ 对称；又，由表达式形式知与 $\tilde v, \tilde w$ 选取无关。
+对临界点 $p$，有 $[\tilde v, \tilde w]_p(f) = \dd f_p([\tilde v, \tilde w]_p) = 0$，故 $f$ 对称；又，由表达式形式知与 $\tilde v, \tilde w$ 选取无关。
 
 称 $f$ 在 $p$ 处的指数（index）是 $f_{\ast\ast}|_p$ 的负惯性指数。
 
@@ -47,9 +47,9 @@ $$f = f(p) - (y^1)^2 - \cdots - (y^\lambda)^2 + (y^{\lambda+1})^2 + \cdots + (y^
 
 在一个邻域内取坐标卡 $(x_1, \dots, x_n)$，令：
 
-$$g_j(x_1, \dots, x_n) = \int_0^1 \frac{\partial f}{\partial x_j} f(tx_1, \dots, tx_n) \mathrm dt$$
+$$g_j(x_1, \dots, x_n) = \int_0^1 \frac{\partial f}{\partial x_j} f(tx_1, \dots, tx_n) \dd t$$
 
-$$h_{ij}(x_1, \dots, x_n) = \int_0^1 \frac{\partial g_j}{\partial x_i} g(tx_1, \dots, tx_n) \mathrm dt$$
+$$h_{ij}(x_1, \dots, x_n) = \int_0^1 \frac{\partial g_j}{\partial x_i} g(tx_1, \dots, tx_n) \dd t$$
 
 可以取 $\overline{h_{ij}} = \frac 1 2 (h_{ij} + h_{ji})$ 使之对称，则：
 
@@ -62,11 +62,11 @@ $$(\bar h_{ij}) = \left(\frac 1 2 \frac{\partial^2 f}{\partial x^i \partial x^j}
 对 $f: M \to \R$，若 $f^{-1}[a, b]$ 紧且不含临界点，则 $M^a$ 是 $M^b$ 的形变收缩。
 {% </theorem> %}
 
-选取 $M$ 是一个 Riemann 度量，记切向量内积 $\braket{X, Y}$，梯度 $\mathrm{grad}$ 满足 $\braket{X, \operatorname{grad} f} = X(f)$，此向量场恰在 $f$ 的临界点消没。
+选取 $M$ 是一个 Riemann 度量，记切向量内积 $\braket{X, Y}$，梯度 $\grad$ 满足 $\braket{X, \grad f} = X(f)$，此向量场恰在 $f$ 的临界点消没。
 
-令光滑 $\rho: M \to \R$ 在 $f^{-1}[a, b]$ 是 $1 / \braket{\operatorname{grad} f, \operatorname{grad} f}$，在一个紧邻域外消没，令向量场：
+令光滑 $\rho: M \to \R$ 在 $f^{-1}[a, b]$ 是 $1 / \braket{\grad f, \grad f}$，在一个紧邻域外消没，令向量场：
 
-$$X_q = \rho(q) (\operatorname{grad} f)_q$$
+$$X_q = \rho(q) (\grad f)_q$$
 
 [这会生成一个单参数群](@/posts/smooth_manifolds_1.md) $\varphi_t: M \to M$，生成是指满足：
 
@@ -74,7 +74,7 @@ $$X_q(f) = \lim_{h \to 0} \frac{f(\varphi_h(q)) - f(q)}{h}$$
 
 从而有：
 
-$$\frac{\mathrm df(\varphi_p(q))}{\mathrm dt} = \left\langle\frac{\mathrm d\varphi_p(q)}{\mathrm dt}, \operatorname{grad} f\right\rangle = \braket{X, \operatorname{grad} f} = 1$$
+$$\frac{\dd f(\varphi_p(q))}{\dd t} = \Braket{\frac{\dd \varphi_p(q)}{\dd t}, \grad f} = \braket{X, \grad f} = 1$$
 
 故 $f(\varphi_t(q)) = f(q) + t$，知 $\varphi_{b-a}$ 给出 $M^a \to M^b$ 微分同胚。进一步定义 $r_t: M^b \to M^b$，
 
@@ -131,16 +131,16 @@ $M$ 是紧流形，$f$ 是 $M$ 上恰有两个临界点（且均非退化）的�
 
 拼接方式（$u \in \R^4 \setminus \set{0}, v \in \mathbb S^3$ 均看作四元数）以：
 
-$$(u, v) \leftrightarrow (u', v') = \left(\frac u {\lVert u \rVert^2}, \frac{u^h v u^j}{\lVert u \rVert}\right)$$
+$$(u, v) \leftrightarrow (u', v') = \left(\frac u {\norm{u}^2}, \frac{u^h v u^j}{\norm{u}}\right)$$
 
 对整数 $h, j$ 满足 $h + j = 1$，得到的 $M$ 同胚于 $\mathbb S^7$.
 {% </example> %}
 
 注：但并不微分同胚，这是其重要历史意义。
 
-记 $u'' = u' \cdot (v')^{-1} = u^h v^{-1} u^{-h} / \lVert u \rVert$，令：
+记 $u'' = u' \cdot (v')^{-1} = u^h v^{-1} u^{-h} / \norm{u}$，令：
 
-$$f(x) = \frac{\Re(u'')}{(1 + \lVert u'' \rVert^2)^{\frac 1 2}}$$
+$$f(x) = \frac{\Re(u'')}{(1 + \norm{u''}^2)^{\frac 1 2}}$$
 
 计算知其临界点只有 $(0, 1)$ 与 $(0, -1)$.
 
@@ -154,7 +154,7 @@ $$f(z_0 : z_1 : \dots : z_n) = \sum c_j |z_j|^2, \quad c_i \neq c_j$$
 
 考虑 $U_0$ 是 $z_0 \neq 0$ 对应集合，在其中令：
 
-$$|z_0| \frac{z_j}{z_0} = x_j + \mathrm i y_j$$
+$$|z_0| \frac{z_j}{z_0} = x_j + \ii y_j$$
 
 那么有：
 
@@ -192,7 +192,7 @@ $$R_\lambda(X, Y) = \text{rank over } \mathbb F \text{ of } \mathsf H_\lambda(X,
 
 $$\cdots \to \mathsf H_\lambda(Y, Z) \xrightarrow{i} \mathsf H_\lambda(X, Z) \xrightarrow{j} \mathsf H_\lambda(X, Y) \to \cdots$$
 
-$$R_\lambda(X, Z) = \operatorname{rank} \ker j + \operatorname{rank} \im j = \operatorname{rank} \im i + \operatorname{rank} \im j \leq R_\lambda(X, Y) + R_\lambda(Y, Z)$$
+$$R_\lambda(X, Z) = \rank \ker j + \rank \im j = \rank \im i + \rank \im j \leq R_\lambda(X, Y) + R_\lambda(Y, Z)$$
 
 用完整的正合列易说明欧拉示性数 $\chi(X, Y)$ 是可加的，其中：
 
@@ -235,7 +235,7 @@ $$R_\lambda(M) - R_{\lambda-1}(M) + \cdots \pm R_0(M) \leq C_\lambda(M) - C_{\la
 $$
 \begin{aligned}
 L_p: M &\longrightarrow \R \cr
-    q &\longmapsto \lVert p-q\rVert^2
+    q &\longmapsto \norm{p-q}^2
 \end{aligned}
 $$
 
@@ -335,7 +335,7 @@ $$\frac{\partial^2 f}{\partial u^i \partial u^j} = 2(g _{ij} - t \vec v \cdot \v
 
 ---
 
-[^flow]: 对光滑向量场 $X$，其流是一族映射 $\varphi_t: M \to M$，满足 $\varphi_0(q) = q$ 及 $\frac{\mathrm d}{\mathrm dt} \varphi_t(q) = X(\varphi_t(q))$.
+[^flow]: 对光滑向量场 $X$，其流是一族映射 $\varphi_t: M \to M$，满足 $\varphi_0(q) = q$ 及 $\frac{\dd}{\dd t} \varphi_t(q) = X(\varphi_t(q))$.
 
     由 ODE，其局部存在唯一且光滑；在 $X$ 有紧支集时是全局的。流有定义的地方具备群性质；在流是全局的时 $\varphi_t$ 是微分同胚。
 

@@ -34,7 +34,7 @@ $$m(E) = \sup m(\mathcal A_E) \\\\ M(E) = \inf M(\mathcal A_E)$$
 
 若存在常数 $I$，使得对任意 $\varepsilon > 0$ 存在 $\delta > 0$，只要分割 $\Delta$ 满足 $\max_i\operatorname{diam} \Delta D_i < \delta$，则对任意取点 $\xi_i \in \Delta D_i$ 都有：
 
-$$\left|\sum f(\xi_i)V(\Delta D_i) - I\right| < \varepsilon$$
+$$\abs{\sum f(\xi_i)V(\Delta D_i) - I} < \varepsilon$$
 
 则称 $I$ 为 $f$ 在 $D$ 上的 $n$ 重积分，记作：
 
@@ -123,7 +123,7 @@ $$\int_\gamma \mathbf F \cdot \dd \vec s = \int_\alpha^\beta \mathbf F(\gamma(t)
 $$\oint_{\gamma} f_1 \dd x_1 + \cdots + f_n \dd x_n$$
 
 ### 曲面积分
-设 $\Omega \subseteq \R^m$ 可求体积有界闭区域，$m\leq n$，$\varphi$ 在 $\Omega$ 的某开邻域上为 $C^1$ 映射，在 $\Omega$ 上单射且 $\operatorname{rank} J\varphi = m$. 对 $\varphi(\Omega)$ 上的连续函数 $f$，定义Ⅰ型曲面积分：
+设 $\Omega \subseteq \R^m$ 可求体积有界闭区域，$m\leq n$，$\varphi$ 在 $\Omega$ 的某开邻域上为 $C^1$ 映射，在 $\Omega$ 上单射且 $\rank J\varphi = m$. 对 $\varphi(\Omega)$ 上的连续函数 $f$，定义Ⅰ型曲面积分：
 
 $$\int_{\varphi(\Omega)} f \dd \sigma = \int_\Omega f \circ \varphi \sqrt{\det (J\varphi)^\top (J\varphi)} \dd u_1 \cdots \dd u_m$$
 
@@ -155,9 +155,9 @@ $$\int_\Omega \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y
 这里定向取的是诱导定向。实际上所有的转换都可以使用微分形式的 Stokes 定理直接得到，故这里略去。
 
 ## 场论
-这里讨论的是[平坦](@/posts/riemannian_geometry_1.md)的 $\R^n$ 中的场。定义梯度 $\operatorname{grad}(f) = \nabla f$，一个场称为有势场，如果它是某个场的梯度场。Ⅱ型曲线积分只与端点有关的场称为保守场。区域上的连续向量场是保守场当且仅当它是有势场。
+这里讨论的是[平坦](@/posts/riemannian_geometry_1.md)的 $\R^n$ 中的场。定义梯度 $\operatorname{grad}(f) = \grad f$，一个场称为有势场，如果它是某个场的梯度场。Ⅱ型曲线积分只与端点有关的场称为保守场。区域上的连续向量场是保守场当且仅当它是有势场。
 
-定义 $\Delta f = \nabla \cdot \nabla f$，称 $\Delta f = 0$ 的函数为调和函数。散度定理给出平均值公式，于是有 Liouville 定理：设 $f$ 为 $\R^n$ 上调和函数，若 $f \geq 0$ 则必常值，特别地，有界必常值。
+定义 $\Delta f = \nabla \cdot \grad f$，称 $\Delta f = 0$ 的函数为调和函数。散度定理给出平均值公式，于是有 Liouville 定理：设 $f$ 为 $\R^n$ 上调和函数，若 $f \geq 0$ 则必常值，特别地，有界必常值。
 
 三维中定义旋度 $\mathrm{rot}(\mathbf X) = \mathrm{curl}(\mathbf X) = \nabla \times \mathbf X$.
 

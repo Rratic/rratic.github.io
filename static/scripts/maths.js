@@ -7,7 +7,11 @@ const macros = {
     "\\dd": "\\mathop{}\\!\\mathrm{d}", // 微分算子 d
     "\\Prob": "\\operatorname{P}", // 概率函数 P
     "\\Exp": "\\operatorname{E}", // 期望函数 E
+    "\\grad": "\\nabla", // 梯度算子
+    "\\rank": "\\operatorname{rank}", // 秩/权/指数
+    "\\span": "\\operatorname{span}", // 线性张成
     "\\im": "\\operatorname{im}", // 像，与 \ker 对应
+    "\\hom": "\\operatorname{Hom}", // 覆盖成大写 Hom
 };
 
 function readPageMacros() {

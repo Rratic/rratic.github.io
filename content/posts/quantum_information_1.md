@@ -26,7 +26,7 @@ $$\binom{\alpha}{\beta} = \alpha \ket{0} + \beta \ket{1} = \ket{\psi} \tag{1.1.1
 另外有约定：
 - $\ket{+} = \frac{1}{\sqrt{2}} (\ket{0} + \ket{1})$
 - $\ket{-} = \frac{1}{\sqrt{2}} (\ket{0} - \ket{1})$
-- $\ket{i} = \frac{1}{\sqrt{2}} (\ket{0} + \mathrm{i}\ket{1})$
+- $\ket{i} = \frac{1}{\sqrt{2}} (\ket{0} + \ii \ket{1})$
 
 酉/幺正矩阵是把单位向量映到单位向量的矩阵，实值的为正交矩阵。
 
@@ -51,7 +51,7 @@ H = \frac{1}{\sqrt{2}} \begin{pmatrix}
 \end{pmatrix} \tag{1.2.2}
 $$
 
-换基是有意义的行为，在基 $\ket{V_0}, \dots, \ket{V_{N-1}}$ 下**观测** $\ket{\psi}$ 得到 $\ket{V_i}$ 的概率是 $|\braket{V_i | \psi}|^2$.
+换基是有意义的行为，在基 $\ket{V_0}, \dots, \ket{V_{N-1}}$ 下**观测** $\ket{\psi}$ 得到 $\ket{V_i}$ 的概率是 $\abs{\braket{V_i | \psi}}^2$.
 
 观测行为是不可逆、依赖概率且不保证连续的。
 
@@ -88,7 +88,7 @@ $$
 
 ---
 
-现在有一个硬币，想要判断它是公平的（$p=1/2$）还是非公平的（$p=1/2+\epsilon$），在标准情况下大约需要进行 $1/\epsilon^2$ 次投掷（这是因为有 Chebyshev 不等式 $P(|X-\mu|\geq k\sigma) \leq 1/k^2$），空间复杂度为 $O(\log (1/\epsilon^2))$.
+现在有一个硬币，想要判断它是公平的（$p=1/2$）还是非公平的（$p=1/2+\epsilon$），在标准情况下大约需要进行 $1/\epsilon^2$ 次投掷（这是因为有 Chebyshev 不等式 $\Prob(|X-\mu|\geq k\sigma) \leq 1/k^2$），空间复杂度为 $O(\log (1/\epsilon^2))$.
 
 量子方法是这样的：每次若抛出得到正面则进行旋转 $R_\epsilon$，反之旋转 $R_{-\epsilon}$，经过大约 $1/\epsilon^2$ 次投掷得到结果，全程只使用到一个 qubit.
 
@@ -158,7 +158,7 @@ $$\rho = \sum_i p_i \ket{\psi_i} \bra{\psi_i} \tag{2.1}$$
 
 图中有：
 
-$$\ket{\psi} = \cos \frac{\theta}{2} \ket{0} + e^{i\varphi} \sin \frac{\theta}{2} \ket{1} \tag{2.2}$$
+$$\ket{\psi} = \cos \frac{\theta}{2} \ket{0} + \ee^{\ii\varphi} \sin \frac{\theta}{2} \ket{1} \tag{2.2}$$
 
 此时，$X, Y, Z, H$ 门分别是绕着 $\ket{+}, \ket{i}, \ket{0}$ 与 $(\ket{0}+\ket{+})/(2\cos \pi/8)$ 对应轴旋转 $\pi$.
 

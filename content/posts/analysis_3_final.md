@@ -89,8 +89,8 @@ $$\frac {a_0} 2 + \sum_{n=1}^\infty (a_n \cos nx + b_n \sin nx)$$
 当它在 $[-\pi, \pi]$ 上一致收敛时，记和函数 $f(x)$，则有 $f$ 在 $\R$ 上连续，且：
 
 $$
-a_n = \frac 1 {\pi} \int_{-\pi}^\pi f(x) \cos nx \dd x \\\\
-b_n = \frac 1 {\pi} \int_{-\pi}^\pi f(x) \sin nx \dd x
+a_n = \frac 1 \pi \int_{-\pi}^\pi f(x) \cos nx \dd x \\\\
+b_n = \frac 1 \pi \int_{-\pi}^\pi f(x) \sin nx \dd x
 $$
 
 Fourier 级数也可以对 $2l$ 周期的函数考虑。对定义域 $[-l, l]$ 的函数可以假想成 $2l$ 周期的函数的一段。对于 $[0, l]$ 的函数，可以作偶延拓/奇延拓，此时称为展开成余弦/正弦级数。
@@ -137,7 +137,7 @@ $$\lim_{n \to \infty} \int_0^\delta \frac{f(x + t) + f(x - t) - 2\eta} t \sin(n 
 {% <theorem title="Dini"> %}
 前述条件下，对 $x$，若存在 $\delta > 0$ 及 $\eta$ 满足下式，则对应 Fourier 级数在 $x$ 收敛于 $\eta$：
 
-$$\int_0^\delta \left|\frac{f(x + t) + f(x - t) - 2\eta} t\right| \dd t < +\infty$$
+$$\int_0^\delta \abs{\frac{f(x + t) + f(x - t) - 2\eta} t} \dd t < +\infty$$
 {% </theorem> %}
 
 {% <theorem title="Lipschitz"> %}
@@ -161,8 +161,8 @@ $$\sigma_n(x) \coloneqq \frac 1 {n+1} \sum_{k=0}^n S_k(x) = \frac 1 \pi \int_{-\
 令 $g(t) = f(x + t) + f(x - t) - f(x_+) - f(x_-)$，$\omega(r) = \sup_{0 < t \leq r} |g(t)|$，则有：
 
 $$
-\begin{split} \left|\sigma_n(x) - \frac{f(x_-) + f(x_+)} 2\right|
-&= \frac 1 {2(n+1)\pi} \left|\int_0^\pi g(t) \left(\frac{\sin \frac{n + 1} 2 t}{\sin \frac t 2}\right)^2 \dd t\right| \\\\
+\begin{split} \abs{\sigma_n(x) - \frac{f(x_-) + f(x_+)} 2}
+&= \frac 1 {2(n+1)\pi} \abs{\int_0^\pi g(t) \left(\frac{\sin \frac{n + 1} 2 t}{\sin \frac t 2}\right)^2 \dd t} \\\\
 &\leq \frac 1 {2(n+1)\pi} \int_\delta^\pi \frac{|g(t)|}{\sin^2 \frac t 2} \dd t \\\\
 &+ \frac{\omega(\delta)}{2(n+1)\pi} \int_0^\delta \left(\frac{\sin \frac{n + 1} 2 t}{\sin \frac t 2}\right)^2 \dd t \\\\
 &\leq \frac 1 {2(n+1)\pi} \int_\delta^\pi \frac{|g(t)|}{\sin^2 \frac t 2} \dd t + \omega(\delta)
@@ -253,9 +253,9 @@ $$\frac 1 \pi \int_{-\pi}^\pi f(x)g(x) \dd x = \frac{a_0\alpha_0} 2 + \sum_{n=1}
 ### 复数项级数
 $$
 c_n = \begin{cases}
-    (a_n - \mathrm ib_n) / 2 & n = 0, 1, 2, \dots \\\\
-    (a_{-n} + \mathrm ib_{-n}) / 2 & n = -1, -2, -3, \dots
+    (a_n - \ii b_n) / 2 & n = 0, 1, 2, \dots \\\\
+    (a_{-n} + \ii b_{-n}) / 2 & n = -1, -2, -3, \dots
 \end{cases}
 $$
 
-$$f(t) \sim \sum_{n=-\infty}^{+\infty} c_n \ee^{\mathrm in\omega t}$$
+$$f(t) \sim \sum_{n=-\infty}^{+\infty} c_n \ee^{\ii n\omega t}$$

@@ -19,7 +19,7 @@ tags = ["代数学"]
 内积一般是在 $F = \R \text{ or } \Complex$ 上说的。
 
 {% <definition title="内积"> %}
-$F$-线性空间 $V$ 上的内积是一个函数 $\langle \cdot, \cdot \rangle: V \times V \to F$ 满足：
+$F$-线性空间 $V$ 上的内积是一个函数 $\braket{\cdot, \cdot}: V \times V \to F$ 满足：
 - $\braket{c\alpha + \beta, \gamma} = c\braket{\alpha, \gamma} + \braket{\beta, \gamma}$
 - $\braket{\beta, \alpha} = \overline{\braket{\alpha, \beta}}$
 - 对 $\alpha \neq 0$ 有 $\braket{\alpha, \alpha} > 0$
@@ -55,18 +55,18 @@ $$\braket{\alpha, \beta} = [\beta] _\mathcal{B}^\ast A [\alpha] _\mathcal{B}$$
 
 若 $\braket{\alpha,\beta} = 0$ 则称 $\alpha, \beta$ **正交**，记作 $\alpha \perp \beta$. 一族向量若两两正交，称为正交集；若还有 $\norm \alpha = 1$，称为标准正交集；若是基称为**标准正交基**。
 
-$F = \R$ 时，对非零 $\alpha,\beta$ 可定义角度 $\angle(\alpha,\beta) \coloneqq \arccos \frac{\braket{\alpha,\beta}}{\norm \alpha \norm \beta}$.
+$F = \R$ 时，对非零 $\alpha, \beta$ 可定义角度 $\angle(\alpha, \beta) \coloneqq \arccos \frac{\braket{\alpha, \beta}}{\norm \alpha \norm \beta}$.
 
 取标准正交基 $\set{\alpha_1, \dots, \alpha_n}$ 有：
 
-$$\left\langle \sum x_j \alpha_j, \sum y_j \alpha_j \right\rangle = \sum x_j \bar{y_j}$$
+$$\Braket{\sum x_j \alpha_j, \sum y_j \alpha_j} = \sum x_j \bar{y_j}$$
 
 $$\beta = \sum \braket{\beta, \alpha_k} \alpha_k$$
 
 {% <theorem title="Gram–Schmidt 正交化"> %}
 设 $\set{\beta_1, \dots, \beta_n}$ 是 $V$ 的基，存在标准正交基 $\set{\alpha_1, \dots, \alpha_n}$ 且对任意 $k$ 均有：
 
-$$\mathrm{span}\set{\beta_1, \dots, \beta_k} = \mathrm{span}\set{\alpha_1, \dots, \alpha_k}$$
+$$\span \set{\beta_1, \dots, \beta_k} = \span \set{\alpha_1, \dots, \alpha_k}$$
 {% </theorem> %}
 
 只需要依次取：
@@ -78,7 +78,7 @@ $$\alpha_m = \beta_m - \sum_{j=1}^{m-1} \frac{\braket{\beta_m, \alpha_j}}{\norm{
 
 $$\sum_{k=1}^n |\braket{\beta, \alpha_k}|^2 \leq \norm \beta^2$$
 
-等号成立当且仅当 $\beta \in \operatorname{span} S$.
+等号成立当且仅当 $\beta \in \span S$.
 {% </theorem> %}
 
 对 $S \subseteq V$，定义其**正交补** $S^\perp \coloneqq \set{\alpha \in V | \alpha \perp \beta, \forall \beta \in S}$. 对有限维内积空间与子空间 $W$ 有 $(W^\perp)^\perp = W$ 及 $V = W \oplus W^\perp$.
@@ -141,7 +141,7 @@ $$\braket{T\alpha, \beta} = \braket{\alpha, T^\ast\beta}$$
 
 首先，当 $W$ 是 $T$-不变子空间时，$W^\perp$ 是 $T^\ast$-不变子空间。故 $T$ 自伴时 $W^\perp$ 是 $T$-不变子空间。进而 $T$ 自伴时，$f_T$ 在 $\Complex$ 中只有实根，且特征子空间两两正交。从而在 $T$ 自伴时结论可证。
 
-$T$ 正规时，一种方法是取 $T_1 = (T + T^\ast) / 2, T_2 = (T - T^\ast) / 2\mathrm{i}$，它们自伴且可交换。
+$T$ 正规时，一种方法是取 $T_1 = (T + T^\ast) / 2, T_2 = (T - T^\ast) / 2\ii$，它们自伴且可交换。
 
 ---
 
@@ -154,8 +154,8 @@ $T$ 正规时，一种方法是取 $T_1 = (T + T^\ast) / 2, T_2 = (T - T^\ast) /
 {% <theorem title="特征值刻画"> %}
 设 $V$ 有限维复内积空间，$T$ 正规，则：
 1. $T$ 自伴 $\iff \sigma(T) \subset \R$
-2. $T$ 反自伴 $\iff \sigma(T) \subset \mathrm{i}\R$
-3. $T$ 酉 $\iff \sigma(T) \subset \set{e^{\mathrm{i}\theta}}$
+2. $T$ 反自伴 $\iff \sigma(T) \subset \ii \R$
+3. $T$ 酉 $\iff \sigma(T) \subset \set{\ee^{\ii \theta}}$
 {% </theorem> %}
 
 取使 $T$ 对角的基来看。
@@ -200,7 +200,7 @@ $$[f] _{\mathcal{B}'} = P^\ast [f] _\mathcal{B} P$$
 
 ---
 
-我们可以进一步推出正定时 $\det A = |\det (R)|^2 > 0$.
+我们可以进一步推出正定时 $\det A = \abs{\det (R)}^2 > 0$.
 
 ---
 
@@ -420,7 +420,7 @@ $$f_T = \prod_{i=1}^l (x - a_i) \prod_{j=1}^m \left(x^2 - (2r_j\cos \theta_j)x +
 
 $$L_f(\alpha)(\beta) = R_f(\beta)(\alpha) = f(\alpha, \beta)$$
 
-从而有 $\mathrm{rank}(L_f) = \mathrm{rank}(R_f) = \mathrm{rank}([f]_{\mathcal{B}})$，记作 $\mathrm{rank}(f)$.
+从而有 $\rank(L_f) = \rank(R_f) = \rank([f]_{\mathcal{B}})$，记作 $\rank(f)$.
 
 ### 对称、反对称与二次型
 记对称、反对称、交错的双线性形式集合为 $S^2(V)$，$A^2(V)$ 与 $\Lambda^2(V)$. 易见 $\Lambda^2(V) \subseteq A^2(V)$ 且在特征不为 $2$ 时取等（进而 $M_2(V) = S_2(V) \oplus A_2(V)$）。
@@ -464,7 +464,7 @@ $$f(T\alpha, T\beta) = f(\alpha, \beta)$$
 1. 证明 $1$ 为 $T^2$ 的特征值
 2. 进一步假设 $f$ 对称并且 $T$（在 $\R$ 上）可对角化，证明：
 
-$$\mathrm{rank}(T^2 - I) \leq 2\min\set{r_1, r_2}$$
+$$\rank(T^2 - I) \leq 2\min\set{r_1, r_2}$$
 {% </question> %}
 
 对 (1)，由 $T^\top AT = A$ 知 $ATA^{-1} = (T^\top)^{-1}$. 由 $T^\top \sim T$ 知 $T \sim T^{-1}$. 用特征多项式知成立。

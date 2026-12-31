@@ -19,7 +19,7 @@ categories = ["计算机"]
 ### 基于能量的模型
 Energy-based Model 的密度表达方式是，设 $V_\theta: \mathcal X \to \R$ 是带参数的潜在能量函数，取相应的 Gibbs 分布：
 
-$$p_\theta(x) = \frac{e^{-V_\theta(x)}}{Z_\theta \coloneqq \int e^{-V_\theta(x)} \mathrm dx}$$
+$$p_\theta(x) = \frac{\ee^{-V_\theta(x)}}{Z_\theta \coloneqq \int \ee^{-V_\theta(x)} \dd x}$$
 
 这样一来，学习分布的问题转化成了学习能量函数的问题。可以使用 Markov Chain Monte Carlo (MCMC) 方法从 $p_\theta$ 采样，但这在高维时可能非常慢。
 
@@ -36,26 +36,26 @@ $$\mathrm{Supp}(P) = \mathrm{Range}(G)$$
 
 如果 $d = D$，那么 $X$ 的密度函数是：
 
-$$P(x) = Q(G^{-1}(x)) |\det (\nabla G^{-1}(x))|$$
+$$P(x) = Q(G^{-1}(x)) \abs{\det (\grad G^{-1}(x))}$$
 
 这是因为我们可以选取一个测试函数 $h$，然后推导：
 
 $$
-\begin{split} \int h(x) P(x) \mathrm dx
-&= \int h(G(z)) Q(z) \mathrm dz \\\\
-&= \int h(y) Q(G^{-1}(y)) \frac{\mathrm dz}{\mathrm dy} \mathrm dy \\\\
-&= \int h(y) Q(G^{-1}(y)) |\det (\nabla G^{-1}(y))| \mathrm dy
+\begin{split} \int h(x) P(x) \dd x
+&= \int h(G(z)) Q(z) \dd z \\\\
+&= \int h(y) Q(G^{-1}(y)) \frac{\dd z}{\dd y} \dd y \\\\
+&= \int h(y) Q(G^{-1}(y)) \abs{\det (\grad G^{-1}(y))} \dd y
 \end{split}
 $$
 
 ### 基于流的模型
-我们希望构造出来的 $G$ 使得 $G^{-1}(x)$ 与 $\nabla G^{-1}(x)$ 能被高效计算。Flow-based Model 将 $G_\theta: \R^d \to \R^d$ 构造为：
+我们希望构造出来的 $G$ 使得 $G^{-1}(x)$ 与 $\grad G^{-1}(x)$ 能被高效计算。Flow-based Model 将 $G_\theta: \R^d \to \R^d$ 构造为：
 
 $$G_\theta = f_{w_k} \circ \cdots \circ f_{w_1}$$
 
-$$\log |\det \nabla_z G_\theta(z)| = \sum_{t=0}^{L-1} \log |\nabla f_{w_t}(z_{t-1})|$$
+$$\log \abs{\det \grad_z G_\theta(z)} = \sum_{t=0}^{L-1} \log |\grad f_{w_t}(z_{t-1})|$$
 
-我们希望降低 $|\det \nabla f_w|$ 的计算成本，产生了许多变体，如 Normalizing flow、NICE、Real-NVP、Masked autogressive flow、Inverse autogressive flow、Continuous normalizing flow 等，如 NICE 与 Real-NVP 将 $\nabla f_w$ 变成下三角阵，这里略去。
+我们希望降低 $\abs{\det \grad f_w}$ 的计算成本，产生了许多变体，如 Normalizing flow、NICE、Real-NVP、Masked autogressive flow、Inverse autogressive flow、Continuous normalizing flow 等，如 NICE 与 Real-NVP 将 $\grad f_w$ 变成下三角阵，这里略去。
 
 ### 损失函数的选择
 我们希望用一个函数 $L(P, P^\ast)$ 衡量两个分布的区别，并期望 $\min_\theta L(P_\theta, P^\ast)$，但我们只能做的是：
@@ -67,26 +67,26 @@ $$
 
 $L$ 的选取是非常非平凡的。朴素的想法是用 $L^p$ 距离，但我们只有样本 $x_1, \dots, x_n$，无法进行：
 
-$$\int |P_\theta(x) - \hat P_n(x)|^p \mathrm dx$$
+$$\int |P_\theta(x) - \hat P_n(x)|^p \dd x$$
 
 在 $P_\theta$ 有密度函数时，Strong Form 等价于最大化似然，是：
 
 $$
 \begin{split} \mathrm{KL}(\hat P_n || P_\theta)
-&= \int \log \frac{\hat P_n(x)}{P_\theta(x)} \mathrm d\hat P_n(x) \\\\
-&= C - \mathbb E_{\hat P_n(x)} [\log P_\theta(x)] \\\\
+&= \int \log \frac{\hat P_n(x)}{P_\theta(x)} \dd \hat P_n(x) \\\\
+&= C - \Exp_{\hat P_n(x)} [\log P_\theta(x)] \\\\
 &= C - \frac 1 n \sum_{i=1}^n \log P_\theta(x_i)
 \end{split}
 $$
 
 Weak Form 是准备一组测试函数的集合 $\mathcal F$，计算：
 
-$$L(P, P') = \sup_{f \in \mathcal F} (\mathbb E_P[f] - \mathbb E_{P'}[f])$$
+$$L(P, P') = \sup_{f \in \mathcal F} (\Exp_P[f] - \Exp_{P'}[f])$$
 
 $\mathcal F$ 有许多选择，如：
 - $\set{x, x^2, x^3, \dots}$
-- $\set{\lVert f \rVert_{L^\infty} \leq 1}$
-- $\set{\lVert f \rVert_{\mathrm{Lip}} \leq 1}$
+- $\set{\norm{f}_{L^\infty} \leq 1}$
+- $\set{\norm{f}_{\mathrm{Lip}} \leq 1}$
 - 再生 Hilbert 空间中的单位球
 - 有特定约束的神经网络
 
@@ -98,13 +98,13 @@ Generative Adversarial Network (GAN) 使用弱形式的 Jensen-Shannon 散度（
 $$
 \begin{split} \mathrm{JS}(P, P')
 &= \frac 1 2 D_{\mathrm{KL}}\left(P || \frac{P + P'} 2\right) + \frac 1 2 D_{\mathrm{KL}}\left(P' || \frac{P + P'} 2\right) \\\\
-&= \sup_q (\mathbb E_P[\log q(x)] + \mathbb E_{P'}[\log q(x)])
+&= \sup_q (\Exp_P[\log q(x)] + \Exp_{P'}[\log q(x)])
 \end{split}
 $$
 
 其中的 $q$ 是 $\R^d \to [0, 1]$ 的可测函数。将它重命名成 $D$，使用神经网络，我们建立的是：
 
-$$L(P, P') = \sup_D (\mathbb E_P[\log (1 - D(x))] + \mathbb E_{P'}[\log D(x)])$$
+$$L(P, P') = \sup_D (\Exp_P[\log (1 - D(x))] + \Exp_{P'}[\log D(x)])$$
 
 考虑生成模型 $P = G\\#Q$，那么就变成了最小化最大值问题。GAN 的动机是，假设有 Discriminator 与 Generator 两者之间的博弈，前者区分虚假与真实信息，后者生成与真实数据无法区分的数据。
 
@@ -122,7 +122,7 @@ $$
 
 连续化之后 $X_t \sim \mathcal N(X_0, t)$，我们称 $B_t \coloneqq X_t - X_0$ 是 Brownian 运动，其满足（第二个性质是 Einstein 最先推导出的）：
 
-$$\mathbb E[B_t] = 0, \quad \mathbb E[B_t^2] = t$$
+$$\Exp[B_t] = 0, \quad \Exp[B_t^2] = t$$
 
 其中可以注意到，扩散是无记忆的；如果墨水分子较大，可能成为 subdiffusion，右侧变为 $t^{0.3}$ 等值。
 
@@ -132,7 +132,7 @@ $$x_{t + \eta} - x_t = \underbrace{f(x_t, t) \eta} _{\text{drift}} + \underbrace
 
 令 $\eta \to 0$，得到对应的随机微分方程：
 
-$$\mathrm dx_t = f(x_t, t) \mathrm dt + \sigma(x_t, t) \mathrm dB_t$$
+$$\dd x_t = f(x_t, t) \dd t + \sigma(x_t, t) \dd B_t$$
 
 关于 Langevin dynamics 等略去。
 
@@ -146,24 +146,24 @@ Denoising Diffusion Probabilistic Models (DDPM) 选择了保持方差的前向�
 $$x_{k+1} = \sqrt{1 - \beta_k} x_k + \sqrt{\beta_k} \xi_k$$
 
 ### 得分匹配
-反向 SDE 的关键量是得分函数 $\nabla_x \log p(\cdot, \cdot): \R^d \to [0, T] \to \R^d$，使用神经网络 $s_\theta$ 去建模，我们的训练目标是：
+反向 SDE 的关键量是得分函数 $\grad_x \log p(\cdot, \cdot): \R^d \to [0, T] \to \R^d$，使用神经网络 $s_\theta$ 去建模，我们的训练目标是：
 
 $$
-L_t(\theta) = \mathbb E_{x \sim p_t} [\lVert s_\theta(x, t) - \nabla_x \log p(x, t) \rVert^2] \\\\
-\min_\theta L(\theta) \coloneqq \mathbb E_{t \sim \pi} [L_t(\theta)]
+L_t(\theta) = \Exp_{x \sim p_t} [\norm{s_\theta(x, t) - \grad_x \log p(x, t)}^2] \\\\
+\min_\theta L(\theta) \coloneqq \Exp_{t \sim \pi} [L_t(\theta)]
 $$
 
 可以使用 log-derivative trick 将式子展开成：
 
 $$
 \begin{split} L_t(\theta)
-&= \mathbb E_{x \sim p_t} [\lVert s_\theta(x, t) - \nabla_x \log p(x, t) \rVert^2] \\\\
-&= \mathbb E_{p_t} \lVert s_\theta(x, t) \rVert^2 + \mathbb E_{p_t} \lVert \nabla_x \log p(x, t) \rVert^2 - 2\mathbb E_{p_t} \braket{s_\theta(x, t), \nabla_x \log p(x, t)} \\\\
-&= \mathbb E_{p_t} \lVert s_\theta(x, t) \rVert^2 + \mathbb E_{p_t} \lVert \nabla_x \log p(x, t) \rVert^2 + 2\mathbb E_{p_t} [\nabla_x \cdot s_\theta(x, t)]
+&= \Exp_{x \sim p_t} [\norm{s_\theta(x, t) - \grad_x \log p(x, t)}^2] \\\\
+&= \Exp_{p_t} \norm{s_\theta(x, t)}^2 + \Exp_{p_t} \norm{\grad_x \log p(x, t)}^2 - 2 \Exp_{p_t} \braket{s_\theta(x, t), \grad_x \log p(x, t)} \\\\
+&= \Exp_{p_t} \norm{s_\theta(x, t)}^2 + \Exp_{p_t} \norm{\grad_x \log p(x, t)}^2 + 2 \Exp_{p_t} [\nabla_x \cdot s_\theta(x, t)]
 \end{split}
 $$
 
 ### 可控生成
 可控生成可以建模为从 $p(x|y)$ 中采样，其中 $y$ 表示控制因子。Bayes 公式对应给出：
 
-$$\nabla_x \log p(x|y) = \nabla_x \log P(y|x) + \nabla_x \log P(x)$$
+$$\grad_x \log p(x|y) = \grad_x \log \Prob(y|x) + \grad_x \log \Prob(x)$$

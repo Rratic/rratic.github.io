@@ -67,7 +67,7 @@ $$
 ## 李群作为对称空间
 对于李群（有有限维实光滑流形结构、群运算是光滑映射），考察对左、右平移不变的 Riemann 度规。对于交换群只需任取 $\braket{\cdot, \cdot}_e$ 然后用左平移不变推广。对于紧群，取 Haar 测度[^haar-measure] $\mu$ 及任一度规，然后让：
 
-$$\braket{\braket{V, W}} = \int_{G \times G} \braket{L_{\sigma\ast}R_{\tau\ast}(V), L_{\sigma\ast}R_{\tau\ast}(W)} \mathrm d\mu(\sigma) \mathrm d\mu(\tau)$$
+$$\braket{\braket{V, W}} = \int_{G \times G} \braket{L_{\sigma\ast}R_{\tau\ast}(V), L_{\sigma\ast}R_{\tau\ast}(W)} \dd \mu(\sigma) \dd \mu(\tau)$$
 
 {% <theorem> %}
 若李群 $G$ 有左、右平移不变的 Riemann 度规，则 $G$ 是对称空间。
@@ -197,9 +197,9 @@ $$\braket{A, B} = \mathrm{tr}(AB^\ast) = \sum_{i,j} A_{ij} \overline{B_{ij}}$$
 
 $$
 TAT^{-1} = \begin{pmatrix}
-    \mathrm ia_1 \\\\
+    \ii a_1 \\\\
     ~ & \ddots \\\\
-    ~ & ~ & \mathrm ia_n
+    ~ & ~ & \ii a_n
 \end{pmatrix}
 $$
 
@@ -207,27 +207,27 @@ $$
 
 $$
 TST^{-1} = \begin{pmatrix}
-    e^{\mathrm ia_1} \\\\
+    \ee^{\ii a_1} \\\\
     ~ & \ddots \\\\
-    ~ & ~ & e^{\mathrm ia_n}
+    ~ & ~ & \ee^{\ii a_n}
 \end{pmatrix}
 $$
 
 对比可知 $\exp$ 是满的。
 
-我们可以用同样的方式处理 $\mathrm{SU}(n)$，即 $\mathrm{U}(n)$ 的行列式 $1$ 的子群。由 $\det(\exp A) = e^{\operatorname{tr} A}$ 知其李代数是那些 $A + A^\ast = 0, \operatorname{tr} A = 0$.
+我们可以用同样的方式处理 $\mathrm{SU}(n)$，即 $\mathrm{U}(n)$ 的行列式 $1$ 的子群。由 $\det(\exp A) = \ee^{\operatorname{tr} A}$ 知其李代数是那些 $A + A^\ast = 0, \operatorname{tr} A = 0$.
 
 为了应用 Morse 理论，我们考察从 $I$ 到 $-I$ 的测地线。考察何种 $A \in T_I \mathrm{U}(n)$ 使得 $\exp A = -I$，一定形如（$k_i$ 奇整数）：
 
 $$
 TAT^{-1} = \begin{pmatrix}
-    \mathrm ik_1\pi \\\\
+    \ii k_1\pi \\\\
     ~ & \ddots \\\\
-    ~ & ~ & \mathrm ik_n\pi
+    ~ & ~ & \ii k_n\pi
 \end{pmatrix}
 $$
 
-其长度是 $\sqrt{\operatorname{tr} AA^\ast} = \pi \sqrt{k_1^2 + \cdots + k_n^2}$，故最短测地线需要 $k_i = \pm 1$. 此时 $A$ 由 $\set{v | Av = \mathrm i\pi v}$ 与 $\set{v | Av = -\mathrm i\pi v}$ 完全决定。又两者直和是 $\Complex^n$，故可以说 $A$ 被前者决定，即 $I$ 到 $-I$ 最短测地线空间对应到 $\Complex^n$ 全体子空间构成的空间。
+其长度是 $\sqrt{\operatorname{tr} AA^\ast} = \pi \sqrt{k_1^2 + \cdots + k_n^2}$，故最短测地线需要 $k_i = \pm 1$. 此时 $A$ 由 $\set{v | Av = \ii \pi v}$ 与 $\set{v | Av = -\ii \pi v}$ 完全决定。又两者直和是 $\Complex^n$，故可以说 $A$ 被前者决定，即 $I$ 到 $-I$ 最短测地线空间对应到 $\Complex^n$ 全体子空间构成的空间。
 
 但这个空间有不同维数的东西，不容易处理。转而考虑 $\mathrm{SU}(2m)$，迹零限制了我们考察的是全体 $m$ 维子空间。即 $G_m(\Complex^{2m})$. 又，可以计算知 $I$ 到 $-I$ 的非最短测地线指数 $\geq 2m + 2$，从而对 $i \leq 2m$：
 

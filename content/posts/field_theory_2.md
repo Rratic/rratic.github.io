@@ -83,7 +83,7 @@ $$
 \end{tikzcd}
 $$
 
-类似地，Galois 群为 $D_8$ 的例子是 $\Q(\sqrt[4]{2}, \mathrm i)/\Q$.
+类似地，Galois 群为 $D_8$ 的例子是 $\Q(\sqrt[4]{2}, \ii)/\Q$.
 {% </example> %}
 
 对于有限域来说，$\mathrm{Gal}(\mathbb F_{q^n}/\mathbb F_q) \cong \Z_n$，其中的生成元是 $a \mapsto a^q$.
@@ -146,7 +146,7 @@ $\theta$ 的极小多项式是 $x^3 + x^2 - 2x - 1$.
 扩张 $K/F$ 称为 Abel 的，如果 $K/F$ Galois 且 Galois 群交换。
 {% </definition> %}
 
-Kronecker–Weber 定理说，所有 $\Q$ 的有穷 Abel 扩张被包含在某个 $\Q(\zeta_n)$ 中。例如说，$\sqrt 5$ 是二次扩张，是 Abel 的，可以写成 $e^{2\pi\mathrm i/5} - e^{4\pi\mathrm i/5} - e^{6\pi\mathrm i/5} + e^{8\pi\mathrm i/5}$. 对 $\Q$ 以外数域的讨论即 Hilbert 第十二问题。
+Kronecker–Weber 定理说，所有 $\Q$ 的有穷 Abel 扩张被包含在某个 $\Q(\zeta_n)$ 中。例如说，$\sqrt 5$ 是二次扩张，是 Abel 的，可以写成 $\ee^{2\pi\ii/5} - \ee^{4\pi\ii/5} - \ee^{6\pi\ii/5} + \ee^{8\pi\ii/5}$. 对 $\Q$ 以外数域的讨论即 Hilbert 第十二问题。
 
 ### 域的复合的 Galois 理论
 $$

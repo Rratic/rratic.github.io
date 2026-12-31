@@ -96,9 +96,9 @@ $$(T \otimes T')^{\mu _1 \dots \mu _{k+k'}} _{\nu _1 \dots \nu _{l+l'}} = T^{\mu
 
 我们考虑对称、非退化（$g(v, w) = 0,\\, \forall v \implies w = 0$）的 $(0, 2)$ 型张量，这是度量的允许不正定的版本。记：
 
-$$g = \sum_{\mu, \nu} g_{\mu \nu} \mathrm dx^\mu \otimes \mathrm dx^\nu \tag{2.3}$$
+$$g = \sum_{\mu, \nu} g_{\mu \nu} \dd x^\mu \otimes \dd x^\nu \tag{2.3}$$
 
-$g$ 有时也记作 $\mathrm ds^2$，体现“无穷小距离”的含义。
+$g$ 有时也记作 $\dd s^2$，体现“无穷小距离”的含义。
 
 ### 抽象指标记号
 由于前述分量是基底相关的，Penrose 引入了一种不依赖基底的**抽象指标记号**：用 $T^{a_1 \dots a_k}{} _{b_1 \dots b_l}$ 表示 $(k, l)$ 型张量，用相同的字母表示同一个槽位。如 $T^{abc}{} _{be}$ 指代 $T^{abc}{} _{de}$ 关于第 $2, 1$ 个槽位缩并得到的 $(2, 1)$ 型张量。为了区分，我们在分量中用希腊字母，在抽象指标记号中用拉丁字母。

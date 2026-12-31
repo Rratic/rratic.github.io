@@ -227,7 +227,7 @@ $$(f(x), D(f)(x)) = (1)$$
 2. 可分扩张有传递性
 {% </theorem> %}
 
-对 $K/F$ 有穷扩张，考虑 $M$ 是 $F$ 的正规扩张，包含 $K$，考虑所有同态 $\phi: K \to M$ 使 $F$ 不动，记这个集合为 $\mathrm{Hom}_F(K, M)$.
+对 $K/F$ 有穷扩张，考虑 $M$ 是 $F$ 的正规扩张，包含 $K$，考虑所有同态 $\phi: K \to M$ 使 $F$ 不动，记这个集合为 $\hom_F(K, M)$.
 
 $$
 \begin{tikzcd}
@@ -237,9 +237,9 @@ $$
 
 考察 $\phi(\alpha)$ 可见，对 $K = F(\alpha)$，其中 $m_{\alpha, F}(x) = g(x^{p^e})$，$g$ 不可约且可分，有以下不等式，当且仅当 $\alpha$ 可分时取等：
 
-$$\\# \mathrm{Hom}_F(F(\alpha), M) = \deg g(x) \leq [F(\alpha):F]$$
+$$\\# \hom_F(F(\alpha), M) = \deg g(x) \leq [F(\alpha):F]$$
 
-迭代使用，可以给出三个条件等价：一、$K = F(\alpha_1, \dots, \alpha_n)$，其中每个 $\alpha_i$ 可分；二、等式 $\\# \mathrm{Hom}_F(K, M) = [K:F]$ 成立；三、$K/F$ 可分。
+迭代使用，可以给出三个条件等价：一、$K = F(\alpha_1, \dots, \alpha_n)$，其中每个 $\alpha_i$ 可分；二、等式 $\\# \hom_F(K, M) = [K:F]$ 成立；三、$K/F$ 可分。
 
 $$
 \begin{tikzcd}[row sep=small]
@@ -257,7 +257,7 @@ E' = F(\alpha_0, \dots, \alpha_n) \\\\
 K' = E'(\alpha)
 $$
 
-$K'/E'$ 是有穷可分扩张，于是我们归约到了有穷的塔，有 $\\# \mathrm{Hom}_F(K, M) = [K:F]$.
+$K'/E'$ 是有穷可分扩张，于是我们归约到了有穷的塔，有 $\\# \hom_F(K, M) = [K:F]$.
 
 ---
 

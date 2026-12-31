@@ -48,7 +48,7 @@ $$P = \frac{e^2}{6\pi\epsilon_0 c^3}|\ddot{x}|^2 \tag{1.4}$$
 
 通过普朗克对黑体辐射公式的推导，海森堡知道，原子定态跃迁发出电磁辐射的过程可以看成简谐振动，写为：
 
-$$x_{mn} = x_{0_{mn}} e^{-i\omega_{mn}t} \tag{1.5}$$
+$$x_{mn} = x_{0_{mn}} \ee^{-\ii\omega_{mn}t} \tag{1.5}$$
 
 其中 $x_{0_{mn}}$ 与时间无关。
 
@@ -73,7 +73,7 @@ $$x_{mn} = x_{0_{mn}} e^{-i\omega_{mn}t} \tag{1.5}$$
 {% <definition title="对易子"> %}
 对易子定义为 $[A, B] = AB-BA$. 它满足双线性、反对称性和 Jacobi 恒等式，故构成李代数。
 
-如果 $A, B$ 都是 Hermitian 矩阵，则 $i[A, B]$ 也是 Hermitian 矩阵。
+如果 $A, B$ 都是 Hermitian 矩阵，则 $\ii[A, B]$ 也是 Hermitian 矩阵。
 {% </definition> %}
 
 现在考虑哈密顿量对应的矩阵。我们知道它不能依赖于时间，因此以能量本征态为基它是对角矩阵。
@@ -91,9 +91,9 @@ $$
 
 对任意物理量 $A$ 的对应矩阵，只要满足 (1.5) 条件，对时间求导，可以得到海森堡运动方程：
 
-$$i\hbar \frac{\mathrm{d}A}{\mathrm{d}t} = [A, H] \tag{1.7}$$
+$$\ii\hbar \frac{\dd A}{\dd t} = [A, H] \tag{1.7}$$
 
-如果一个物理量满足 $[A, H] = 0$，则就有 $\frac{\mathrm{d}A}{\mathrm{d}t}=0$，它是守恒量。
+如果一个物理量满足 $[A, H] = 0$，则就有 $\frac{\dd A}{\dd t}=0$，它是守恒量。
 
 可以证明，若 $A, B$ 均满足 (1.7) 方程，则 $\lambda A, A+B, AB$ 也满足该方程，进而 $[A, B]$ 也满足该方程。
 
@@ -110,13 +110,13 @@ $$H = \frac{P^2}{2m_e} + V(X) \tag{1.8}$$
 
 如果我们要求量子系统与相应的经典系统相对应，即将哈密顿正则方程改造为：
 
-$$\frac{\mathrm{d}X}{\mathrm{d}t}=\frac{P}{m_e},\quad \frac{\mathrm{d}P}{\mathrm{d}t} = -V'(X) \tag{1.9}$$
+$$\frac{\dd X}{\dd t}=\frac{P}{m_e},\quad \frac{\dd P}{\dd t} = -V'(X) \tag{1.9}$$
 
-并且满足 (1.7) 方程，如果我们再假定一些良好的性质，则能得出 $[X, P] = i\hbar$，称为量子力学基本对易关系。
+并且满足 (1.7) 方程，如果我们再假定一些良好的性质，则能得出 $[X, P] = \ii\hbar$，称为量子力学基本对易关系。
 
 在多自由度情形，由于运动的不同自由度相互独立，我们有：
 
-$$[X_a, P_b] = i\hbar\delta_{ab}, [X_a, X_b] = 0, [P_a, P_b] = 0 \tag{1.10}$$
+$$[X_a, P_b] = \ii\hbar\delta_{ab}, [X_a, X_b] = 0, [P_a, P_b] = 0 \tag{1.10}$$
 
 称为海森堡代数。
 
@@ -149,7 +149,7 @@ $$\braket{iS | jS} = \delta_{ij} \tag{2.2}$$
 
 现在让原子通过 $+S$ 过滤器后再通过一个 $S$ 旋转了适当角度的版本，记作 $T$. 考虑不同的挡板装法 $+T, 0T, -T$, 实验发现 $\braket{+T | +S}, \braket{0T | +S}, \braket{-T | +S}$ 均不为零。进一步地，实验归纳出 Born 定则：
 
-$$P(iS \to jT) = |\braket{jT | iS}|^2 \tag{2.3}$$
+$$\Prob(iS \to jT) = \abs{\braket{jT | iS}}^2 \tag{2.3}$$
 
 一个问题是，如果我们让一束原子先通过 $+S$, 再通过 $0T$, 是否就可以同时确定射出粒子的 $S$ 可能性与 $T$ 可能性了呢？答案是否定的。尽管 $T$ 可能性一定是 $0T$, 原子再通过 $+S, 0S, -S$ 后通出的可能性均非零。也就是说，一旦跃迁到 $0T$ 可能性，原来 $+S$ 可能性的信息就丢失了。
 
@@ -169,14 +169,14 @@ $$\braket{jR | iS} = \sum_k \braket{jR | kT} \braket{kT | iS} \tag{2.4}$$
 
 我们记左侧 $\psi = \braket{jR | iS}$, 右侧三项分别为 $\phi_+, \phi_0, \phi_-$, 将发现：
 
-$$P(iS \to jR) = |\phi_+ + \phi_0 + \phi_-|^2 \not\equiv |\phi_+|^2 + |\phi_0|^2 + |\phi_-|^2 \tag{2.5}$$
+$$\Prob(iS \to jR) = |\phi_+ + \phi_0 + \phi_-|^2 \not\equiv |\phi_+|^2 + |\phi_0|^2 + |\phi_-|^2 \tag{2.5}$$
 
 这是量子物理不同于经典物理的地方。并不能说：要么经过中间可能性 $+T$, 要么经过 $0T$, 要么经过 $-T$. 我们并没有对中间可能性进行观测。
 
-如果我们在装置 $T$ 中对于分立的每一束都添加探测器，使得每通过一个原子有且仅有一盏灯会亮，情况就变得不同。此时确实满足 $P(iS \to jR) = |\phi_+|^2 + |\phi_0|^2 + |\phi_-|^2$.
+如果我们在装置 $T$ 中对于分立的每一束都添加探测器，使得每通过一个原子有且仅有一盏灯会亮，情况就变得不同。此时确实满足 $\Prob(iS \to jR) = |\phi_+|^2 + |\phi_0|^2 + |\phi_-|^2$.
 
 {% <note title="性质推导"> %}
-考虑式子 $1 = \braket{i | i} = \sum_{j' \in \mathcal{J}} \braket{i | j'} \braket{j' | i}$ 及 $1 = \sum_{j' \in \mathcal{J}} |\braket{j' | i}|^2 = \sum_{j' \in \mathcal{J}} \braket{j' | i}^\ast \braket{j' | i}$. 它们同时成立的最简单条件是：
+考虑式子 $1 = \braket{i | i} = \sum_{j' \in \mathcal{J}} \braket{i | j'} \braket{j' | i}$ 及 $1 = \sum_{j' \in \mathcal{J}} \abs{\braket{j' | i}}^2 = \sum_{j' \in \mathcal{J}} \braket{j' | i}^\ast \braket{j' | i}$. 它们同时成立的最简单条件是：
 
 $$\braket{i | j'} = \braket{j' | i}^\ast$$
 {% </note> %}
@@ -203,10 +203,10 @@ $$\braket{E_m | \hat{H} | E_n} = \delta_{mn}E_n \tag{2.8}$$
 
 推广的海森堡运动方程是：
 
-$$\braket{j' | i\hbar \frac{\mathrm{d}\hat{A}}{\mathrm{d}t} | i} = \braket{j' | [\hat{A}, \hat{H}] | i} \tag{2.9}$$
+$$\braket{j' | \ii\hbar \frac{\dd \hat{A}}{\dd t} | i} = \braket{j' | [\hat{A}, \hat{H}] | i} \tag{2.9}$$
 
 ### 态和算符
-考虑进一步简化的 Stern-Gerlach 实验，假设原子只分成两束（角动量由），在磁场指向 $z$ 轴时两种可能记作 $S = \set{\uparrow, \downarrow}$, 指向 $x$ 轴时两种可能记作 $T = \set{\rightarrow, \leftarrow}$. 实验测得 $|\braket{\rightarrow | \uparrow}|^2 = |\braket{\leftarrow | \uparrow}|^2 = |\braket{\rightarrow | \downarrow}|^2 = |\braket{\leftarrow | \downarrow}|^2 = \frac{1}{2}$. 反之亦然。
+考虑进一步简化的 Stern-Gerlach 实验，假设原子只分成两束（角动量由），在磁场指向 $z$ 轴时两种可能记作 $S = \set{\uparrow, \downarrow}$, 指向 $x$ 轴时两种可能记作 $T = \set{\rightarrow, \leftarrow}$. 实验测得 $\abs{\braket{\rightarrow | \uparrow}}^2 = \abs{\braket{\leftarrow | \uparrow}}^2 = \abs{\braket{\rightarrow | \downarrow}}^2 = \abs{\braket{\leftarrow | \downarrow}}^2 = \frac{1}{2}$. 反之亦然。
 
 不妨选取为：
 
@@ -244,25 +244,25 @@ $$\braket{\psi | \psi} = 1 \tag{2.11}$$
 式子 $\ket{u}\bra{v}$ 可以视作一个算符（其运算规则是自然的）。
 
 ### 绘景
-我们回顾海森堡运动方程是 (1.7) 式，量子力学基本对易关系是 $[X, P] = i\hbar$. 运动方程有一个形式上的通解：
+我们回顾海森堡运动方程是 (1.7) 式，量子力学基本对易关系是 $[X, P] = \ii\hbar$. 运动方程有一个形式上的通解：
 
-$$A(t) = e^{iHt/\hbar} A_0 e^{-iHt/\hbar} \tag{2.12}$$
+$$A(t) = \ee^{\ii Ht/\hbar} A_0 \ee^{-\ii Ht/\hbar} \tag{2.12}$$
 
 其中算符放在指数上是指：
 
-$$e^B = 1 + \frac{1}{1!}B + \frac{1}{2!}B^2 + \frac{1}{3!}B^3 + \cdots \tag{2.13}$$
+$$\ee^B = 1 + \frac{1}{1!}B + \frac{1}{2!}B^2 + \frac{1}{3!}B^3 + \cdots \tag{2.13}$$
 
-读者可自行验证 $e^Be^{-B} = 1$ 及 $i\hbar \frac{\mathrm{d}A}{\mathrm{d}t} = [A, H]$.
+读者可自行验证 $\ee^B \ee^{-B} = 1$ 及 $\ii\hbar \frac{\dd A}{\dd t} = [A, H]$.
 
 到现在为止我们都认为量子态不随时间演化（随时间演化的是代表物理量的算符），这种观点称为海森堡绘景；一种等价的观点是物理量算符不随时间演化，而量子态随时间演化，称为薛定谔绘景。从海森堡绘景过渡到薛定谔绘景可通过：
 
-$$\braket{\phi | A(t) | \psi} = \braket{\phi | e^{iHt/\hbar} A_0 e^{-iHt/\hbar} | \psi} = \braket{\phi(t) | A_0 | \psi(t)} \tag{2.14}$$
+$$\braket{\phi | A(t) | \psi} = \braket{\phi | \ee^{\ii Ht/\hbar} A_0 \ee^{-\ii Ht/\hbar} | \psi} = \braket{\phi(t) | A_0 | \psi(t)} \tag{2.14}$$
 
-其中 $\ket{\psi(t)} = e^{-iHt/\hbar} \ket{\psi}, \ket{\phi(t)} = e^{-iHt/\hbar} \ket{\phi}$. 注意 $(e^{-iHt/\hbar})^\dagger = e^{iHt/\hbar}$. 对此式对时间求导得到薛定谔方程：
+其中 $\ket{\psi(t)} = \ee^{-\ii Ht/\hbar} \ket{\psi}, \ket{\phi(t)} = \ee^{-\ii Ht/\hbar} \ket{\phi}$. 注意 $(\ee^{-\ii Ht/\hbar})^\dagger = \ee^{\ii Ht/\hbar}$. 对此式对时间求导得到薛定谔方程：
 
-$$i\hbar \frac{\mathrm{d}}{\mathrm{d}t} \ket{\psi(t)} = H \ket{\psi(t)} \tag{2.15}$$
+$$\ii\hbar \frac{\dd}{\dd t} \ket{\psi(t)} = H \ket{\psi(t)} \tag{2.15}$$
 
-在薛定谔绘景中，量子力学基本对易关系是 $[X_0, P_0] = i\hbar$.
+在薛定谔绘景中，量子力学基本对易关系是 $[X_0, P_0] = \ii\hbar$.
 
 ---
 

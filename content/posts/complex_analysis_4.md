@@ -72,7 +72,7 @@ $$
 
 我们取下式即可，验证略去。
 
-$$K_n = \set{z | |z| \leq n} \cap \set{z | d(z, C\setminus G) \geq \frac 1 n}$$
+$$K_n = \set{z | \abs{z} \leq n} \cap \set{z | d(z, C\setminus G) \geq \frac 1 n}$$
 
 {% <theorem title="$C(G, X)$ 空间"> %}
 如下度量使得 $(C(G, X), \rho)$ 是完备度量空间，其拓扑与 $K_n$ 选取无关。
@@ -111,7 +111,7 @@ $\\{f_n\\}$ 是解析函数，在 $C(G, \Complex)$ 中收敛到 $f$，则 $f$ �
 
 使用 Morera 定理可知 $f$ 解析。对下式使用 Cauchy 估计即有 $f_n^{(k)}$ 的收敛结果：
 
-$$f_n^{(k)}(z) - f^{(k)}(z) = \frac{k!}{2\pi\mathrm i} \int_\gamma \frac{f_n(w) - f(w)}{(w - z)^{k+1}} \mathrm dw$$
+$$f_n^{(k)}(z) - f^{(k)}(z) = \frac{k!}{2\pi\ii} \int_\gamma \frac{f_n(w) - f(w)}{(w - z)^{k+1}} \dd w$$
 
 如果我们记区域 $G$ 上解析函数构成的空间为 $H(G)$，沿用 $C(G, \R)$ 的度量，则它也是完备的。
 
@@ -175,7 +175,7 @@ $$F = J_s \circ f \circ J_r$$
 找到一个共形映射 $f: \mathrm{ann}(0; 1) \cap \set{\operatorname{Re} z > 0} \to \mathrm{ann}(0; 1)$.
 {% </question> %}
 
-最终会将边界映到边界。考虑使用 Möbius 变换，因为它保持圆（含无穷大圆）。希望将 $\mathrm i$ 与 $-\mathrm i$ 映到 $0, \infty$，考虑 $(z - \mathrm i) / (z + \mathrm i)$，这会映到第三象限的四分之一平面，然后就很好处理了。
+最终会将边界映到边界。考虑使用 Möbius 变换，因为它保持圆（含无穷大圆）。希望将 $\ii$ 与 $-\ii$ 映到 $0, \infty$，考虑 $(z - \ii) / (z + \ii)$，这会映到第三象限的四分之一平面，然后就很好处理了。
 
 {% <question> %}
 找到一个保角映射 $f: \mathrm{ann}(0; 0, 1) \to \mathrm{ann}(0; 1)$.
@@ -192,12 +192,12 @@ $$f(z) = \frac{2z + 1}{z + 2} \exp \left(-\frac{3(1 + z)}{4(1 - z)}\right)$$
 {% <note title="Schwarz–Christoffel 公式"> %}
 设 $f$ 是上半平面到多边形内部的共形映射，其中多边形各顶点 $w_1, \dots, w_n$，对应内角 $\beta_i$，且顶点的原像是有限实数 $x_1 < \cdots < x_n$，则 $f$ 必形如：
 
-$$f(z) = C \int_{z_0}^z \prod_{i=1}^n (w - x_i)^{\beta_i/\pi - 1} \mathrm dw + C_1$$
+$$f(z) = C \int_{z_0}^z \prod_{i=1}^n (w - x_i)^{\beta_i/\pi - 1} \dd w + C_1$$
 {% </note> %}
 
 例如对于正方形，取 $-1, 0, 1, \infty$，有：
 
-$$f(z) = \mathrm i \int_0^z \frac{\mathrm dw}{\sqrt{w(w - 1)(w + 1)}}$$
+$$f(z) = \ii \int_0^z \frac{\dd w}{\sqrt{w(w - 1)(w + 1)}}$$
 
 ## 无穷乘积
 ### Weierstrass 分解定理
@@ -223,7 +223,7 @@ $$
 {% <theorem title="Weierstrass 分解定理"> %}
 设 $f$ 整函数，非零零点按重数排列为 $\\{a_n\\}$，在零处零点阶数 $m$，则存在整函数 $g$ 与整数序列 $\\{p_n\\}$，使得：
 
-$$f(z) = z^m e^{g(z)} \prod_{n=1}^\infty E_{p_n}\left(\frac z {a_n}\right)$$
+$$f(z) = z^m \ee^{g(z)} \prod_{n=1}^\infty E_{p_n}\left(\frac z {a_n}\right)$$
 {% </theorem> %}
 
 考虑在 $\sin \pi z$ 上的应用，可以得到：
@@ -236,7 +236,7 @@ $$\sin(\pi z) = \pi z \prod_{n=1}^\infty \left(1 - \frac{z^2}{n^2}\right)$$
 {% <definition title="Γ 函数"> %}
 $\Gamma(z)$ 是 $\Complex$ 上有极点 $z = 0, -1, -2, \dots$ 的亚纯函数，定义为（其中 $\gamma$ 选取使得 $\Gamma(1) = 1$）：
 
-$$\Gamma(z) = \frac{e^{-\gamma z}} z \prod_{n=1}^\infty \left(1 + \frac z n\right)^{-1} e^{z/n}$$
+$$\Gamma(z) = \frac{\ee^{-\gamma z}} z \prod_{n=1}^\infty \left(1 + \frac z n\right)^{-1} \ee^{z/n}$$
 {% </definition> %}
 
 实际上 $\gamma$ 就是 Euler 常数。
@@ -252,7 +252,7 @@ $\zeta$ 函数定义为平面上的亚纯函数，只在 $z = 1$ 处有孤立极
 称 $-2, -4, -6, \cdots$ 是 $\zeta$ 的平凡零点。
 
 {% <note title="计算 ζ(4)"> %}
-考虑 $f(z) = \pi \cot(\pi z) / z^4$，这在 $k \in \Z \setminus \set{0}$ 的留数 $1 / k^4$，考虑正方形围道 $(N + \frac 1 2) \cdot (\pm 1, \pm \mathrm i)$，并令 $N \to \infty$，得到：
+考虑 $f(z) = \pi \cot(\pi z) / z^4$，这在 $k \in \Z \setminus \set{0}$ 的留数 $1 / k^4$，考虑正方形围道 $(N + \frac 1 2) \cdot (\pm 1, \pm \ii)$，并令 $N \to \infty$，得到：
 
 $$\zeta(4) = -\frac 1 2 \mathrm{Res}(f; 0) = \frac{\pi^4}{90}$$
 {% </note> %}

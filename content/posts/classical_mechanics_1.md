@@ -23,7 +23,7 @@ categories = ["物理学"]
 
 经典力学系统满足决定论（时间上严格的因果关系），即形式上我们认为存在 $f$ 把一个状态映到一个切矢，使得：
 
-$$\frac{\mathrm{d}X_t}{\mathrm{d}t} = f(X_t) \tag{1.1}$$
+$$\frac{\dd X_t}{\dd t} = f(X_t) \tag{1.1}$$
 
 我们不能只用位置这一个变量来刻画粒子的状态，在现代物理中，额外引入动量（请忘记它和所谓速度 $\dot{x_i}$ 的关系）。
 
@@ -42,7 +42,7 @@ $$\frac{\mathrm{d}X_t}{\mathrm{d}t} = f(X_t) \tag{1.1}$$
 
 我们知道一个实际上很强的条件：
 
-$$\frac{\mathrm{d}H(X_t)}{\mathrm{d}t} = 0 \tag{2.1}$$
+$$\frac{\dd H(X_t)}{\dd t} = 0 \tag{2.1}$$
 
 不同惯性系中测到的系统总能量可能并不相同，只不过演化规律一样。
 
@@ -68,15 +68,15 @@ $$H = \sum_{i=1}^N T_i(p_i^2) + V(x_1, x_2 \cdots x_N) \tag{3.1}$$
 
 现在我们猜测演化定律，即 (1.1) 中 $f$ 的形式。从单自由度情形开始，考虑：
 
-$$0 = \frac{\mathrm{d}H(X_t)}{\mathrm{d}t} = \sum_{\text{particles}} \left[\frac{\partial H}{\partial x}\frac{\mathrm{d}x}{\mathrm{d}t} + \frac{\partial H}{\partial p}\frac{\mathrm{d}p}{\mathrm{d}t}\right] \tag{3.2}$$
+$$0 = \frac{\dd H(X_t)}{\dd t} = \sum_{\text{particles}} \left[\frac{\partial H}{\partial x}\frac{\dd x}{\dd t} + \frac{\partial H}{\partial p}\frac{\dd p}{\dd t}\right] \tag{3.2}$$
 
 我们合理地猜测有下式：
 
-$$\left(\frac{\mathrm{d}x}{\mathrm{d}t}, \frac{\mathrm{d}p}{\mathrm{d}t}\right) = k(x, p)\left(\frac{\partial H}{\partial p}, -\frac{\partial H}{\partial x}\right) \tag{3.3}$$
+$$\left(\frac{\dd x}{\dd t}, \frac{\dd p}{\dd t}\right) = k(x, p)\left(\frac{\partial H}{\partial p}, -\frac{\partial H}{\partial x}\right) \tag{3.3}$$
 
 通过重新标度时间我们可以消去 $k$，然后我们自然地将它推广成 $n$ 自由度的**哈密顿正则方程**：
 
-$$\frac{\mathrm{d}x^\mu}{\mathrm{d}t} = \frac{\partial H}{\partial p_\mu},\ \frac{\mathrm{d}p_\mu}{\mathrm{d}t} = -\frac{\partial H}{\partial x^\mu} \tag{3.4}$$
+$$\frac{\dd x^\mu}{\dd t} = \frac{\partial H}{\partial p_\mu},\ \frac{\dd p_\mu}{\dd t} = -\frac{\partial H}{\partial x^\mu} \tag{3.4}$$
 
 这里位置的分量用上标表示，是一种物理的传统记法。
 
@@ -87,25 +87,25 @@ $$\frac{\mathrm{d}x^\mu}{\mathrm{d}t} = \frac{\partial H}{\partial p_\mu},\ \fra
 有一个一般的 Noether 定理说，经典力学系统任何一个连续对称性都必然对应着一条守恒定律。
 
 我们暂时不去讨论它，而是仅限于一些例子：
-- 令总动量 $P = \sum_{i=1}^N p_i$，由空间平移不变性及 (3.4) 知 $\mathrm{d}P / \mathrm{d}t = -\sum_i (\partial H / \partial x_i) = 0$
-- 在 $\mathbb{E}^3$ 中，可以使用叉积来表达，然后我们可以取一阶小量。令总角动量 $L = \sum_{i=1}^N (x_i\times p_i)$，有 $\mathrm{d}L / \mathrm{d}t = 0$
+- 令总动量 $P = \sum_{i=1}^N p_i$，由空间平移不变性及 (3.4) 知 $\dd P / \dd t = -\sum_i (\partial H / \partial x_i) = 0$
+- 在 $\mathbb{E}^3$ 中，可以使用叉积来表达，然后我们可以取一阶小量。令总角动量 $L = \sum_{i=1}^N (x_i\times p_i)$，有 $\dd L / \dd t = 0$
 
 ## 导出
 对单个粒子，$H = T(p^2)$，有：
 
-$$\frac{\mathrm{d}x}{\mathrm{d}t} = 2T'(p^2)p,\ \frac{\mathrm{d}p}{\mathrm{d}t} = 0 \tag{4.1}$$
+$$\frac{\dd x}{\dd t} = 2T'(p^2)p,\ \frac{\dd p}{\dd t} = 0 \tag{4.1}$$
 
-从而速度 $v = \mathrm{d}x / \mathrm{d}t$ 为常矢量，得到惯性定律/牛顿第一定律。
+从而速度 $v = \dd x / \dd t$ 为常矢量，得到惯性定律/牛顿第一定律。
 
 物体运动的原因是式 (3.1) 中的 $V$ 项。我们称第 $i$ 个粒子受到的其它粒子的作用力为：
 
 $$F_i = -\frac{\partial V}{\partial x_i} \tag{4.2}$$
 
-从而 $\mathrm{d}p_i / \mathrm{d}t = F_i$，这几乎是牛顿第二定律。
+从而 $\dd p_i / \dd t = F_i$，这几乎是牛顿第二定律。
 
 由空间平移对称性，$\sum_{i=1}^N F_i = 0$，若把系统分为两部分并加一些良好的假设，就得到牛顿第三定律。
 
-我们定义粒子相对原点的力矩为 $M_i = x_i \times F_i$，有 $\mathrm{d}L_i / \mathrm{d}t = M_i$.
+我们定义粒子相对原点的力矩为 $M_i = x_i \times F_i$，有 $\dd L_i / \dd t = M_i$.
 
 若我们假定两体间势能 $V$ 与粒子动量无关，可进一步说明两体相互作用力必沿着两粒子连线方向。
 
@@ -126,11 +126,11 @@ $$F_i = -\frac{\partial V}{\partial x_i} \tag{4.2}$$
 
 当力学系统作周期运动或有限运动时，对任意物理量 $A(t)$，定义时间平均值 $\bar{A}$，对周期为 $T$ 的周期运动，是指
 
-$$\frac{1}{T}\int_0^T A(t)\mathrm{d}t \tag{5.1}$$
+$$\frac{1}{T}\int_0^T A(t) \dd t \tag{5.1}$$
 
 对有限运动，定义为上式对 $T$ 取极限。
 
-考察 $\sigma(t) = \frac{\mathrm{d}}{\mathrm{d}t} \sum p_\mu x^\mu$，有 $\bar{\sigma} = 0$，从而推出**位力定理**：
+考察 $\sigma(t) = \frac{\dd}{\dd t} \sum p_\mu x^\mu$，有 $\bar{\sigma} = 0$，从而推出**位力定理**：
 
 $$\overline{\sum x^\mu \frac{\partial H}{\partial x^\mu}} = \overline{\sum p_\mu \frac{\partial H}{\partial p_\mu}} \tag{5.2}$$
 
@@ -145,11 +145,11 @@ $$\bar{T} = \frac{\lambda}{\lambda+2} E,\ \bar{V} = \frac{2}{\lambda+2} E \tag{5
 ### 相流
 作为相空间坐标，$x$ 与 $p$ 的地位是平等的，不妨记 $X^1=x, X^2=p$，则哈密顿正则方程可以写成：
 
-$$\left(\frac{\mathrm{d}X^1}{\mathrm{d}t}, \frac{\mathrm{d}X^2}{\mathrm{d}t}\right) = \left(\frac{\partial H}{\partial X^2}(X), -\frac{\partial H}{\partial X^1}(X)\right) \tag{6.1}$$
+$$\left(\frac{\dd X^1}{\dd t}, \frac{\dd X^2}{\dd t}\right) = \left(\frac{\partial H}{\partial X^2}(X), -\frac{\partial H}{\partial X^1}(X)\right) \tag{6.1}$$
 
 我们定义相空间速度是：
 
-$$V^\alpha = \frac{\mathrm{d}X^\alpha}{\mathrm{d}t} \tag{6.2}$$
+$$V^\alpha = \frac{\dd X^\alpha}{\dd t} \tag{6.2}$$
 
 现在整个相空间上有一个速度场 $V^\alpha(X)$，它是不依赖于时间的。人们把它看作一种稳定流动的相空间流体，称作**相流**。
 

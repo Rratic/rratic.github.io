@@ -21,11 +21,11 @@ Dirichlet 问题研究的是，已知边界上的值，找到区域内部的[调
 若 $u: G \to \R$ 是调和函数，则它是实光滑的。
 {% </theorem> %}
 
-在任一点处，取小邻域，这个邻域单连通，可以在其中找调和共轭，对应的 $f = u + \mathrm iv$ 解析，故无穷次可导，故 $u$ 无穷次可导。
+在任一点处，取小邻域，这个邻域单连通，可以在其中找调和共轭，对应的 $f = u + \ii v$ 解析，故无穷次可导，故 $u$ 无穷次可导。
 
 同理，如果 $G$ 包含某个闭圆盘 $\bar B(a; r)$，则有实版本的平均值定理：
 
-$$u(a) = \frac 1 {2\pi} \int_0^{2\pi} u(a + re^{\mathrm i\theta}) \mathrm d\theta$$
+$$u(a) = \frac 1 {2\pi} \int_0^{2\pi} u(a + r \ee^{\ii \theta}) \dd \theta$$
 
 我们称满足这个性质的 $u: G \to \R$ 满足 Mean Value Property (MVP) 条件。
 
@@ -53,8 +53,8 @@ $$\limsup_{z \to a} [u(z) - v(z)] \leq 0$$
 
 $$
 \begin{split} P_r(\theta)
-&\coloneqq \sum_{n=-\infty}^\infty r^{|n|} e^{\mathrm in\theta} \\\\
-&= \mathrm{Re}\left(\frac{1 + re^{\mathrm i\theta}}{1 - re^{\mathrm i\theta}}\right) \\\\
+&\coloneqq \sum_{n=-\infty}^\infty r^{|n|} \ee^{\ii n\theta} \\\\
+&= \mathrm{Re}\left(\frac{1 + r \ee^{\ii \theta}}{1 - r \ee^{\ii \theta}}\right) \\\\
 &= \frac{1 - r^2}{1 - 2r\cos \theta + r^2}
 \end{split}
 $$
@@ -69,9 +69,9 @@ $$
 考虑下式，分析知满足条件。唯一性是因为，若 $v$ 也满足，则 $u - v$ 在边界上为零，由最大值原理Ⅱ的推论知恒为零。
 
 $$
-\begin{split} u(re^{\mathrm i\theta})
-&= \frac 1 {2\pi} \int_{-\pi}^\pi \mathrm{Re}\left[\frac{1 + re^{\mathrm i(\theta - t)}}{1 - re^{\mathrm i(\theta - t)}}\right] f(e^{\mathrm it}) \mathrm dt \\\\
-&= \mathrm{Re}\left(\frac 1 {2\pi} \int_{-\pi}^\pi f(e^{\mathrm it}) \left[\frac{e^{\mathrm it} + z}{e^{\mathrm it} - z}\right] \mathrm dt\right)
+\begin{split} u(r \ee^{\ii \theta})
+&= \frac 1 {2\pi} \int_{-\pi}^\pi \mathrm{Re}\left[\frac{1 + r \ee^{\ii(\theta - t)}}{1 - r \ee^{\ii(\theta - t)}}\right] f(\ee^{\ii t}) \dd t \\\\
+&= \mathrm{Re}\left(\frac 1 {2\pi} \int_{-\pi}^\pi f(\ee^{\ii t}) \left[\frac{\ee^{\ii t} + z}{\ee^{\ii t} - z}\right] \dd t\right)
 \end{split}
 $$
 
@@ -84,7 +84,7 @@ $$
 {% <theorem title="Harnack 不等式"> %}
 设 $u: \bar B(a; R) \to \R$ 连续，在 $B(a; R)$ 调和，$u \geq 0$，则对 $0 \leq r < R$ 与 $\theta$ 有：
 
-$$\frac{R - r}{R + r} u(a) \leq u(a + re^{\mathrm i\theta}) \leq \frac{R + r}{R - r} u(a)$$
+$$\frac{R - r}{R + r} u(a) \leq u(a + r \ee^{\ii \theta}) \leq \frac{R + r}{R - r} u(a)$$
 {% </theorem> %}
 
 定义 $\mathrm{Har}(G)$ 是 [$C(G, \Complex)$](@/posts/complex_analysis_4.md) 的那些调和函数构成的空间。
@@ -99,7 +99,7 @@ $$\frac{R - r}{R + r} u(a) \leq u(a + re^{\mathrm i\theta}) \leq \frac{R + r}{R 
 {% <definition title="上/下调和函数"> %}
 对 $\varphi: G \to \R$ 连续函数，称 $\varphi$ 是下调和/上调和函数，若对 $\bar B(a; r) \subseteq G$，
 
-$$\varphi(a) \leq/\geq \frac 1 {2\pi} \int_0^{2\pi} \varphi(a + re^{\mathrm i\theta}) \mathrm d\theta$$
+$$\varphi(a) \leq/\geq \frac 1 {2\pi} \int_0^{2\pi} \varphi(a + r \ee^{\ii \theta}) \dd \theta$$
 {% </definition> %}
 
 类似前面证明可以得到最大值原理Ⅲ、Ⅳ，反过来也同理。
@@ -144,7 +144,7 @@ $$\bmod A \coloneqq \frac 1 {2\pi} \log \frac R r$$
 
 之前已经给出了[一种证明](@/posts/complex_analysis_4.md)，这里给出另一种证明。对于 $C^1$ 的 $u: G \to \R$，定义如下 Dirichlet 能量，易知这在共形映射下不变：
 
-$$D_G(u) = \iint_G |\nabla u|^2 \mathrm dA$$
+$$D_G(u) = \iint_G |\grad u|^2 \dd A$$
 
 考察在 $|z| = r$ 上取 $0$，在 $|z| = R$ 上取 $1$ 的 Dirichlet 问题，有以下解：
 

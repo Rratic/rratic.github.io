@@ -242,7 +242,7 @@ $$
 {% <theorem title="保积对应"> %}
 $\tau$ 保积当且仅当：
 
-$$\sqrt{(EG-F^2) \circ \tau} \cdot |\det J| = \sqrt{\tilde{E}\tilde{G}-\tilde{F}^2}$$
+$$\sqrt{(EG-F^2) \circ \tau} \cdot \abs{\det J} = \sqrt{\tilde{E}\tilde{G}-\tilde{F}^2}$$
 {% </theorem> %}
 
 ## 扩展
@@ -253,7 +253,7 @@ $$\sqrt{(EG-F^2) \circ \tau} \cdot |\det J| = \sqrt{\tilde{E}\tilde{G}-\tilde{F}
 
 我们让 $\alpha(s)$ 是单位切向量，逆时针旋转 90° 得到 $\beta(s)$. 可以定义相对曲率 $\kappa_r = \dot{\alpha} \cdot \beta = \pm \kappa$.
 
-定义方向角 $\theta(s)$ 表示 $\alpha(s)$ 与 x 轴正向所成的角。这是多值的，因此我们让 $\kappa_r = \frac{\mathrm{d}\theta(s)}{\mathrm{d}s}$.
+定义方向角 $\theta(s)$ 表示 $\alpha(s)$ 与 x 轴正向所成的角。这是多值的，因此我们让 $\kappa_r = \frac{\dd \theta(s)}{\dd s}$.
 
 令旋转指标 $i(C) = \frac{1}{2\pi}(\theta(b) - \theta(a))$，这对平面上的正则闭曲线是整数。旋转指标定理进一步告诉我们，简单正则闭曲线的旋转指标为 $\pm 1$.
 
@@ -272,12 +272,12 @@ $$\phi^t(u, v) = \phi^0(u, v) + t\psi(u, v)$$
 
 不妨再设参数足够好，使得 $\psi(u, v)$ 总是平行于 $\mathbf{n}$, 则：
 
-$$\frac{\mathrm{d}}{\mathrm{d}t} \text{Area} = \iint_U \frac{\mathrm{d}}{\mathrm{d}t}\left(\sqrt{EG - F^2}\right) \mathrm{d}u\mathrm{d}v$$
+$$\frac{\dd}{\dd t} \text{Area} = \iint_U \frac{\dd}{\dd t}\left(\sqrt{EG - F^2}\right) \dd u \dd v$$
 
-其中 $\frac{\mathrm{d}}{\mathrm{d}t}\left(\sqrt{EG - F^2}\right) = \frac{\frac{\mathrm{d}}{\mathrm{d}t}\left(EG-F^2\right)}{2\sqrt{EG-F^2}}$ 且设 $\psi = k\mathbf{n}$ 则：
+其中 $\frac{\dd}{\dd t}\left(\sqrt{EG - F^2}\right) = \frac{\frac{\dd}{\dd t}\left(EG-F^2\right)}{2\sqrt{EG-F^2}}$ 且设 $\psi = k\mathbf{n}$ 则：
 
 $$
-\frac{\mathrm{d}}{\mathrm{d}t}\left(EG-F^2\right) =
+\frac{\dd}{\dd t}\left(EG-F^2\right) =
 k(2G (\phi_s \cdot \mathbf{n}_s) + 2E (\phi_t \cdot \mathbf{n}_t) - 2F (\phi_s \cdot \mathbf{n}_t + \phi_t \cdot \mathbf{n}_s)) =
 -2k (LG-2MF+NE)
 $$
@@ -291,7 +291,7 @@ $$
 {% <theorem title="定理"> %}
 设曲线 $C$ 是曲面 $S$ 上的分段光滑简单闭曲线，包围了单连通区域 $D$ 则：
 
-$$\oint_C \kappa_g \mathrm{d}s + \iint_D K \mathrm{d}\sigma = 2\pi - \sum a_i$$
+$$\oint_C \kappa_g \dd s + \iint_D K \dd \sigma = 2\pi - \sum a_i$$
 
 其中 $\sigma$ 表示面积微元，$a_i$ 表示角点处的外角。
 {% </theorem> %}
@@ -299,7 +299,7 @@ $$\oint_C \kappa_g \mathrm{d}s + \iint_D K \mathrm{d}\sigma = 2\pi - \sum a_i$$
 {% <theorem title="Gauss–Bonnet 公式"> %}
 对紧的可定向闭曲面 $S$ 有：
 
-$$\iint_S K \mathrm{d}\sigma = 2\pi \chi(S)$$
+$$\iint_S K \dd \sigma = 2\pi \chi(S)$$
 {% </theorem> %}
 
 ## 考试
@@ -355,9 +355,9 @@ $$\mid 8$$
 {% <question title="2025 P4"> %}
 设 $\phi: \R^2 \to \mathbb{E}^3$ 为正则参数曲面片，第一、第二基本形式处处为：
 
-$$E\mathrm{d}s^2 + 2F\mathrm{d}s\mathrm{d}t + G\mathrm{d}t^2 = \mathrm{d}s^2 + 4\mathrm{d}s\mathrm{d}t + 5\mathrm{d}t^2$$
+$$E \dd s^2 + 2F \dd s \dd t + G \dd t^2 = \dd s^2 + 4 \dd s \dd t + 5 \dd t^2$$
 
-$$L\mathrm{d}s^2 + 2M\mathrm{d}s\mathrm{d}t + N\mathrm{d}t^2 = 2c\mathrm{d}s\mathrm{d}t$$
+$$L \dd s^2 + 2M \dd s \dd t + N \dd t^2 = 2c \dd s \dd t$$
 
 其中 $c \in \R$ 是与参数 $(s, t)$ 无关的常数。求证 $c = 0$.
 {% </question> %}

@@ -27,7 +27,7 @@ $$R^{\oplus n} = \underbrace{R \oplus \cdots \oplus R}_n$$
 
 对于交换环的同态 $\rho: R \to S$，一个 $S$-模 $M$ 可以看作一个 $R$-模。这是通过 $r \cdot m = \rho(r) \cdot m$，特别地，$S$ 本身是一个 $R$-模，称为 $R$-代数。
 
-模的同态就是 $\phi: M \to N$ 使得 $\phi(r \cdot m) = r \cdot \phi(m)$，此时实际上有 $\mathrm{Hom}_R(M, N)$ 是一个 $R$-模（这一点需要是交换环）。另外 $\ker \phi$ 与 $\im \phi$ 是 $R$-模。
+模的同态就是 $\phi: M \to N$ 使得 $\phi(r \cdot m) = r \cdot \phi(m)$，此时实际上有 $\hom_R(M, N)$ 是一个 $R$-模（这一点需要是交换环）。另外 $\ker \phi$ 与 $\im \phi$ 是 $R$-模。
 
 子模对标正规子群，可以定义不可约模，然后有模版本的 Jordan-Hölder 定理。
 

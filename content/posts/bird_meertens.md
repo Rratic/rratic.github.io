@@ -254,7 +254,7 @@ $$\mathrm{mmp}\ p = \uparrow_{\mathrm{sum}}/ \cdot p\triangleleft \cdot \mathrm{
 其中 $\mathrm{gen}\ [a] = [\\![ (a, \mathrm{True}), (a, \mathrm{False}) ]\\!]$，$\mathrm{gen}\ x \cat y = \mathrm{gen}\ x X_{\cat} \mathrm{gen}\ y$，这里 $X_\oplus$ 是叉积，取遍所有配对。
 
 {% <theorem title="定理"> %}
-如果 $p = \mathrm{fst} \cdot h$，其中 $h$ 是值域有限的 right-to-left reduction, 那么可以找到一个 $O(|\im h| \cdot n)$ 的算法。它形如 $\mathrm{mmp}\ p = \uparrow_{\mathrm{fst}}/ \cdot h'$，这里 $\mathrm{fst}$ 是取元组的第一个分量，$h'$ 也是 right-to-left reduction.
+如果 $p = \mathrm{fst} \cdot h$，其中 $h$ 是值域有限的 right-to-left reduction, 那么可以找到一个 $O(\abs{\im h} \cdot n)$ 的算法。它形如 $\mathrm{mmp}\ p = \uparrow_{\mathrm{fst}}/ \cdot h'$，这里 $\mathrm{fst}$ 是取元组的第一个分量，$h'$ 也是 right-to-left reduction.
 {% </theorem> %}
 
 相关论文见于 ICFP’00. [^ICFP00]

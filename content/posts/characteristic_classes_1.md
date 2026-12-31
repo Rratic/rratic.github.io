@@ -107,13 +107,13 @@ $$f^\ast \tau_N = \tau_M \oplus \nu_f$$
 ### 向量空间的连续函子
 我们可以考虑一般的 $T: \mathbf{Vect} _{\R} \times \cdots \times \mathbf{Vect} _{\R} \to \mathbf{Vect} _{\R}$ 函子，并要求对分量连续，可以定义丛 $T(\xi_1, \dots, \xi_k)$，且如果 $\xi_1, \dots, \xi_k$ 是光滑向量丛则 $T(\xi_1, \dots, \xi_k)$ 也有光滑结构。
 
-张量积对应于丛的张量积；直和对应于 Whitney 和；对偶函子 $V \mapsto \mathrm{Hom}(V, \R)$ 将丛 $\xi$ 对应于对偶丛 $\mathrm{Hom}(\xi, \varepsilon^1)$.
+张量积对应于丛的张量积；直和对应于 Whitney 和；对偶函子 $V \mapsto \hom(V, \R)$ 将丛 $\xi$ 对应于对偶丛 $\hom(\xi, \varepsilon^1)$.
 
 ## Stiefel-Whitney 类
 ### 四个公理
 回忆对交换环 $\Lambda$ 可以定义[奇异链群](@/posts/homology_1.md) $C_n(X; \Lambda)$，考虑其对偶：
 
-$$C^n(X; \Lambda) \coloneqq \mathrm{Hom}_\Lambda(C_n(X; \Lambda), \Lambda)$$
+$$C^n(X; \Lambda) \coloneqq \hom_\Lambda(C_n(X; \Lambda), \Lambda)$$
 
 可以由下式给出余边缘，进而 $\ker \delta_n / \im \delta_{n-1}$ 给出奇异上同调群 $\mathsf H^n(X; \Lambda)$：
 
@@ -191,13 +191,13 @@ $$
 
 $$\mathrm w(\gamma^\top) = 1 + a + \cdots + a^n$$
 
-讨论可知 $\tau(\R\mathrm P^n) \cong \mathrm{Hom}(\gamma_n^1, \gamma^\perp)$，从而有：
+讨论可知 $\tau(\R\mathrm P^n) \cong \hom(\gamma_n^1, \gamma^\perp)$，从而有：
 
 $$
 \begin{split} \tau \oplus \varepsilon^1
-&\cong \mathrm{Hom}(\gamma_n^1, \gamma^\perp) \oplus \mathrm{Hom}(\gamma_n^1, \gamma_n^1) \\\\
-&\cong \mathrm{Hom}(\gamma_n^1, \varepsilon^{n+1}) \\\\
-&\cong \mathrm{Hom}(\gamma_n^1, \varepsilon^1)^{n+1} \\\\
+&\cong \hom(\gamma_n^1, \gamma^\perp) \oplus \hom(\gamma_n^1, \gamma_n^1) \\\\
+&\cong \hom(\gamma_n^1, \varepsilon^{n+1}) \\\\
+&\cong \hom(\gamma_n^1, \varepsilon^1)^{n+1} \\\\
 &\cong (\gamma_n^1)^{n+1}
 \end{split}
 $$

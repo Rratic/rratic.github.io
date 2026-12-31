@@ -34,12 +34,12 @@ $$
 
 | 类型 | 激活函数名称 | 说明 |
 | :---: | :--------: | :---: |
-| Saturating | Sigmoid | $1 / (1 + e^{-x})$ |
-| Saturating | Tanh | $(e^x - e^{-x}) / (e^x + e^{-x})$ |
+| Saturating | Sigmoid | $1 / (1 + \ee^{-x})$ |
+| Saturating | Tanh | $(\ee^x - \ee^{-x}) / (\ee^x + \ee^{-x})$ |
 | Non-saturating | ReLU | $\max(0, x)$ |
 | Non-saturating | Leaky ReLU | $\max(ax, x)$，$a$ 是取定较小值 |
 | Non-saturating | Parametric ReLU | $\max(ax, x)$，$a$ 可学习 |
-| Non-saturating | SoftPlus | $\ln(1 + e^{-x})$ |
+| Non-saturating | SoftPlus | $\ln(1 + \ee^{-x})$ |
 | Self-gated | GELU | $x\Phi(x)$ |
 | Self-gated | SiLU | $x\sigma_{\text{sigmoid}}(\beta x)$ |
 
@@ -120,15 +120,15 @@ Geometric Deep Learning 考虑对称不变的神经网络。对群 $G$，称 $f:
 
 $$\delta^l = [\sigma'(x^l) \odot (A^{l+1})^\top] [\sigma'(x^{l+1}) \odot (A^{l+2})^\top] \cdots [\sigma'(x^{L-1}) \odot (A^L)^\top]$$
 
-在 $\sigma'(z^l) < 1$ 或 $\lVert A^l \rVert_2 < 1$ 时，$\delta^l$ 会指数级减小。使用条件数的观点即条件数非常大。梯度下降/爆炸就是训练深层神经网络的主要障碍。
+在 $\sigma'(z^l) < 1$ 或 $\norm{A^l}_2 < 1$ 时，$\delta^l$ 会指数级减小。使用条件数的观点即条件数非常大。梯度下降/爆炸就是训练深层神经网络的主要障碍。
 
 2012 Hinton 提出用 ReLU 及其变体作激活函数（之前都是 Sigmoid 这种饱和函数，会在 $|z| > O(1)$ 时 $\sigma'(z) \approx 0$）。
 
-我们使用记号 $\mathbf x^{l+1} = \sigma(W^l \mathbf x^l + b^l)$，考虑的初始化框架是 $W_{i, j}^l \in N(0, t_w^2), b_j^l = 0$，并让初始输入 $\mathbf x \sim N(0, I_d)$. 为了防止梯度消失，我们希望让 $t_w$ 的选取使得 $\mathbb E[|x_i^l|^2] = 1$.
+我们使用记号 $\mathbf x^{l+1} = \sigma(W^l \mathbf x^l + b^l)$，考虑的初始化框架是 $W_{i, j}^l \in N(0, t_w^2), b_j^l = 0$，并让初始输入 $\mathbf x \sim N(0, I_d)$. 为了防止梯度消失，我们希望让 $t_w$ 的选取使得 $\Exp[|x_i^l|^2] = 1$.
 
-考虑 ReLU，使用正齐次性，假设 $\mathbb E[|x_i^l|^2] = 1$，我们有下式。故取 $t_w^2 = 2 / m_l$，称为 Kaiming-He 初始化。
+考虑 ReLU，使用正齐次性，假设 $\Exp[|x_i^l|^2] = 1$，我们有下式。故取 $t_w^2 = 2 / m_l$，称为 Kaiming-He 初始化。
 
-$$\mathbb E[|x_i^{l+1}|^2] = m^l t_w^2 \mathbb E_{\zeta \sim N(0, 1)} [\sigma^2(\zeta)] = \frac 1 2 m^l t_w^2$$
+$$\Exp[|x_i^{l+1}|^2] = m^l t_w^2 \Exp_{\zeta \sim N(0, 1)} [\sigma^2(\zeta)] = \frac 1 2 m^l t_w^2$$
 
 对于 tanh 等，可能取 $t_w^2 = 1 / m_l$，为 LeCun 初始化。
 
@@ -138,7 +138,7 @@ Batch Normalization 与 Layer Normalization 略去。Batch Normalization 是最�
 
 梯度裁剪（gradient clipping）可以缓解 heavy tail 噪声，其做法是（用 $g_t$ 表示随机梯度）：
 
-$$\mathrm{clip}_\gamma(g) = \min \left(1, \frac{\gamma}{\lVert g \rVert}\right) g$$
+$$\mathrm{clip}_\gamma(g) = \min \left(1, \frac{\gamma}{\norm{g}}\right) g$$
 
 ### 自适应学习率
 不同层的梯度有不同的尺度，这使得单一的全局学习率不有效。朴素的想法是维护每层的学习率，但这很难实现。于是有自适应学习率。
@@ -152,7 +152,7 @@ $$
 
 一个解决尺度不同的方法是只用符号。rProp 的方法是：
 
-$$x_{t+1} = x_t - \eta \mathrm{sign}(\nabla f(x_t))$$
+$$x_{t+1} = x_t - \eta \mathrm{sign}(\grad f(x_t))$$
 
 为了让它稳定，引入 Momentum 得到 Sign Momentum 是：
 
@@ -181,7 +181,7 @@ $$
 ### 正则化
 对于原生 SGD 来说，Weight Decay 数学等价于 $\ell_2$ 正则化：
 
-$$\nabla\left(\hat{\mathcal R}(\theta) + \frac \lambda 2 \lVert\theta\rVert^2\right) = \nabla \hat{\mathcal R}(\theta) + \lambda \theta$$
+$$\grad\left(\hat{\mathcal R}(\theta) + \frac \lambda 2 \norm{\theta}^2\right) = \grad \hat{\mathcal R}(\theta) + \lambda \theta$$
 
 对 Adam 来说，它加上 $\ell_2$ 正则化不等价于 weight decay，为此使用解耦权重衰减（decoupled weight decay），AdamW 在自适应更新之外作用收缩：
 

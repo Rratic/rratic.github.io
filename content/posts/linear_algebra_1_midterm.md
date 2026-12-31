@@ -53,17 +53,17 @@ $$E_{ii}-E_{i+1,i+1} = E_{i,i+1}(E_{i,i+1}+E_{i+1,i}) - (E_{i,i+1}+E_{i+1,i})E_{
 求最小正整数 $k$，使对任意 $A\in F^{9\times 9}, A^4 = 0$，存在 $B\in F^{9\times k}, C\in F^{k\times 9}$ 使 $A=BC$.
 {% </question> %}
 
-采取这样的视角：$B$ 把 $C$ 原来的一行变为原来所有行的线性组合（可以有任意多的系数为零），那么所求即 $\mathrm{rank}(A)$ 的最大值。
+采取这样的视角：$B$ 把 $C$ 原来的一行变为原来所有行的线性组合（可以有任意多的系数为零），那么所求即 $\rank(A)$ 的最大值。
 
-使用 $\mathrm{rank}(A^2)\geq 2\ \mathrm{rank}(A)-9, \mathrm{rank}(A^4)\geq 2\ \mathrm{rank}(A^2)-9$ 即可。
+使用 $\rank(A^2)\geq 2\rank(A)-9, \rank(A^4)\geq 2\rank(A^2)-9$ 即可。
 
 {% <question title="2017 P5"> %}
-$V$ 为 $n$ 维 $F$-线性空间，$T_1, T_2\in L(V)$，证 $|\dim\ker (T_1T_2) - \dim\ker (T_2T_1)|\leq \frac{n}{2}$.
+$V$ 为 $n$ 维 $F$-线性空间，$T_1, T_2\in L(V)$，证 $\abs{\dim \ker (T_1T_2) - \dim \ker (T_2T_1)}\leq \frac n 2$.
 {% </question> %}
 
 此题只是形式上吓人，考虑下式即可。
 
-$$\dim\ker (T_1T_2)\leq \dim\ker (T_1) + \dim\ker (T_2)\leq 2\dim\ker (T_2T_1)$$
+$$\dim \ker (T_1T_2) \leq \dim \ker (T_1) + \dim \ker (T_2)\leq 2\dim \ker (T_2T_1)$$
 
 我们回顾前一个不等号是因为：
 
@@ -72,14 +72,14 @@ $$\dim\ker (T_1T_2)\leq \dim\ker (T_1) + \dim\ker (T_2)\leq 2\dim\ker (T_2T_1)$$
 又有 $\dim \ker (T_2) = n - \dim \im (T_2) \leq n - \dim \im (T_2T_1) = \dim \ker (T_2T_1)$.
 
 {% <question title="2019 P1"> %}
-实矩阵 $A = \begin{pmatrix} 1 & 1 & 1 \cr 0 & 1 & 1 \cr 0 & 0 & 1 \end{pmatrix}$，令 $V_n = \mathrm{span}(A^n, A^{n+1})$.
+实矩阵 $A = \begin{pmatrix} 1 & 1 & 1 \cr 0 & 1 & 1 \cr 0 & 0 & 1 \end{pmatrix}$，令 $V_n = \span(A^n, A^{n+1})$.
 1. 求 $\dim V_6$.
 2. 求 $\dim (V_6\cup V_8)$.
 {% </question> %}
 
 只需考虑到结论
 
-$$\mathrm{rank}(A)+\mathrm{rank}(B)-n\leq \mathrm{rank}(AB)\leq \min \set{\mathrm{rank}(A), \mathrm{rank}(B)}$$
+$$\rank(A) + \rank(B) - n \leq \rank(AB)\leq \min \set{\rank(A), \rank(B)}$$
 
 就有 $A^n$ 是可逆的（或者直接取逆为 $(A^{-1})^n$），从而有 $A^nf(A)=A^ng(A)\iff f(A)=g(A)$.
 
@@ -98,7 +98,7 @@ $$\mathrm{rank}(A)+\mathrm{rank}(B)-n\leq \mathrm{rank}(AB)\leq \min \set{\mathr
 * $\ker A^{m+1} = \ker A^m \implies \ker A^{m+2} = \ker A^{m+1}$
 
 {% <question title="2023 P3"> %}
-$V$ 为 $n$ 维 $F$-线性空间，$T_1, T_2\in L(V)$，满足 $T_1\circ T_2 = T_2\circ T_1$，$\mathrm{rank}(T_1)=\mathrm{rank}(T_2)$，证明：
+$V$ 为 $n$ 维 $F$-线性空间，$T_1, T_2\in L(V)$，满足 $T_1\circ T_2 = T_2\circ T_1$，$\rank(T_1)=\rank(T_2)$，证明：
 
 $$\dim (\ker T_1 + \im (T_2)) = \dim(\ker T_2 + \im T_1)$$
 {% </question> %}

@@ -44,7 +44,7 @@ $$\Delta y = f(x + \Delta x) - f(x) = A \Delta x + o(\Delta x) \quad (\Delta x \
 
 对乘法高阶导数有 Leibniz 法则：
 
-$$\mathrm{d}^n (u \cdot v) = \sum_{k=0}^n \binom{n}{k} \mathrm{d}^{n-k}u \cdot \mathrm{d}^k v$$
+$$\dd^n (u \cdot v) = \sum_{k=0}^n \binom n k \dd^{n-k}u \cdot \dd^k v$$
 
 复合函数的高阶导数有 Faà di Bruno 法则，但是应该不至于用到。
 
@@ -198,7 +198,7 @@ $$\int \frac 1 {\sqrt{1 + x^2}} \dd x = \int \frac 2 {\ee^t + \ee^{-t}} \dd \lef
 
 $$\int \sqrt{1 + x^2} \dd x = \frac 1 2 \left(x\sqrt{x^2 + 1} + \ln \left(x + \sqrt{1 + x^2}\right)\right) + C$$
 
-又，带绝对值的积分得到的可能是分段函数，如 $\int |\cos (x)| \dd x$，不能直接写成 $\sin (x) \mathrm{sgn}(\cos x) + C$.
+又，带绝对值的积分得到的可能是分段函数，如 $|\cos (x)|$，不能直接写成 $\sin (x) \mathrm{sgn}(\cos x) + C$，而是累加的。
 
 积分有大量的技巧……如下：
 
@@ -244,7 +244,7 @@ $$
 \begin{split} \int \frac 1 {y^2} \dd x
 &= \int \frac {3t - 2} t \dd t \\\\
 &= 3t - 2\ln |t| + C \\\\
-&= \frac{3y} x - 2\ln \left|\frac y x\right| + C
+&= \frac{3y} x - 2\ln \abs{\frac y x} + C
 \end{split}
 $$
 
@@ -381,7 +381,7 @@ $$\lim_{n\to\infty} \frac{p_1a_n + p_2a_{n-1} + \cdots + p_na_1}{p_1 + \cdots + 
 
 不妨 $a = 0$，对 $\varepsilon > 0$ 取 $N$ 使 $n > N$ 时 $|a_n| < \varepsilon$，则考虑：
 
-$$\left|\frac{\sum_{j=1}^n p_{n+1-j}a_j}{S_n}\right| \leq \varepsilon+\sum_{j=1}^N \frac{p_{n+1-j}}{S_n}|a_j|$$
+$$\abs{\frac{\sum_{j=1}^n p_{n+1-j}a_j}{S_n}} \leq \varepsilon + \sum_{j=1}^N \frac{p_{n+1-j}}{S_n} |a_j|$$
 
 ⭐固定 $N$ 后，右侧每一项随 $n \to \infty$ 趋于零，故有限项之和趋于零。再由 $\varepsilon$ 任意，即得所求极限。
 
@@ -398,9 +398,9 @@ $$\lim_{x\to+\infty} f(x) = 0$$
 {% <question title="W9 9"> %}
 考虑 $[0, 1]$ 到自身的保定向自同胚构成的集合：
 
-$$\mathrm{Hom}^+ [0, 1] = \set{f: [0, 1] \stackrel{1:1}{\to} [0, 1] | f \in C[0, 1], f(0)=0, f(1)=1}$$
+$$\hom^+ [0, 1] = \set{f: [0, 1] \stackrel{1:1}{\to} [0, 1] | f \in C[0, 1], f(0)=0, f(1)=1}$$
 
-设 $f, g \in \mathrm{Hom}^+ [0, 1]$ 满足对任意 $0 < x < 1$ 有 $f(x), g(x) > x$，证存在 $h \in \mathrm{Hom}^+ [0, 1]$ 使得 $h^{-1} \circ f \circ h = g$.
+设 $f, g \in \hom^+ [0, 1]$ 满足对任意 $0 < x < 1$ 有 $f(x), g(x) > x$，证存在 $h \in \hom^+ [0, 1]$ 使得 $h^{-1} \circ f \circ h = g$.
 {% </question> %}
 
 任给 $a \in (0, 1)$，有函数迭代 $\\{f^n(a)\\}$ 与 $\\{g^n(a)\\}$ 为严格增序列，且 $n\to+\infty$ 与 $n\to-\infty$ 时极限为 $1$ 与 $0$.
@@ -554,11 +554,11 @@ $$
 
 取 $x_n = 1 / (2n\pi + \frac \pi 2), y_n = 1 / (2n\pi + \frac \pi 4)$，有：
 
-$$\left|\frac{F(x_n) - F(y_n)}{x_n + y_n}\right| = \left|\frac{x_n - y_n}{x_n + y_n} \frac 1 {\xi_n}\sin \frac 1 {\xi_n}\right| > \frac \pi {12\sqrt 2}$$
+$$\abs{\frac{F(x_n) - F(y_n)}{x_n + y_n}} = \abs{\frac{x_n - y_n}{x_n + y_n} \frac 1 {\xi_n}\sin \frac 1 {\xi_n}} > \frac \pi {12\sqrt 2}$$
 
 与下式矛盾（$n \to +\infty$）：
 
-$$\left|\frac{F(x_n) - F(y_n)}{x_n + y_n}\right| \leq \left|\frac{F(x_n)}{x_n}\right| + \left|\frac{F(y_n)}{y_n}\right| = o(1)$$
+$$\abs{\frac{F(x_n) - F(y_n)}{x_n + y_n}} \leq \abs{\frac{F(x_n)}{x_n}} + \abs{\frac{F(y_n)}{y_n}} = o(1)$$
 
 ### 讲义阅读
 来自于品的数学分析一讲义。该讲义内容相当丰富。

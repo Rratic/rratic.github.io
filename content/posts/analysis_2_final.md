@@ -87,7 +87,7 @@ $$\lim_{n \to +\infty} \int_a^b f_n(x) \dd x = \int_a^b f(x) \dd x$$
 先用 Darboux 上下和说明 $f(x)$ 可积，然后用：
 
 $$
-\begin{split} \left|\int_a^b f_n(x) \dd x - \int_a^b f(x) \dd x\right|
+\begin{split} \abs{\int_a^b f_n(x) \dd x - \int_a^b f(x) \dd x}
 &\leq \int_a^b |f_n(x) - f(x)| \dd x \\\\
 &\leq (b - a) \sup_{x \in [a, b]} |f_n(x) - f(x)| \\\\
 &= o(1)
@@ -355,10 +355,10 @@ $$
 {% <definition title="梯度"> %}
 若函数在 $(x_0, y_0)$ 可微，则记此处函数梯度：
 
-$$\operatorname{grad} f(x_0, y_0) \text{ or } \nabla f(x_0, y_0) \coloneqq \left.\left(\frac{\partial f}{\partial x}, \frac{\partial f}{\partial y}\right)\right|_{(x_0, y_0)}$$
+$$\operatorname{grad} f(x_0, y_0) \text{ or } \grad f(x_0, y_0) \coloneqq \left.\left(\frac{\partial f}{\partial x}, \frac{\partial f}{\partial y}\right)\right|_{(x_0, y_0)}$$
 {% </definition> %}
 
-方向导数与梯度满足 $\partial f / \partial l = \nabla f \cdot l$.
+方向导数与梯度满足 $\partial f / \partial l = \grad f \cdot l$.
 
 {% <theorem title="Young 定理"> %}
 设开集 $E \subseteq \R^2$，若 $f: E \to \R$ 在 $(x_0, y_0)$ 附近 $f_x$ 与 $f_y$ 存在且在该点可微，那么：
@@ -405,7 +405,7 @@ $$J h(x_0) = J g(f(x_0)) \cdot J f(x_0)$$
 {% <theorem title="多元函数微分中值定理"> %}
 设 $D \subseteq \R^n$ 为凸域，函数 $f: D \to \R$ 在 $D$ 中处处可微，则任给 $x, y \in D$ 存在 $\lambda \in (0, 1)$ 使得：
 
-$$f(x) - f(y) = \nabla f(\lambda x + (1 - \lambda) y) \cdot (x - y)$$
+$$f(x) - f(y) = \grad f(\lambda x + (1 - \lambda) y) \cdot (x - y)$$
 {% </theorem> %}
 
 应用一元函数微分中值定理即可。
@@ -432,12 +432,12 @@ $$
 {% <definition title="Hesse 矩阵"> %}
 我们定义 $f$ 的 Hesse 矩阵：
 
-$$\nabla^2 f \coloneqq \left(\frac{\partial^2 f}{\partial x_j \partial x_i}\right)_{n \times n}$$
+$$\grad^2 f \coloneqq \left(\frac{\partial^2 f}{\partial x_j \partial x_i}\right)_{n \times n}$$
 
-定义 Laplace 算子 $\Delta = \operatorname{tr} \nabla^2$.
+定义 Laplace 算子 $\Delta = \operatorname{tr} \grad^2$.
 {% </definition> %}
 
-关于极值点、鞍点定义略去。当 $f$ 在 $x_0$ 处取到极小/大值，且在一个邻域内可微、一阶偏导可微，则其 Hesse 矩阵半正/负定。若在邻域内有二阶连续偏导数，且 $\nabla f(x_0) = 0$，则 Hesse 矩阵在邻域内均半正/负定是 $x_0$ 为极小/大值点的充分条件（用 Taylor 公式）。
+关于极值点、鞍点定义略去。当 $f$ 在 $x_0$ 处取到极小/大值，且在一个邻域内可微、一阶偏导可微，则其 Hesse 矩阵半正/负定。若在邻域内有二阶连续偏导数，且 $\grad f(x_0) = 0$，则 Hesse 矩阵在邻域内均半正/负定是 $x_0$ 为极小/大值点的充分条件（用 Taylor 公式）。
 
 ### 隐函数存在定理
 {% <theorem title="隐函数存在定理（一元）"> %}
@@ -481,12 +481,12 @@ $$Jh(y) = (Jf(h(y)))^{-1}$$
 
 在某一点附近找隐函数，则极值的必要条件是 $\frac{\partial f}{\partial x} + \frac{\partial f}{\partial y} y'(x_0) = 0$. 即：
 
-$$\operatorname{grad} f(x_0, y_0) = -\lambda \operatorname{grad} \varphi(x_0, y_0)$$
+$$\grad f(x_0, y_0) = -\lambda \grad \varphi(x_0, y_0)$$
 
 {% <theorem title="Lagrange 乘数法"> %}
-设 $U \subseteq \R^n$ 开集，$f: U \to \R$ 可微，$\Phi: U \to \R^m (n > m)$ 是 $C^k$ 的，记 $\Sigma = \ker \Phi$. 若 $x_0$ 是 $f$ 限制在 $\Sigma$ 上的极值点，且 $\mathrm{rank}(J\Phi(x_0)) = m$，则存在 $\lambda \in \R^m$ 使得：
+设 $U \subseteq \R^n$ 开集，$f: U \to \R$ 可微，$\Phi: U \to \R^m (n > m)$ 是 $C^k$ 的，记 $\Sigma = \ker \Phi$. 若 $x_0$ 是 $f$ 限制在 $\Sigma$ 上的极值点，且 $\rank (J\Phi(x_0)) = m$，则存在 $\lambda \in \R^m$ 使得：
 
-$$\nabla f(x_0) - \lambda \cdot J\Phi(x_0) = \mathbf{0}$$
+$$\grad f(x_0) - \lambda \cdot J\Phi(x_0) = \mathbf{0}$$
 {% </theorem> %}
 
 使用时，我们求 $f(x) - \sum_{j=1}^m \lambda_j \varphi_j(x)$ 的驻点。

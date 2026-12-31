@@ -57,7 +57,7 @@ $$D_{\partial / \partial x^i} \frac{\partial}{\partial x^j} = \Gamma_{ij}^k \fra
 
 容易发现条件 $(\text L2)$ 等价于 $\Gamma_{ij}^k = \Gamma_{ji}^k$. 我们再记：
 
-$$g_{ij} \equiv \left\langle\frac{\partial}{\partial x^i}, \frac{\partial}{\partial x^j}\right\rangle$$
+$$g_{ij} \equiv \Braket{\frac{\partial}{\partial x^i}, \frac{\partial}{\partial x^j}}$$
 
 那么由 $(\text L1)$ 知：
 
@@ -134,7 +134,7 @@ $$
 
 曲率张量的基本性质是：关于前两元反对称、关于后两元反对称、$R(X, Y, Z, W) = R(Z, W, X, Y)$ 及第一 Bianchi 恒等式 $R_{XY}Z + R_{YZ}X + R_{ZX}Y = 0$，由此 $Q(X, Y) = R(X, Y, X, Y)$ 完全决定了曲率张量。
 
-对于 $T_xM$ 的二维子空间 $\Pi = \mathrm{span}\set{v_1, v_2}$，我们定义其**截面曲率**为：
+对于 $T_xM$ 的二维子空间 $\Pi = \span \set{v_1, v_2}$，我们定义其**截面曲率**为：
 
 $$K(\Pi) = \frac{R(v_1, v_2, v_1, v_2)}{|v_1 \wedge v_2|^2}$$
 

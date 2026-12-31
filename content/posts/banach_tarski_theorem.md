@@ -93,7 +93,7 @@ $$
 另有一个使用 Ping-Pong Lemma 的证法，来自 [That trick where you embed the free group into a Lie group](https://sbseminar.wordpress.com/2007/09/17/that-trick-where-you-embed-the-free-group-into-a-lie-group/).
 
 {% <theorem title="二元版 Ping-Pong Lemma"> %}
-$G$ 可由 $a, b$ 生成，有在 $X$ 上的作用。若存在 $X$ 的不交的非空子集 $A^+, B^+$ 及非空子集 $A^-, B^-$，使得 $a(X\setminus A^-) \subseteq A^+, b(X\setminus B^-) \subseteq B^+, a^{-1}(X\setminus A^+) \subseteq A^-, b^{-1}(X\setminus B^+) \subseteq B^-$，则 $G = \langle a, b \rangle$ 是自由的。
+$G$ 可由 $a, b$ 生成，有在 $X$ 上的作用。若存在 $X$ 的不交的非空子集 $A^+, B^+$ 及非空子集 $A^-, B^-$，使得 $a(X\setminus A^-) \subseteq A^+, b(X\setminus B^-) \subseteq B^+, a^{-1}(X\setminus A^+) \subseteq A^-, b^{-1}(X\setminus B^+) \subseteq B^-$，则 $G = \braket{a, b}$ 是自由的。
 {% </theorem> %}
 
 这是显然的。
@@ -126,7 +126,7 @@ $$
 
 对无限的轨道，使用选择公理在每个轨道中选择一个代表元，记这些代表元构成集合为 $M$.
 
-将自由群 $\langle a, b \rangle$ 的元素分成五类，令 $S(a)$ 代表约化后 $a$ 开头的词，并令：
+将自由群 $\braket{a, b}$ 的元素分成五类，令 $S(a)$ 代表约化后 $a$ 开头的词，并令：
 
 $$B = \bigcup_{n \geq 1} a^{-n} M$$
 

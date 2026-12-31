@@ -81,7 +81,7 @@ $$\int_0^1 \frac 1 {1 + x^2} \dd x$$
 {% <question title="习题课 W2 3"> %}
 设 $f \in C^1[0, 1]$ 且 $f(0) = 0, f(1) = 1$, 证明：
 
-$$\int_0^1 |f(x) - f'(x)| \dd x \geq \frac 1 e$$
+$$\int_0^1 |f(x) - f'(x)| \dd x \geq \frac 1 \ee$$
 {% </question> %}
 
 令 $F(x) = \ee^{-x} f(x)$, 有原式大于等于：
@@ -195,7 +195,7 @@ $$\lim_{n \to +\infty} \int_0^1 \frac{nf(x)}{1 + n^2x^2} \dd x = \frac \pi 2 f(0
 
 取 $\delta$ 使得 $|f(x) - f(0)| < \varepsilon / \pi$，考虑：
 
-$$\left|\int_0^1 \frac{n[f(x) - f(0)]}{1 + n^2x^2} \dd x\right| \leq \left|\int_0^\delta \cdots \dd x\right| + \left|\int_\delta^1 \cdots \dd x\right|$$
+$$\abs{\int_0^1 \frac{n[f(x) - f(0)]}{1 + n^2x^2} \dd x} \leq \abs{\int_0^\delta \cdots \dd x} + \abs{\int_\delta^1 \cdots \dd x}$$
 
 {% <theorem title="积分第二中值定理"> %}
 设 $g \in \mathcal R[a, b]$ 及 $f$ 在 $[a, b]$ 非负递减，则存在 $\xi \in [a, b]$ 使得：
@@ -226,15 +226,15 @@ $$\lim_{p \to +\infty} \int_a^b f(x)g(px) \dd x = 0$$
 一种证法是使用积分第二中值定理。或者，取分割（设区间上下界 $M_i, m_i$）使得 $\sum (M_i - m_i) \Delta x_i < \varepsilon / (2\sup |g|)$, 则：
 
 $$
-\begin{split} \left|\int_a^b f(x) g(px) \dd x\right|
-&= \left|\sum \int_{x_{i-1}}^{x_i} f(x) g(px) \dd x\right| \\\\
-&\leq \left|\sum \int_{x_{i-1}}^{x_i} [f(x) - m_i] g(px) \dd x\right| + \left|\sum \int_{x_{i-1}}^{x_i} m_i g(px) \dd x\right|
+\begin{split} \abs{\int_a^b f(x) g(px) \dd x}
+&= \abs{\sum \int_{x_{i-1}}^{x_i} f(x) g(px) \dd x} \\\\
+&\leq \abs{\sum \int_{x_{i-1}}^{x_i} [f(x) - m_i] g(px) \dd x} + \abs{\sum \int_{x_{i-1}}^{x_i} m_i g(px) \dd x}
 \end{split}
 $$
 
 其中后一项通过下式控制：
 
-$$\left|\int_{x_{i-1}}^{x_i} g(px) \dd x\right| = \left|\frac 1 p \int_{px_{i-1}}^{px_i} g(t) \dd t\right| \leq \frac{T\sup |g|} p$$
+$$\abs{\int_{x_{i-1}}^{x_i} g(px) \dd x} = \abs{\frac 1 p \int_{px_{i-1}}^{px_i} g(t) \dd t} \leq \frac{T\sup |g|} p$$
 
 {% <note> %}
 关于定积分在几何学中的应用，诉诸直观即可知常见的长度、面积、体积如何计算。关于参数曲线、参数曲面可见[几何Ⅱ笔记](@/posts/geometry_2_midterm.md)。
@@ -290,7 +290,7 @@ $$\int_a^{+\infty} f(x)g(x) \dd x$$
 $$\int_1^{+\infty} \frac{\sin x}{x^\alpha + \sin x} \dd x$$
 {% </question> %}
 
-不妨 $\alpha > 0$, 先考察绝对收敛性，此时可用极限形式比较判别法，考察 $|\sin x| / x^\alpha$，分析易见 $\alpha > 1$ 时绝对收敛。
+不妨 $\alpha > 0$, 先考察绝对收敛性，此时可用极限形式比较判别法，考察 $\abs{\sin x} / x^\alpha$，分析易见 $\alpha > 1$ 时绝对收敛。
 
 $$\frac{\sin x}{x^\alpha + \sin x} = \frac{\sin x}{x^\alpha} - \frac{\sin^2 x}{x^\alpha (x^\alpha + \sin x)}$$
 

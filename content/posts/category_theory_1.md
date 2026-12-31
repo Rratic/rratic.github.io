@@ -21,7 +21,7 @@ tags = ["范畴论"]
 ## 映射
 容易想见，我们说 $f: X \to Y$ 是**同构**，如果存在 $g: Y \to X$ 使得 $f \circ g = \mathrm{id}_Y$ 且 $g \circ f = \mathrm{id}_X$，对于 $\mathcal U$-小的范畴（且选择公理成立），我们可以从每个等价类选取一个对象，保留态射，得到的称为范畴的**骨架**（skeleton）。
 
-我们称 $f: X \to Y$ 是**单态射**（monomorphism）$f: X \hookrightarrow Y$，如果左消去律成立。即对任意 $g, h: T \to X$ 有 $f \circ g = f \circ h$ 蕴含 $g = h$，或者说 $f^\ast: \mathrm{Hom}(T, X) \to \mathrm{Hom}(T, Y)$ 总是单。右消去律成立的 $f: X \twoheadrightarrow Y$ 为**满态射**（epimorphism）。
+我们称 $f: X \to Y$ 是**单态射**（monomorphism）$f: X \hookrightarrow Y$，如果左消去律成立。即对任意 $g, h: T \to X$ 有 $f \circ g = f \circ h$ 蕴含 $g = h$，或者说 $f^\ast: \hom(T, X) \to \hom(T, Y)$ 总是单。右消去律成立的 $f: X \twoheadrightarrow Y$ 为**满态射**（epimorphism）。
 
 若范畴中某个对象满足 $\mathbf 1$：对任意对象 $X$ 存在唯一箭头 $\mathbf 1 \to X$，则称它为**始对象**（initial object）；其对偶即**终对象**（terminal object）；既是始对象又是终对象的称为**零对象**（null object），记作 $\mathbf 0$，易见 $\mathbf 0 \to X$ 单而 $X \to \mathbf 0$ 满。
 
@@ -166,7 +166,7 @@ $$
 \begin{tikzcd}
 	X \arrow[r, "f"] \arrow[d, "q"', two heads] & Y \\\\
 	X' \arrow[ru, "g"] \arrow[r, dashed]
-	& \mathrm{im}(f) \arrow[u, hook]
+	& \im(f) \arrow[u, hook]
 \end{tikzcd}
 $$
 
@@ -175,7 +175,7 @@ $$
 $$
 \begin{tikzcd}
 	X \arrow[r, "f"] \arrow[d, two heads] & Y \\\\
-	\mathrm{coim}(f) \arrow[r, dashed] & \mathrm{im}(f) \arrow[u, hook]
+	\mathrm{coim}(f) \arrow[r, dashed] & \im(f) \arrow[u, hook]
 \end{tikzcd}
 $$
 

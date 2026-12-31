@@ -25,14 +25,14 @@ $$\sum_{n = -\infty}^{+\infty} a_n (z - z_0)^n$$
 
 对圆环形区域上的解析函数，令 $r < r' < |z-z_0| < R' < R$，使用 Cauchy 公式，有：
 
-$$f(z) = \frac{1}{2\pi\mathrm{i}}\int_{|w-z_0| = R'}\frac{f(w)}{w-z}\mathrm{d}w - \frac{1}{2\pi\mathrm{i}}\int_{|w-z_0| = r'}\frac{f(w)}{w-z}\mathrm{d}w$$
+$$f(z) = \frac 1 {2\pi\ii}\int_{|w-z_0| = R'}\frac{f(w)}{w-z} \dd w - \frac 1 {2\pi\ii}\int_{|w-z_0| = r'}\frac{f(w)}{w-z} \dd w$$
 
 其中减号左边部分可以写成正则部分，从而是 $D(0, R)$ 上的解析函数，右边部分则可写成主部。
 
 ### 孤立奇点分类
 如果 $f$ 在 $z_0$ 处未定义，而在它的一个去心邻域上解析，则称 $z_0$ 是它的**孤立奇点**。此时可以在一个去心邻域上展开成 Laurent 级数。其中：
 
-$$a_n = \frac 1 {2\pi\mathrm i} \int_{|w - z_0| = r} \frac{f(w)}{(w - z_0)^{n+1}} \mathrm dw$$
+$$a_n = \frac 1 {2\pi\ii} \int_{|w - z_0| = r} \frac{f(w)}{(w - z_0)^{n+1}} \dd w$$
 
 例如，对 $f(z) = 1 / \sin (1/z)$，有 $1 / k\pi$ 与 $\infty$ 是它的孤立奇点，但 $0$ 不是。你可以在 [Classification of Singularities](https://complex-analysis.com/content/classification_of_singularities.html) 看到很多与奇点有关的函数的彩色绘制；也可阅读[数学绘制](@/posts/shader_2.md)中对应的内容。
 
@@ -88,13 +88,13 @@ $$a_n = \frac 1 {2\pi\mathrm i} \int_{|w - z_0| = r} \frac{f(w)}{(w - z_0)^{n+1}
 证明略。
 
 {% <theorem title="Julia 定理"> %}
-$z_0$ 是 $f$ 的一个本性奇点，则存在 $\theta\in [0, 2\pi)$，对任意 $\varepsilon > 0$ 及 $\omega \in \Complex$（至多存在一个例外），在 $|\arg (z-z_0) - \theta| < \varepsilon$ 中 $f(z) = \omega$ 有无穷多解。
+$z_0$ 是 $f$ 的一个本性奇点，则存在 $\theta\in [0, 2\pi)$，对任意 $\varepsilon > 0$ 及 $\omega \in \Complex$（至多存在一个例外），在 $\abs{\arg (z-z_0) - \theta} < \varepsilon$ 中 $f(z) = \omega$ 有无穷多解。
 {% </theorem> %}
 
 证明略。
 
 ### 整函数的奇点
-对于整函数 $f$，若 $\infty$ 是其可去奇点，则有 $f$ 在某个区域 $\set{|z| > R}$ 上有界。由于连续函数将紧集映到紧集，在 $\set{|z| \leq R}$ 上亦有界，用 Liouville 定理知只能是常值。
+对于整函数 $f$，若 $\infty$ 是其可去奇点，则有 $f$ 在某个区域 $\set{\abs{z} > R}$ 上有界。由于连续函数将紧集映到紧集，在 $\set{\abs{z} \leq R}$ 上亦有界，用 Liouville 定理知只能是常值。
 
 而若 $\infty$ 是阶数 $m$ 的极点，由 $f(z^{-1})$ 在 $0$ 附近 Laurent 展式得 $f$ 在 $\infty$ 附近 Laurent 展式，取其正则部分 $P(z)$，并令 $g(z) = f(z) - P(z)$，则有 $\lim_{z \to \infty} g(z) = 0$，又 $g$ 整函数，它常值。故 $f(z) = P(z)$，为 $m$ 次多项式。
 
@@ -141,15 +141,15 @@ $\\{z_n\\}$ 是无重复项的点列，且 $\lim_{n \to +\infty} z_n = \infty$�
 
 设 $z_0$ 为 $f$ 的孤立奇点，在 $\mathring{D}(z_0, R)$ 上解析，则对该去心圆盘中一个包含了 $z_0$ 的简单闭曲线，有：
 
-$$\int_\Gamma f(z) \mathrm{d}z = \int_{|z-z_0|=\rho} f(z) \mathrm{d}z$$
+$$\int_\Gamma f(z) \dd z = \int_{|z-z_0|=\rho} f(z) \dd z$$
 
 将 $f$ 在该去心圆盘上展成 Laurent 级数 $\sum_{n=-\infty}^{+\infty} a_n(z - z_0)^n$，由一致收敛，可以逐项积分得：
 
-$$\frac{1}{2\pi\mathrm{i}} \int_{|z-z_0|=\rho} f(z)\mathrm{d}z = a_{-1}$$
+$$\frac{1}{2\pi\ii} \int_{|z-z_0|=\rho} f(z) \dd z = a_{-1}$$
 
 定义上式为 $f$ 在 $z_0$ 处的**留数**，记作 $\mathrm{Res}(f; z_0)$，另定义无穷处的留数为：
 
-$$-\frac 1 {2\pi\mathrm i} \int_{|z|=\rho} f(z) \mathrm dz = \mathrm{Res}(1/f(1/z); 0)$$
+$$-\frac 1 {2\pi\ii} \int_{|z|=\rho} f(z) \dd z = \mathrm{Res}(1/f(1/z); 0)$$
 
 在 $z_0$ 为 $m$ 阶极点时，记 $g(z) = (z - z_0)^m f(z)$，使用 $g$ 在 $z_0$ 处的 Taylor 展开式有：
 
@@ -158,7 +158,7 @@ $$\mathrm{Res}(f; z_0) = \frac 1 {(m - 1)!}g^{(m - 1)}(z_0)$$
 {% <theorem title="留数定理"> %}
 $\Omega$ 是 $\bar{\Complex}$ 中以有限条逐段光滑曲线为边界的区域且 $\infty \notin \partial \Omega$，其内部有（允许 $\infty$）点 $z_1, z_2, \dots, z_n$，设 $f$ 在 $\Omega$ 中除这些点之外解析，在 $\bar{\Omega}$ 中除这些点之外连续，则：
 
-$$\int_{\partial\Omega} f(z) \mathrm dz = 2\pi\mathrm i \sum_{i=1}^n \mathrm{Res}(f; z_i)$$
+$$\int_{\partial\Omega} f(z) \dd z = 2\pi\ii \sum_{i=1}^n \mathrm{Res}(f; z_i)$$
 {% </theorem> %}
 
 可从 Cauchy 公式推出。
@@ -173,9 +173,9 @@ $$\sum_{i=1}^n \mathrm{Res}(f; z_i) + \mathrm{Res}(f; \infty) = 0$$
 一个直接使用留数定理的例子是：
 
 $$
-\begin{split} \int_0^{2\pi} \frac{\mathrm{d}\theta}{a + b\cos\theta}
-&= \int_0^{2\pi} \frac{\mathrm{d}z / \mathrm iz}{a + b(z + 1/z)/2} \\\\
-&= \frac 2 {\mathrm i} \int_{|z| = 1} \frac{\mathrm dz}{bz^2 + 2az + b} \\\\
+\begin{split} \int_0^{2\pi} \frac{\dd \theta}{a + b\cos\theta}
+&= \int_0^{2\pi} \frac{\dd z / \ii z}{a + b(z + 1/z)/2} \\\\
+&= \frac 2 {\ii} \int_{|z| = 1} \frac{\dd z}{bz^2 + 2az + b} \\\\
 &= 4\pi \cdot \mathrm{Res}\left(\frac 1 {bz^2 + 2az + b}; \frac{-a + \sqrt{a^2 - b^2}} b\right) \\\\
 &= \frac{2\pi}{\sqrt{a^2 - b^2}}
 \end{split}
@@ -185,42 +185,42 @@ $$
 
 计算下式需要手动建立回路：
 
-$$\int_0^{+\infty} \frac 1 {(1 + x^2)^{n + 1}} \mathrm dx$$
+$$\int_0^{+\infty} \frac 1 {(1 + x^2)^{n + 1}} \dd x$$
 
 令 $\gamma$ 是从 $R$ 顺时针转到 $-R$ 的路径，则：
 
-$$\int_{-R}^R f(z) \mathrm dz + \int_\gamma f(z)\mathrm dz = 2\pi\mathrm i \cdot \mathrm{Res}(f; \mathrm i) = \frac{(2n-1)!!}{(2n)!!} \pi$$
+$$\int_{-R}^R f(z) \dd z + \int_\gamma f(z) \dd z = 2\pi\ii \cdot \mathrm{Res}(f; \ii) = \frac{(2n-1)!!}{(2n)!!} \pi$$
 
-令 $R \to +\infty$ 有 $\int_\gamma f(z)\mathrm dz \to 0$，故结果为 $\pi (2n-1)!! / 2(2n)!!$.
+令 $R \to +\infty$ 有 $\int_\gamma f(z) \dd z \to 0$，故结果为 $\pi (2n-1)!! / 2(2n)!!$.
 
 ---
 
 对下式我们选取半环形回路得到 $\pi / 2$：
 
-$$\int_0^{+\infty} \frac{\sin x}{x} \mathrm{d}x = \lim_{R \to \infty} \operatorname{Im} \int_0^R \frac{e^{\mathrm ix}} x \mathrm{d}x$$
+$$\int_0^{+\infty} \frac{\sin x}{x} \dd x = \lim_{R \to \infty} \operatorname{Im} \int_0^R \frac{\ee^{\ii x}} x \dd x$$
 
 ![Residue Half Ring](/images/complex/res_half_ring.svg)
 
 对下式（$0 < p < 1$），因为 $z^{p-1} = \mathrm{exp}((p-1) \log z)$ 是多值的，我们取去掉 $\R_{\geq 0}$ 解析的单值分支，规定 $0 < \arg z < 2\pi$，然后选取经典的“钥匙孔”回路得到 $\pi / \sin(p\pi)$：
 
-$$\int_0^{+\infty} \frac{x^{p - 1}}{1 + x} \mathrm{d}x$$
+$$\int_0^{+\infty} \frac{x^{p - 1}}{1 + x} \dd x$$
 
 ![Residue Key Hole](/images/complex/res_keyhole.svg)
 
 或者，代换 $t = x^p$ 将它转成下式，然后取扇形的回路：
 
-$$\frac 1 p \int_0^{+\infty} \frac 1 {1 + t^{1/p}} \mathrm{d}t$$
+$$\frac 1 p \int_0^{+\infty} \frac 1 {1 + t^{1/p}} \dd t$$
 
 ## 辐角原理
 {% <theorem title="辐角原理"> %}
 $f$ 在区域 $D$ 内亚纯，其内 $\Gamma = \partial \Omega$ 是可求长简单闭曲线，且 $f$ 在 $\Gamma$ 上没有零点和极点，则以下积分等于 $f$ 在 $\Gamma$ 内的零点个数减去极点个数（计重数）。
 
-$$\frac 1 {2\pi\mathrm i} \int_\Gamma \frac{f'(z)}{f(z)} \mathrm dz$$
+$$\frac 1 {2\pi\ii} \int_\Gamma \frac{f'(z)}{f(z)} \dd z$$
 {% </theorem> %}
 
 由 $f$ 在 $\Gamma$ 上没有零点和极点，在 $\Omega$ 内只有有限个零点和极点，设零点 $z_1, \dots, z_n$，极点 $w_1, \dots, w_k$，取充分小的邻域使得两两不交即可。
 
-想象沿着 $\Gamma$ 定义“$\log f(z)$”，则定理说的是，绕一圈后值增加 $2\pi\mathrm ik$，即虚部增加了辐角的改变量 $\Delta_\gamma \operatorname{Arg} w$（可以采用黎曼面的观点）。
+想象沿着 $\Gamma$ 定义“$\log f(z)$”，则定理说的是，绕一圈后值增加 $2\pi\ii k$，即虚部增加了辐角的改变量 $\Delta_\gamma \operatorname{Arg} w$（可以采用黎曼面的观点）。
 
 {% <theorem title="Rouché 定理"> %}
 $f$ 与 $g$ 在区域 $D$ 内解析，其内 $\Gamma = \partial \Omega$ 是可求长简单闭曲线，且在 $\Gamma$ 上 $|g(z)| < |f(z)|$，则 $f$ 与 $f + g$ 在 $\Gamma$ 内的零点个数（记重数）相同。
@@ -228,7 +228,7 @@ $f$ 与 $g$ 在区域 $D$ 内解析，其内 $\Gamma = \partial \Omega$ 是可�
 
 因为 $h = f + g$ 的零点个数减去 $f$ 的零点个数为：
 
-$$\frac 1 {2\pi\mathrm i} \int_\Gamma \left[\frac{h'(z)}{h(z)} - \frac{f'(z)}{f(z)}\right] \mathrm dz = \frac 1 {2\pi\mathrm i} \int_\Gamma \frac{(h/f)'(z)}{(h/f)(z)} \mathrm dz = \frac 1 {2\pi} \Delta_\Gamma \operatorname{Arg} \frac h f = 0$$
+$$\frac 1 {2\pi\ii} \int_\Gamma \left[\frac{h'(z)}{h(z)} - \frac{f'(z)}{f(z)}\right] \dd z = \frac 1 {2\pi\ii} \int_\Gamma \frac{(h/f)'(z)}{(h/f)(z)} \dd z = \frac 1 {2\pi} \Delta_\Gamma \operatorname{Arg} \frac h f = 0$$
 
 这里用到的是 $h/f = 1 + g/f$，值域 $\subset \Complex \setminus (-\infty, 0]$，可以取 $\log$ 的一支为原函数。
 

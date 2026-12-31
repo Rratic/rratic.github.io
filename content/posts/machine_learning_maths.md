@@ -31,27 +31,27 @@ $$
 
 ---
 
-经常需要对矩阵乘法组成的式子求梯度。只考虑实矩阵与 $\beta \in \R^{d \times 1}$，$f(\beta) \in \R^{n \times m}$，这里采取分母布局，**约定** $\nabla_\beta f$ 是 $d \times (nm)$ 维的，满足 $\mathrm d(\mathrm{vec}(f)) = (\nabla_\beta A)^\top \mathrm d\beta$，其中 $\mathrm{vec}$ 是指将 $n \times m$ 维摊平成 $nm \times 1$ 维。
+经常需要对矩阵乘法组成的式子求梯度。只考虑实矩阵与 $\beta \in \R^{d \times 1}$，$f(\beta) \in \R^{n \times m}$，这里采取分母布局，**约定** $\grad_\beta f$ 是 $d \times (nm)$ 维的，满足 $\dd(\mathrm{vec}(f)) = (\grad_\beta A)^\top \dd \beta$，其中 $\mathrm{vec}$ 是指将 $n \times m$ 维摊平成 $nm \times 1$ 维。
 
-通常使用微分来计算较为清晰。考虑 $\lVert\beta\rVert^2$，有：
+通常使用微分来计算较为清晰。考虑 $\norm{\beta}^2$，有：
 
 $$
-\begin{split} \mathrm d\lVert\beta\rVert^2
-&= \mathrm d\beta^\top \beta \\\\
-&= (\mathrm d\beta^\top) \beta + \beta^\top (\mathrm d\beta) \\\\
-&= (\mathrm d\beta)^\top \beta + \beta^\top (\mathrm d\beta) \\\\
-&= (\beta^\top (\mathrm d\beta))^\top + \beta^\top (\mathrm d\beta) \\\\
-&= 2\beta^\top (\mathrm d\beta)
+\begin{split} \dd \norm{\beta}^2
+&= \dd \beta^\top \beta \\\\
+&= (\dd \beta^\top) \beta + \beta^\top (\dd \beta) \\\\
+&= (\dd \beta)^\top \beta + \beta^\top (\dd \beta) \\\\
+&= (\beta^\top (\dd \beta))^\top + \beta^\top (\dd \beta) \\\\
+&= 2\beta^\top (\dd \beta)
 \end{split}
 $$
 
-故有 $\nabla_\beta \lVert\beta\rVert^2 = 2\beta$ 成立。如果直接计算，我们总结：对于常值 $X \in \R^{n \times d}$，有 $\nabla_\beta (X\beta) = X^\top$；对于 $X \in \R^{n \times m}$ 有 $(\nabla _\beta (X^\top)) _{k, i, j} = (\nabla _\beta X) _{k, j, i}$；对 $X \in \R^{n \times m}, Y \in \R^{m \times p}$ 有：
+故有 $\grad_\beta \norm{\beta}^2 = 2\beta$ 成立。如果直接计算，我们总结：对于常值 $X \in \R^{n \times d}$，有 $\grad_\beta (X\beta) = X^\top$；对于 $X \in \R^{n \times m}$ 有 $(\grad _\beta (X^\top)) _{k, i, j} = (\grad _\beta X) _{k, j, i}$；对 $X \in \R^{n \times m}, Y \in \R^{m \times p}$ 有：
 
-$$\nabla_\beta (XY) = (\nabla_\beta X)(Y \otimes I_n) + (\nabla_\beta Y)(I_p \otimes X^\top)$$
+$$\grad_\beta (XY) = (\grad_\beta X)(Y \otimes I_n) + (\grad_\beta Y)(I_p \otimes X^\top)$$
 
 对 $X \in \R^{n \times m}$，函数 $f$ 逐点作用，有：
 
-$$\nabla_\beta f(X) = (\nabla_\beta X) \cdot \mathrm{diag}(\mathrm{vec}(f'(X)))$$
+$$\grad_\beta f(X) = (\grad_\beta X) \cdot \mathrm{diag}(\mathrm{vec}(f'(X)))$$
 
 ---
 
@@ -71,14 +71,14 @@ $$
 对于 $A$ 行满秩（必有 $m \leq n$），$AA^\dagger$ 有逆，$A^\dagger (AA^\dagger)^{-1}$ 即是一个 Moore–Penrose 广义逆。
 
 {% <theorem> %}
-对于行满秩的 $X \in \R^{n \times d}$，$\min_{\beta} \lVert\beta\rVert_2 \text{ s.t. } X\beta = y$ 的解是 $X^+ y$.
+对于行满秩的 $X \in \R^{n \times d}$，$\min_{\beta} \norm{\beta}_2 \text{ s.t. } X\beta = y$ 的解是 $X^+ y$.
 {% </theorem> %}
 
 用 Lagrange 乘子法，考虑的是：
 
 $$L(\beta, \lambda) = \frac 1 2 \beta^\top \beta - \lambda^\top (X\beta - y)$$
 
-$\nabla_\beta L = 0$ 给出 $\beta = X^\top \lambda$，代入得 $XX^\top \lambda = y$，从而 $\lambda = (XX^\top)^{-1} y$，即 $\beta = X^+ y$.
+$\grad_\beta L = 0$ 给出 $\beta = X^\top \lambda$，代入得 $XX^\top \lambda = y$，从而 $\lambda = (XX^\top)^{-1} y$，即 $\beta = X^+ y$.
 
 ---
 
@@ -93,15 +93,15 @@ $\nabla_\beta L = 0$ 给出 $\beta = X^\top \lambda$，代入得 $XX^\top \lambd
 {% <theorem title="下降引理"> %}
 对于 $L$-光滑函数 $f$ 有：
 
-$$f(y) \leq f(x) + \braket{\nabla f(x), y - x} + \frac L 2 \lVert y - x \rVert^2$$
+$$f(y) \leq f(x) + \braket{\grad f(x), y - x} + \frac L 2 \norm{y - x}^2$$
 {% </theorem> %}
 
 $$
 \begin{split} f(y) - f(x)
-&= \int_0^1 \braket{\nabla f(x + t(y - x)), y - x} \mathrm dt \\\\
-&= \int_0^1 \braket{\nabla f(x), y - x} \mathrm dt + \int_0^1 \braket{\nabla f(x + t(y - x)) - \nabla f(x), y - x} \\\\
-&\leq \braket{\nabla f(x), y - x} + \frac L 2 \lVert y - x \rVert^2
+&= \int_0^1 \braket{\grad f(x + t(y - x)), y - x} \dd t \\\\
+&= \int_0^1 \braket{\grad f(x), y - x} \dd t + \int_0^1 \braket{\grad f(x + t(y - x)) - \grad f(x), y - x} \\\\
+&\leq \braket{\grad f(x), y - x} + \frac L 2 \norm{y - x}^2
 \end{split}
 $$
 
-分析梯度下降的收敛性时常用 Telescoping Sum，其实就是裂项法。对于随机梯度下降，可以先推导成 $\mathbb E[f(x_{t+1}) | x_t] = C \cdot f(x_t) + \cdots$ 再两边取期望。
+分析梯度下降的收敛性时常用 Telescoping Sum，其实就是裂项法。对于随机梯度下降，可以先推导成 $\Exp[f(x_{t+1}) | x_t] = C \cdot f(x_t) + \cdots$ 再两边取期望。

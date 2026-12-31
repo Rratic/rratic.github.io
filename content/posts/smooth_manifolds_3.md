@@ -65,15 +65,15 @@ $$\mathrm{Vol}(F(C_k \cap E)) \leq A'' K^{m - n - nk}$$
 ### 定义
 考虑光滑流形 $M, N$ 及光滑映射 $f: M \to N$，其微分：
 
-$$\mathrm df| _p: T _p M \to T _{f(p)} N$$
+$$\dd f| _p: T _p M \to T _{f(p)} N$$
 
 {% <definition title="浸入（immersion）"> %}
-称 $f$ 是浸入，如果对每个 $p$，有 $\mathrm df|_p$ 是单射。
+称 $f$ 是浸入，如果对每个 $p$，有 $\dd f|_p$ 是单射。
 {% </definition> %}
 
 这等价于说：
 
-$$\operatorname{rank} J(\mathrm df|_p) = \dim M$$
+$$\rank J(\dd f|_p) = \dim M$$
 
 {% <definition title="嵌入（embedding）"> %}
 称 $f$ 是嵌入，如果它是浸入，且 $M \to f(M)$ 是同胚（后者取子空间拓扑）。
@@ -82,7 +82,7 @@ $$\operatorname{rank} J(\mathrm df|_p) = \dim M$$
 所谓正则嵌入（regular/proper embedding）是指对每个 $N$ 的紧集 $K$，其原像 $f^{-1}(K)$ 在 $M$ 中是紧的。注意有紧流形 $M$ 到 Hausdorff 的 $N$ 的单射浸入一定是嵌入，嵌入一定是正则嵌入。如果单射浸入是正则（proper）的，则它是嵌入。
 
 {% <definition title="浸没（submersion）"> %}
-称 $f$ 是浸没，如果 $f$ 在每一点都是正则点（不是临界点），也即 $\mathrm df|_p$ 处处满射。
+称 $f$ 是浸没，如果 $f$ 在每一点都是正则点（不是临界点），也即 $\dd f|_p$ 处处满射。
 {% </definition> %}
 
 ### Whitney 定理
@@ -171,7 +171,7 @@ $n$ 维光滑流形可以浸入 $\R^{2n}$.
 
 取光滑函数 $F_0$ 与 $F$ 在 $A$ 上一致。有如下含 $A$ 的开集：
 
-$$U_0 = \set{y \in M | |F_0(M) - F(y)| < \delta(y)}$$
+$$U_0 = \set{y \in M | \abs{F_0(M) - F(y)} < \delta(y)}$$
 
 对 $x \in M \setminus A$，取充分小的邻域 $U_x$ 使得其中的 $\delta(y) > \delta(x) / 2$，$|F(y) - F(x)| < \delta(x) / 2$. 所有这样的 $U_x$ 构成一族开覆盖，有可数子覆盖。
 
@@ -196,7 +196,7 @@ $NM$ 是嵌入 $T\R^n \approx \R^n \times \R^n$ 的 $n$ 维流形。
 
 我们定义 $E: NM \to \R^n$ 是 $E(x, v) = x + v$，称 $M$ 的**管状邻域**是 $M$ 在 $\R^n$ 的某个邻域，且是某个形如下式的开子集 $V \subseteq NM$ 在 $E$ 下的像，且是微分同胚：
 
-$$V = \set{(x, v) \in NM | |v| < \delta(x)}$$
+$$V = \set{(x, v) \in NM | \abs{v} < \delta(x)}$$
 
 {% <theorem title="管状邻域定理"> %}
 所有嵌入子流形都有管状邻域。
@@ -225,7 +225,7 @@ $$H(p, t) = r((1-t)F(p) + t\tilde F(p))$$
 ## 横截性
 对两个嵌入 $M$ 的流形 $S, S'$，称它们横截相交，如果对所有 $p \in S \cap S'$，都有 $T_pS$ 与 $T_pS'$ 共同张成 $T_pM$.
 
-考虑更一般的定义。设 $F: N \to M$ 光滑，$S \subseteq M$ 嵌入，称 $F$ **横截**于 $S$ $F\pitchfork S$，如果对任意 $x \in F^{-1}(S)$，有 $T_{F(x)} S$ 与 $\mathrm dF_x (T_x N)$ 共同张成 $T_{F(x)} M$.
+考虑更一般的定义。设 $F: N \to M$ 光滑，$S \subseteq M$ 嵌入，称 $F$ **横截**于 $S$ $F\pitchfork S$，如果对任意 $x \in F^{-1}(S)$，有 $T_{F(x)} S$ 与 $\dd F_x (T_x N)$ 共同张成 $T_{F(x)} M$.
 
 {% <theorem title="横截原像定理"> %}
 对 $S \subseteq M$ 嵌入，光滑流形 $N$：
@@ -237,9 +237,9 @@ $$H(p, t) = r((1-t)F(p) + t\tilde F(p))$$
 
 $$(\varphi \circ F|_{F^{-1}(U)})(F^{-1}(S) \cap F^{-1}(U)) = 0$$
 
-有 $0$ 是正则值，故对 $p \in (\varphi \circ F)^{-1}(0)$，有 $\mathrm d\varphi_{F(p)}$ 是满的。
+有 $0$ 是正则值，故对 $p \in (\varphi \circ F)^{-1}(0)$，有 $\dd \varphi_{F(p)}$ 是满的。
 
-由横截性，$y \in T_{F(p)} M$ 可以写成某个 $y_0 \in T_{F(p)} S$ 与 $\mathrm dF_p(v)$ 的和，故有 $\mathrm d(\varphi \circ F) _p(v) = \mathrm d\varphi _{F(p)}(y)$，也满。
+由横截性，$y \in T_{F(p)} M$ 可以写成某个 $y_0 \in T_{F(p)} S$ 与 $\dd F_p(v)$ 的和，故有 $\dd(\varphi \circ F) _p(v) = \dd \varphi _{F(p)}(y)$，也满。
 
 {% <theorem title="参数横截性定理"> %}
 对 $X \subseteq M$ 嵌入，光滑流形 $N$，光滑映射族 $\set{F_s: N \to M | s \in S}$（这里 $S$ 光滑流形，光滑定义为 $N \times S \to M$ 光滑），若 $F: N \times S \to M$ 与 $X$ 横截，则满足 $F_s$ 与 $X$ 横截的 $s \in S$ 是满测的。

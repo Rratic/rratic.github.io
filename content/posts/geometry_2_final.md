@@ -189,12 +189,12 @@ $$
 
 由于叶数局部常值且 $X$ 连通，叶数与 $x$ 的选取无关。
 
-典型的例子是 $S^1$ 的一个复叠空间是无限长弹簧，对应 $p: \mathbb{E}^1 \to S^1, x \mapsto e^{i\pi x}$. 基于此一个稍微不平凡的事实是：
+典型的例子是 $S^1$ 的一个复叠空间是无限长弹簧，对应 $p: \mathbb{E}^1 \to S^1, x \mapsto \ee^{\ii\pi x}$. 基于此一个稍微不平凡的事实是：
 
 $$
 \begin{aligned}
 p: \mathbb{E}^2 & \to \mathbb{E}^2 \setminus \mathbf{0} \cr
-    (x, y) & \mapsto (e^x \cos y, e^x \sin y)
+    (x, y) & \mapsto (\ee^x \cos y, \ee^x \sin y)
 \end{aligned}
 $$
 

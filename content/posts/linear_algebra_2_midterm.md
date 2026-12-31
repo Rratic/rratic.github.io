@@ -117,7 +117,7 @@ $$p_{T_{V/W_{k-1}}} \mid p_T$$
 $F$ 代数闭域，其上 $\mathcal{F} \subseteq L(V)$ 中的映射两两交换，则 $\mathcal{F}$ 可同时三角化。
 {% </theorem> %}
 
-只需证在该条件下存在公共特征向量。不妨设 $\mathcal{F}$ 有限（取 $\operatorname{span} \mathcal{F}$ 的基）对 $\mathcal{F}$ 归纳。
+只需证在该条件下存在公共特征向量。不妨设 $\mathcal{F}$ 有限（取 $\span \mathcal{F}$ 的基）对 $\mathcal{F}$ 归纳。
 
 设已对 $T_1 \cdots T_{k-1}$ 有 $T_i \alpha = c_i \alpha$. 即：
 
@@ -385,7 +385,7 @@ $T, U \in L(V)$ 不可逆，并且 $TU$ 可对角化，证明 $(UT)^2$ 可对角
 $$(xg)(UT) = UTg(UT) = Ug(TU)T = 0$$
 
 {% <question title="2017 P6"> %}
-设 $V$ 是 $n$ 维复线性空间，$T, U \in L(V)$ 满足 $\operatorname{rank}(TU - UT) = 1$. 证明存在 $V$ 的有序基 $\mathcal{B}$ 使得 $[T] _\mathcal{B}$ 和 $[U] _\mathcal{B}$ 同时为上三角矩阵。
+设 $V$ 是 $n$ 维复线性空间，$T, U \in L(V)$ 满足 $\rank(TU - UT) = 1$. 证明存在 $V$ 的有序基 $\mathcal{B}$ 使得 $[T] _\mathcal{B}$ 和 $[U] _\mathcal{B}$ 同时为上三角矩阵。
 {% </question> %}
 
 仿照同时三角化的证明。
@@ -464,7 +464,7 @@ $$A \sim \begin{pmatrix} \omega \cr & \omega^2 \end{pmatrix} \sim \begin{pmatrix
 
 (1) 不正确，这里问题出在 $\mathrm{SL}$ 上，我们让实矩阵 $Q$ 形如 $\operatorname{diag}(-1, 1)$ 给出 $A, B$ 关系，现在希望 $A$ 的中心化子行列式恒正，取 $\begin{pmatrix} 0 & 0 \cr 1 & 0 \end{pmatrix}$.
 
-(2) 不正确。考虑 $T = \operatorname{diag}(J_3(0), J_1(0)), W = \operatorname{span}\set{e_3, e_2 + e_4}$.
+(2) 不正确。考虑 $T = \operatorname{diag}(J_3(0), J_1(0)), W = \span \set{e_3, e_2 + e_4}$.
 
 {% <question title="2025 P3 (3)"> %}
 设 $n = 2025$, $A = J_n(1) \in \Complex^{n\times n}$. 设 $c$ 满足：存在 $\Complex^{n\times 1}$ 的“非 $L_A$ 不变”的 $L_{A^2+cA}$-不变子空间，求 $c$ 的所有可能值。
@@ -478,7 +478,7 @@ $$\alpha \in W \implies \alpha(x^2 + cx) = \alpha((x-1)^2+(c+2)(x-1)+(c+1)) \in 
 
 $c \neq -2$ 时可取 $g$ 使 $g(y^2 + (c+2)y) \equiv y \pmod{y^n}$. 与 $L_A$-不变矛盾。
 
-$c = -2$ 时，取 $W = \operatorname{span}\set{1, (x-1)^2, (x-1)^4, \dots}$ 即可。
+$c = -2$ 时，取 $W = \span \set{1, (x-1)^2, (x-1)^4, \dots}$ 即可。
 
 ### 今年题
 完全炸了。

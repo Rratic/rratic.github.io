@@ -43,7 +43,7 @@ $$
 \end{split}
 $$
 
-又如，考察 $\phi: \R[x] \to \Complex$ 是 $\phi(f) = f(\mathrm i)$，于是有 $\R[x] / (x^2 + 1) \cong \Complex$.
+又如，考察 $\phi: \R[x] \to \Complex$ 是 $\phi(f) = f(\ii)$，于是有 $\R[x] / (x^2 + 1) \cong \Complex$.
 {% </note> %}
 
 ## 进一步的定义
@@ -121,7 +121,7 @@ ED 说的就是，能够在上面进行辗转相除法。ED 的例子不多，�
 - 域，可以取 $\mathrm N(a) = 0$
 - 域的多项式环，可以取 $\mathrm N(f) = \deg f$
 - 整数环 $\Z$，可以取 $\mathrm N(x) = |x|$
-- 虚二次域只有：$\Z[\mathrm i], \Z[\sqrt{-2}], \Z[\frac{1 + \sqrt{-3}} 2], \Z[\frac{1 + \sqrt{-7}} 2], \Z[\frac{1 + \sqrt{-11}} 2]$
+- 虚二次域只有：$\Z[\ii], \Z[\sqrt{-2}], \Z[\frac{1 + \sqrt{-3}} 2], \Z[\frac{1 + \sqrt{-7}} 2], \Z[\frac{1 + \sqrt{-11}} 2]$
 - 某些实二次域，如 $\Z[\sqrt 2], \Z[\sqrt 3]$
 - 某些分圆整数环
 
@@ -153,11 +153,11 @@ PID 是 UFD.
 进一步地，对 PID 中非零元素 $a, b$，有 $(a, b) = (\gcd(a, b))$.
 
 {% <example title="在 Gauss 整数的应用"> %}
-由于 $\Z[\mathrm i]$ 是 ED，它是 UFD，我们来刻画它的不可约元。
+由于 $\Z[\ii]$ 是 ED，它是 UFD，我们来刻画它的不可约元。
 
 首先，如果 $\mathrm N(\pi)$ 是素数，则它是不可约元，因为若 $\pi = ab$，则其一的范数为 $1$，由之前结论是单位。又，对不可约元 $\pi$，有 $(\pi) \cap \Z$ 是 $\Z$ 的素理想，设为 $(p)$，有 $p = \pi a$，有 $\pi$ 的范数必为 $p$ 或 $p^2$.
 
-详细讨论两种情况，知在相伴意义下不可约元只有 $1 + \mathrm i$；模 4 余 3 的素数；范数为模 4 余 1 的素数的 $x \pm y\mathrm i$，其中 $x, y$ 非零。用到二平方和定理，可以由 $\Z_p^\times \cong \Z_{p-1}$ 证明。
+详细讨论两种情况，知在相伴意义下不可约元只有 $1 + \ii$；模 4 余 3 的素数；范数为模 4 余 1 的素数的 $x \pm y\ii$，其中 $x, y$ 非零。用到二平方和定理，可以由 $\Z_p^\times \cong \Z_{p-1}$ 证明。
 {% </example> %}
 
 ## 多项式可约性

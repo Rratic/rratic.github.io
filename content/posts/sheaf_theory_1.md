@@ -132,7 +132,7 @@ $$
 这里约定 $\check C^{-1} = 0$、$\delta^{-1} = 0$，从而 $\check H^0(\mathfrak U, \mathcal F) \cong \mathcal F(X)$.
 
 {% <example> %}
-取 $X = S^1$ 及常值层 $\underline{\Z}$，令 $q(t) = e^{2\pi\mathrm it}$，选取开覆盖 $\mathfrak U = \set{U_0, U_1}$，其中 $U_0 = S^1 \setminus \set{-1} = q((-1/2, 1/2))$，$U_1 = S^1 \setminus \set{1} = q((0, 1))$.
+取 $X = S^1$ 及常值层 $\underline{\Z}$，令 $q(t) = \ee^{2\pi\ii t}$，选取开覆盖 $\mathfrak U = \set{U_0, U_1}$，其中 $U_0 = S^1 \setminus \set{-1} = q((-1/2, 1/2))$，$U_1 = S^1 \setminus \set{1} = q((0, 1))$.
 
 容易给出 $\check C^0(\mathfrak U, \underline{\Z}) \cong \Z^2$ 及 $\check C^1(\mathfrak U, \underline{\Z}) \cong \Z^6$，其中 $\underline{\Z}(U _0 \cap U _1) \cong \Z^2$，仔细讨论得到：
 
