@@ -75,7 +75,7 @@ $$H_n(X) \cong \Z^{\beta_n} \oplus \bigoplus_i \Z/d_i\Z, \quad d_1 \mid d_2 \mid
 
 对一个取定的 $\varepsilon$，我们用该点集构建 Vietoris–Rips 复形，定义为：
 
-$$V_\varepsilon(P) = \set{\sigma \subseteq P | \Abs{u - v} \leq \varepsilon, \forall u, v \in \sigma}$$
+$$V_\varepsilon(P) = \set{\sigma \subseteq P | \norm{u - v} \leq \varepsilon, \forall u, v \in \sigma}$$
 
 另一种选择是 Čech 复形：
 

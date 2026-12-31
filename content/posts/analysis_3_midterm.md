@@ -104,7 +104,7 @@ $$\iint_A f = \lim_{\varepsilon \to 0^+} \iint_{A \setminus B_{\varepsilon}(p)} 
 
 对可求长参数曲线及有界实值函数，仿照 Riemann 和容易定义Ⅰ型曲线积分：
 
-$$\int_{\gamma} f(\mathbf x) \dd s \coloneqq \lim_{\Abs \Delta \to 0} \sum_{i=1}^n f(\gamma(\xi_i)) \Delta s_i$$
+$$\int_{\gamma} f(\mathbf x) \dd s \coloneqq \lim_{\norm \Delta \to 0} \sum_{i=1}^n f(\gamma(\xi_i)) \Delta s_i$$
 
 对可求长简单曲线 $\gamma$ 及 $f \in C(\gamma)$，该极限存在。
 
@@ -112,7 +112,7 @@ $$\int_{\gamma} f(\mathbf x) \dd s \coloneqq \lim_{\Abs \Delta \to 0} \sum_{i=1}
 
 对向量场 $\mathbf F$，定义Ⅱ型曲线积分是：
 
-$$\int_\gamma f_1 \dd x_1 + \cdots + f_n \dd x_n = \int_\gamma \mathbf F \cdot \dd \vec s \coloneqq \lim_{\Abs \Delta \to 0} \sum_{i=1}^n \mathbf F(\gamma(\xi_i)) \cdot [\gamma(t_i) - \gamma(t_{i-1})]$$
+$$\int_\gamma f_1 \dd x_1 + \cdots + f_n \dd x_n = \int_\gamma \mathbf F \cdot \dd \vec s \coloneqq \lim_{\norm \Delta \to 0} \sum_{i=1}^n \mathbf F(\gamma(\xi_i)) \cdot [\gamma(t_i) - \gamma(t_{i-1})]$$
 
 对于分段 $C^1$ 曲线，可以转化为 Riemann 积分：
 

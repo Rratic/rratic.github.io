@@ -44,18 +44,18 @@ $$\braket{\alpha, \beta} = [\beta] _\mathcal{B}^\ast A [\alpha] _\mathcal{B}$$
 ---
 
 对单线性映射 $T: V \to W$ 及 $W$ 上内积，有 $\braket{\alpha, \beta}_V = \braket{T\alpha, T\beta}_W$ 是 $V$ 
-上内积。对内积空间 $V$ 定义 $\alpha$ 的**长度**为 $\Abs \alpha \coloneqq \sqrt{\braket{\alpha, \alpha}}$.
+上内积。对内积空间 $V$ 定义 $\alpha$ 的**长度**为 $\norm \alpha \coloneqq \sqrt{\braket{\alpha, \alpha}}$.
 
 我们有极化恒等式：
-- $F = \R$ 时 $\braket{\alpha,\beta} = \frac 1 4 (\Abs{\alpha + \beta}^2 - \Abs{\alpha - \beta}^2)$
-- $F = \Complex$ 时 $\braket{\alpha,\beta} = \frac 1 4 \sum_{k=1}^4 \ii^k \Abs{\alpha + \ii^k \beta}^2$
+- $F = \R$ 时 $\braket{\alpha,\beta} = \frac 1 4 (\norm{\alpha + \beta}^2 - \norm{\alpha - \beta}^2)$
+- $F = \Complex$ 时 $\braket{\alpha,\beta} = \frac 1 4 \sum_{k=1}^4 \ii^k \norm{\alpha + \ii^k \beta}^2$
 
 ### 内积空间
-容易验证长度满足 Cauchy–Schwarz 不等式 $|\braket{\alpha, \beta}| \leq \Abs \alpha \Abs \beta$ 与三角不等式 $\Abs{\alpha + \beta} \leq \Abs \alpha + \Abs \beta$.
+容易验证长度满足 Cauchy–Schwarz 不等式 $|\braket{\alpha, \beta}| \leq \norm \alpha \norm \beta$ 与三角不等式 $\norm{\alpha + \beta} \leq \norm \alpha + \norm \beta$.
 
-若 $\braket{\alpha,\beta} = 0$ 则称 $\alpha, \beta$ **正交**，记作 $\alpha \perp \beta$. 一族向量若两两正交，称为正交集；若还有 $\Abs \alpha = 1$，称为标准正交集；若是基称为**标准正交基**。
+若 $\braket{\alpha,\beta} = 0$ 则称 $\alpha, \beta$ **正交**，记作 $\alpha \perp \beta$. 一族向量若两两正交，称为正交集；若还有 $\norm \alpha = 1$，称为标准正交集；若是基称为**标准正交基**。
 
-$F = \R$ 时，对非零 $\alpha,\beta$ 可定义角度 $\angle(\alpha,\beta) \coloneqq \arccos \frac{\braket{\alpha,\beta}}{\Abs \alpha \Abs \beta}$.
+$F = \R$ 时，对非零 $\alpha,\beta$ 可定义角度 $\angle(\alpha,\beta) \coloneqq \arccos \frac{\braket{\alpha,\beta}}{\norm \alpha \norm \beta}$.
 
 取标准正交基 $\set{\alpha_1, \dots, \alpha_n}$ 有：
 
@@ -71,12 +71,12 @@ $$\mathrm{span}\set{\beta_1, \dots, \beta_k} = \mathrm{span}\set{\alpha_1, \dots
 
 只需要依次取：
 
-$$\alpha_m = \beta_m - \sum_{j=1}^{m-1} \frac{\braket{\beta_m, \alpha_j}}{\Abs{\alpha_j}^2} \alpha_j$$
+$$\alpha_m = \beta_m - \sum_{j=1}^{m-1} \frac{\braket{\beta_m, \alpha_j}}{\norm{\alpha_j}^2} \alpha_j$$
 
 {% <theorem title="Bessel 不等式"> %}
 对正交集 $S = \set{\alpha_1, \dots, \alpha_n}$ 不含零向量及 $\beta \in V$ 有：
 
-$$\sum_{k=1}^n |\braket{\beta, \alpha_k}|^2 \leq \Abs \beta^2$$
+$$\sum_{k=1}^n |\braket{\beta, \alpha_k}|^2 \leq \norm \beta^2$$
 
 等号成立当且仅当 $\beta \in \operatorname{span} S$.
 {% </theorem> %}
@@ -282,18 +282,18 @@ $$\phi(T) = \sum_{i=1}^k \phi(c_i) P_i$$
 
 保持自伴/正规。
 
-对半正定 $T$ 令 $\phi(x) = \sqrt x$ 有 $\sqrt T$ 将满足 $(\sqrt T)^2 = T$. 用 $\braket{T\alpha, \alpha} = \Abs{\sqrt T \alpha}^2$ 有 $\braket{T\alpha, \alpha} = 0 \implies T\alpha = 0$.
+对半正定 $T$ 令 $\phi(x) = \sqrt x$ 有 $\sqrt T$ 将满足 $(\sqrt T)^2 = T$. 用 $\braket{T\alpha, \alpha} = \norm{\sqrt T \alpha}^2$ 有 $\braket{T\alpha, \alpha} = 0 \implies T\alpha = 0$.
 
 ---
 
 称 $\det \sqrt{T^\ast T}$ 为 $T$ 的**奇异值**。我们有：
 
 $$
-\Abs{\sqrt{T^\ast T} \alpha}^2 =
+\norm{\sqrt{T^\ast T} \alpha}^2 =
 \braket{\sqrt{T^\ast T} \alpha, \sqrt{T^\ast T} \alpha} =
 \braket{T^\ast T \alpha, \alpha} =
 \braket{T \alpha, T \alpha} =
-\Abs{T \alpha}^2
+\norm{T \alpha}^2
 $$
 
 特别地，这给出 $\ker \sqrt{T^\ast T} = \ker T$.
@@ -307,7 +307,7 @@ $$
 
 假设 $T$ 可逆，则 $N$ 可逆，对 $U = TN^{-1}$ 有：
 
-$$\Abs{U\alpha} = \Abs{T (N^{-1} \alpha)} = \Abs{N (N^{-1} \alpha)} = \Abs \alpha$$
+$$\norm{U\alpha} = \norm{T (N^{-1} \alpha)} = \norm{N (N^{-1} \alpha)} = \norm \alpha$$
 
 对一般情况，存在 $U_1: \im (N) \to \im (T)$，再任取 $U_2: \im (N)^\perp \to \im (T)^\perp$，令 $U = U_1 \oplus U_2$ 即可。
 
@@ -328,10 +328,10 @@ $$\Abs{U\alpha} = \Abs{T (N^{-1} \alpha)} = \Abs{N (N^{-1} \alpha)} = \Abs \alph
 {% <question title="2024 P3"> %}
 证明对 $A, B \in \R^{n \times n}$ 以下两个条件等价：
 1. 存在 $X, Y \in \R^{n \times n}$ 使得 $\begin{pmatrix} A & X \cr Y & B \end{pmatrix} \in \mathrm{O}(2n)$
-2. 对任意 $\alpha \in \R^{n \times 1}$ 有 $\Abs{A\alpha} \leq \Abs \alpha$，并且存在 $P, Q \in \mathrm{O}(n)$ 使得 $A = PBQ$
+2. 对任意 $\alpha \in \R^{n \times 1}$ 有 $\norm{A\alpha} \leq \norm \alpha$，并且存在 $P, Q \in \mathrm{O}(n)$ 使得 $A = PBQ$
 {% </question> %}
 
-对 (1) 推 (2)，对大矩阵用定义知 $A^\top A + Y^\top Y = YY^\top + BB^\top = I$. 故 $\Abs{A\alpha}^2 = \Abs \alpha^2 - \Abs{Y\alpha}^2 \leq \Abs{A\alpha}^2$.
+对 (1) 推 (2)，对大矩阵用定义知 $A^\top A + Y^\top Y = YY^\top + BB^\top = I$. 故 $\norm{A\alpha}^2 = \norm \alpha^2 - \norm{Y\alpha}^2 \leq \norm{A\alpha}^2$.
 
 又，考虑极分解，有：
 

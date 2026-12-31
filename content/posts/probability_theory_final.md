@@ -215,7 +215,7 @@ $$\lim_{T \to \infty} \frac 1 {2\pi} \int_{-T}^T \frac{e^{-\mathrm ita} - e^{-\m
 
 其推论是，若在 $\R$ 上 $f_X(t) \equiv f_Y(t)$，则 $X, Y$ 同分布。
 
-特征函数满足：$f(0) = 1$，$\Abs{f(t)} \leq 1$；一致连续；半正定。Bochner-Khinchin 定理指出 $f: \R \to \Complex$ 连续且满足前述性质（不要求一致连续）时，它是某个随机变量的特征函数。
+特征函数满足：$f(0) = 1$，$\norm{f(t)} \leq 1$；一致连续；半正定。Bochner-Khinchin 定理指出 $f: \R \to \Complex$ 连续且满足前述性质（不要求一致连续）时，它是某个随机变量的特征函数。
 
 对分布函数 $F_1, F_2, \cdots$，若存在分布函数 $F$，使得在每一点 $x \in C(F)$ 有 $\lim_{n \to \infty} F_n(x) = F(x)$，则称 $F_n$ **弱收敛**于 $F$，记作 $F_n \xrightarrow{w} F$；由此定义分布的弱收敛。我们有连续性定理：$F_n$ 弱收敛于 $F$ 当且仅当特征函数 $f_n$ 逐点收敛于 $f$.
 

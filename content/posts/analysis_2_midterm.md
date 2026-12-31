@@ -17,12 +17,12 @@ tags = ["分析学"]
 
 ## 定积分
 ### 概念与可积性
-约定 $[a, b]$ 的分割 $\Delta$ 是指一列点 $a = x_0 < x_1 < \cdots < x_n = b$，用符号 $\Delta x_i$ 表示 $x_i - x_{i-1}$，符号 $\Abs \Delta$ 表示所有 $\Delta x_i$ 的最大值。
+约定 $[a, b]$ 的分割 $\Delta$ 是指一列点 $a = x_0 < x_1 < \cdots < x_n = b$，用符号 $\Delta x_i$ 表示 $x_i - x_{i-1}$，符号 $\norm \Delta$ 表示所有 $\Delta x_i$ 的最大值。
 
 {% <definition title="定积分"> %}
 对任意分割和取点 $\xi_i \in [x_{i-1}, x_i]$ 极限存在时，定义：
 
-$$\int_a^b f(x) \dd x \coloneqq \lim_{\Abs \Delta \to 0} \sum_{i=1}^n f(\xi_i) \Delta x_i$$
+$$\int_a^b f(x) \dd x \coloneqq \lim_{\norm \Delta \to 0} \sum_{i=1}^n f(\xi_i) \Delta x_i$$
 {% </definition> %}
 
 此时称 $f$ 在 $[a, b]$ 上 Riemann 可积 $f \in \mathcal R[a, b]$.
@@ -38,7 +38,7 @@ $$\int_a^b f(x) \dd x = F(x) \Big |_a^b$$
 {% <theorem title="可积的条件"> %}
 令 $\omega_i$ 是 $f(x)$ 在 $[x_{i-1}, x_i]$ 的上确界减去下确界，则有 $f \in \mathcal R[a, b]$ 当且仅当：
 
-$$\lim_{\Abs \Delta \to 0} \sum_{i=1}^n \omega_i \Delta x_i < \varepsilon$$
+$$\lim_{\norm \Delta \to 0} \sum_{i=1}^n \omega_i \Delta x_i < \varepsilon$$
 {% </theorem> %}
 
 通过关于分割的加细的分析。关于 Darboux 上下和，上下积分的内容省略。

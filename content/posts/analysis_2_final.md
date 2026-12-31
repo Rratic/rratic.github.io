@@ -338,7 +338,7 @@ $$
 前两项使用微分中值定理及偏导连续性处理，最后一项使用定义即可。
 
 {% <definition title="方向导数"> %}
-对 $\Abs l = 1$，定义 $f$ 沿着 $l$ 方向的导数是：
+对 $\norm l = 1$，定义 $f$ 沿着 $l$ 方向的导数是：
 
 $$\frac{\partial f(x_0, y_0)}{\partial l} \coloneqq \lim_{\rho \to 0^+} \frac{f(p_0 + \rho l) - f(p_0)}{\rho}$$
 {% </definition> %}
@@ -387,7 +387,7 @@ $$f_{xy}(x_0, y_0) = f_{yx}(x_0, y_0)$$
 {% </theorem> %}
 
 {% <definition title="Fréchet 导数"> %}
-若存在线性映射 $A$，使得 $\Abs h \to 0$ 时 $f(x_0 + h) - f(x_0) = Ah + r(h)$，其中 $\Abs{r(h)} = o(\Abs h)$ 成立，则称 $A$ 为 $f$ 在 $x_0$ 处的 Fréchet 导数。
+若存在线性映射 $A$，使得 $\norm h \to 0$ 时 $f(x_0 + h) - f(x_0) = Ah + r(h)$，其中 $\norm{r(h)} = o(\norm h)$ 成立，则称 $A$ 为 $f$ 在 $x_0$ 处的 Fréchet 导数。
 {% </definition> %}
 
 {% <definition title="Jacobi 矩阵"> %}
@@ -413,7 +413,7 @@ $$f(x) - f(y) = \nabla f(\lambda x + (1 - \lambda) y) \cdot (x - y)$$
 {% <theorem title="拟微分中值定理"> %}
 设 $D \subseteq \R^n$ 为凸域，函数 $f: D \to \R$ 在 $D$ 中处处可微，则任给 $x, y \in D$ 存在 $\xi \in D$ 使得：
 
-$$\Abs{f(x) - f(y)} \leq \Abs{Jf(\xi)} \cdot \Abs{x - y}$$
+$$\norm{f(x) - f(y)} \leq \norm{Jf(\xi)} \cdot \norm{x - y}$$
 {% </theorem> %}
 
 取一组基，使用 Cauchy-Schwarz 不等式。

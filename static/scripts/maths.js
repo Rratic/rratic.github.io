@@ -1,6 +1,6 @@
 const macros = {
     "\\abs": "\\left\\lvert #1 \\right\\rvert",
-    "\\Abs": "\\left\\lVert #1 \\right\\rVert",
+    "\\norm": "\\left\\lVert #1 \\right\\rVert",
     "\\Q": "\\mathbb{Q}", // 有理数域 Q
     "\\ee": "\\mathrm{e}", // 常数 e
     "\\ii": "\\mathrm{i}", // 虚数单位 i

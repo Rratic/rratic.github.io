@@ -20,22 +20,22 @@ tags = ["几何学"]
 
 我们定义长度：
 
-$$\mathrm{Length}_\gamma([a, b]) = \int_a^b \lVert \gamma'(t) \rVert \mathrm{d}t$$
+$$\mathrm{Length}_\gamma([a, b]) \coloneqq \int_a^b \norm{\gamma'(t)} \dd t$$
 
 弧长参数是指参数恒成立：
 
-$$\lVert \gamma'(t) \rVert = 1$$
+$$\norm{\gamma'(t)} = 1$$
 
 ### Frenet 标架
-在弧长参数下，由 $(\gamma'(s) \cdot \gamma'(s))' = 0$ 知 $\gamma'(s)$ 与 $\gamma''(s)$ 垂直。我们定义**切向** $\mathbf{t}(s) = \gamma'(s)$, **主法向** $\mathbf{n}(s) = \frac{\gamma''(s)}{\lVert \gamma''(s) \rVert}$, 次法向 $\mathbf{b}(s) = \mathbf{t}(s) \times \mathbf{n}(s)$.
+在弧长参数下，由 $(\gamma'(s) \cdot \gamma'(s))' = 0$ 知 $\gamma'(s)$ 与 $\gamma''(s)$ 垂直。我们定义**切向** $\mathbf{t}(s) = \gamma'(s)$, **主法向** $\mathbf{n}(s) = \gamma''(s) / \norm{\gamma''(s)}$, 次法向 $\mathbf{b}(s) = \mathbf{t}(s) \times \mathbf{n}(s)$.
 
 称 $(\gamma(s); \mathbf{t}(s), \mathbf{n}(s), \mathbf{b}(s))$ 是 $\gamma$ 的 Frenet 标架场，并称 $\mathbf{t}(s)$ 和 $\mathbf{n}(s)$ 张成**密切平面**，称 $\mathbf{b}(s)$ 和 $\mathbf{t}(s)$ 张成从切平面，称 $\mathbf{n}(s)$ 和 $\mathbf{b}(s)$ 张成法平面。
 
-定义衡量弯曲程度的**曲率**为弧长参数下 $\kappa = \lVert \gamma''(s) \rVert$, 在一般正则参数下即是：
+定义衡量弯曲程度的**曲率**为弧长参数下 $\kappa = \norm{\gamma''(s)}$, 在一般正则参数下即是：
 
-$$\frac{\lVert \gamma''(s) \times \gamma'(s) \rVert}{\lVert \gamma'(s) \rVert^3}$$
+$$\frac{\norm{\gamma''(s) \times \gamma'(s)}}{\norm{\gamma'(s)}^3}$$
 
-以 $\gamma(s) + \frac{1}{\kappa} \mathbf{n}(s)$ 为圆心，以 $\frac{1}{\kappa}$ 为半径的圆称为**曲率圆**，与曲线有二阶以上的接触。
+以 $\gamma(s) + \mathbf{n}(s) / \kappa$ 为圆心，以 $1 / \kappa$ 为半径的圆称为**曲率圆**，与曲线有二阶以上的接触。
 
 衡量偏出密切平面趋势的**挠率**为（注意实际上 $\dot{\mathbf{b}}$ 与 $\mathbf{n}$ 是共线的）：
 
@@ -45,12 +45,12 @@ $$\tau = -\mathbf{b}'(s) \cdot \mathbf{n}(s)$$
 
 它在一般正则参数下是：
 
-$$\frac{(\dot\gamma(s) \times \ddot\gamma(s)) \cdot \dddot\gamma(s)}{\lVert \dot\gamma(s) \times \ddot\gamma(s) \rVert^2}$$
+$$\frac{(\dot\gamma(s) \times \ddot\gamma(s)) \cdot \dddot\gamma(s)}{\norm{\dot\gamma(s) \times \ddot\gamma(s)}^2}$$
 
 一个有用的结论是：
 
 $$
-\frac{\mathrm{d}}{\mathrm{d}s} (\mathbf{t}, \mathbf{n}, \mathbf{b}) = (\mathbf{t}, \mathbf{n}, \mathbf{b})
+\frac{\dd}{\dd s} (\mathbf{t}, \mathbf{n}, \mathbf{b}) = (\mathbf{t}, \mathbf{n}, \mathbf{b})
 \begin{pmatrix}
 	0 & -\kappa & 0 \cr
 	\kappa & 0 & -\tau \cr
@@ -78,12 +78,12 @@ $$\varphi: U \to \mathbb{E}^3$$
 
 求面积即是：
 
-$$\iint_R \lVert \phi_s(u) \times \phi_t(u) \rVert \mathrm{d}s\mathrm{d}t$$
+$$\iint_R \norm{\phi_s(u) \times \phi_t(u)} \dd s \dd t$$
 
 ### 基本形式
-我们定义 $E(u) = \phi_s(u) \cdot \phi_s(u)$, $F(u) = \phi_s(u) \cdot \phi_t(u)$, $G(u) = \phi_t(u) \cdot \phi_t(u)$. 记**第一基本形式**：
+记 $E(u) = \phi_s(u) \cdot \phi_s(u)$，$F(u) = \phi_s(u) \cdot \phi_t(u)$，$G(u) = \phi_t(u) \cdot \phi_t(u)$，我们定义**第一基本形式**是：
 
-$$g = E\mathrm{d}s^2 + 2F\mathrm{d}s\mathrm{d}t + G\mathrm{d}t^2$$
+$$g = E \dd s^2 + 2F \dd s \dd t + G \dd t^2$$
 
 这是一个内禀量，给出了每一点处切空间上的内积，从而代表了曲面作为二维黎曼流形的全部度量信息。
 
@@ -93,7 +93,7 @@ $$g = E\mathrm{d}s^2 + 2F\mathrm{d}s\mathrm{d}t + G\mathrm{d}t^2$$
 
 我们记单位法向量：
 
-$$\mathbf{n} = \frac{\phi_s \times \phi_t}{\lVert \phi_s \times \phi_t \rVert}$$
+$$\mathbf{n} = \frac{\phi_s \times \phi_t}{\norm{\phi_s \times \phi_t}}$$
 
 定义：
 
@@ -107,7 +107,7 @@ $$
 
 及**第二基本形式**：
 
-$$h = L\mathrm{d}s^2 + 2M\mathrm{d}s\mathrm{d}t + N\mathrm{d}t^2$$
+$$h = L \dd s^2 + 2M \dd s \dd t + N \dd t^2$$
 
 这自然来自于 $\phi(s + \Delta s, t + \Delta t)$ 到 $\phi(s, t)$ 处切平面的有向距离。
 
@@ -116,11 +116,11 @@ $$h = L\mathrm{d}s^2 + 2M\mathrm{d}s\mathrm{d}t + N\mathrm{d}t^2$$
 ### 曲率
 我们令**平均曲率**：
 
-$$H = \frac{1}{2} \cdot \frac{LG-2MF+NE}{EG-F^2}$$
+$$H = \frac 1 2 \cdot \frac{LG - 2MF + NE}{EG - F^2}$$
 
 令 **Gauss 曲率**：
 
-$$K = \frac{LN-M^2}{EG-F^2}$$
+$$K = \frac{LN - M^2}{EG - F^2}$$
 
 称 $\lambda^2 - 2H\lambda + K = 0$ 的两根 $\kappa_1, \kappa_2$ 为主曲率。
 
@@ -136,7 +136,7 @@ $$\ddot\gamma = (\dot s^2 \phi_{ss} + 2\dot s \dot t \phi_{st} + \dot t^2 \phi_{
 对两式均进行两边同乘 $\mathbf{n}$, 即得 $\kappa_n = L\dot s^2 + 2M\dot s \dot t + N\dot t^2$.
 
 {% <note title="理解"> %}
-我们可以选取适当参数，使 $\phi$ 在该处的第一基本形式为 $\mathrm{d}s^2 + \mathrm{d}t^2$. 此时可推出 $\kappa_1, \kappa_2$ 是 $\kappa_n$ 的两个极值。对应线向就是主方向。
+我们可以选取适当参数，使 $\phi$ 在该处的第一基本形式为 $\dd s^2 + \dd t^2$，此时可推出 $\kappa_1, \kappa_2$ 是 $\kappa_n$ 的两个极值。对应线向就是主方向。
 {% </note> %}
 
 称包含曲面在该点的法线的平面为**法截面**，与曲面交线为**法截线**。
@@ -154,13 +154,13 @@ $$
 
 我们定义 Weingarten 映射 $W$ 从 $\mathbf{n}(u)^\perp$ 映到自身（更准确地说从 $T_uU$ 映到自身）：对 $\mathbf{v} \in \mathbf{n}(u)^\perp$ 任取弧长参数曲线 $\gamma(r) = \phi(u(r))$ 使得 $\dot\gamma(0) = \mathbf{v}$. 此时令：
 
-$$W(v) = -\frac{\mathrm{d}(\mathcal{G} \circ \gamma)}{\mathrm{d}r}\Big|_{r=0}$$
+$$W(v) = -\frac{\dd (\mathcal{G} \circ \gamma)}{\dd r}\Big|_{r=0}$$
 
-取基 $\phi_s, \phi_t$, 有 $W(\phi_s) = -\mathbf{n}_s, W(\phi_t) = -\mathbf{n}_t$. 在基上的矩阵为：
+取基 $\phi_s, \phi_t$，有 $W(\phi_s) = -\mathbf{n}_s$ 与 $W(\phi_t) = -\mathbf{n}_t$，在基上的矩阵为：
 
 $$\begin{pmatrix} E & F \cr F & G \end{pmatrix}^{-1} \begin{pmatrix} L & M \cr M & N \end{pmatrix}$$
 
-可见 $H = \frac{1}{2} \operatorname{tr} W, K = \det W$, 两个主曲率是其特征值，对应的特征线向为**主方向**。两个主方向是正交的。
+可见 $H = \operatorname{tr} W / 2$，$K = \det W$，两个主曲率是其特征值，对应的特征线向为**主方向**。两个主方向是正交的。
 
 称 $\kappa_1 = \kappa_2$ 的点为脐点，切向量处处为主方向的曲线为**曲率线**；法曲率处处为零的曲线称为渐近曲线；测地曲率处处为零的曲线称为测地线。
 
@@ -332,7 +332,7 @@ $$\gamma(s) = \gamma(0) + s\gamma'(0) + \frac{1}{2}s^2\gamma''(0) + o(s^2)$$
 
 由极大性知 $\gamma(0) \perp \gamma'(0)$, 由弧长参数的特性 $\gamma'(0) \perp \gamma''(0)$, 进而：
 
-$$\lVert \gamma(s) \rVert^2 = \lVert \gamma(0) \rVert^2 + s^2 + s^2 \gamma(0) \cdot \gamma''(0) + o(s^2)$$
+$$\norm{\gamma(s)}^2 = \norm{\gamma(0)}^2 + s^2 + s^2 \gamma(0) \cdot \gamma''(0) + o(s^2)$$
 
 从而：
 
@@ -340,7 +340,7 @@ $$1 + \gamma(0) \cdot \gamma''(0) + o(1) \leq 0$$
 
 从而：
 
-$$\lVert \gamma''(0) \rVert \geq 1$$
+$$\norm{\gamma''(0)} \geq 1$$
 
 {% <question title="2023 P6"> %}
 设 $\phi: \R^2 \to \mathbb{E}^3$ 是正则（浸入）参数曲面片，且假设 $\phi(s, t) = \phi(s+1, t) = \phi(s, t+1)$ 对所有 $(s, t) \in \R^2$ 成立。问：$\phi$ 的 Gauss 映射是否一定满射单位球面？加以论证。

@@ -181,10 +181,10 @@ $$\cosh c = \frac{\cos A \cos B + \cos C}{\sin A \sin B} \tag{3}$$
 {% </note> %}
 
 射影 Lorentz 模型包含 $(F, d_F)$，其中：
-- $F = \set{x \in \R^{1,2} | \Abs x^2 = 1, x_0 > 0}$
+- $F = \set{x \in \R^{1,2} | \norm x^2 = 1, x_0 > 0}$
 - $d_F(x, y) = \operatorname{arccosh} (x \odot y)$
 
-这里 $x \odot y = x_0y_0 - x_1y_1 - x_2y_2, \\|x\\|^2 = x \odot x$.
+这里 $x \odot y = x_0y_0 - x_1y_1 - x_2y_2, \norm x^2 = x \odot x$.
 
 这个模型对于推导三角学公式更自然。
 

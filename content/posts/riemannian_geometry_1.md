@@ -94,7 +94,7 @@ $$\tilde{\mathbf P} _t: T^\ast(M _{\gamma(0)}) \to T^\ast(M _{\gamma(t)})$$
 
 从而我们定义**协变导数**：
 
-$$\nabla_vK = \frac{\mathrm d}{\mathrm dt} [\tilde{\mathbf P} _t^{-1}(K(\gamma(t)))]| _{t=0}$$
+$$\nabla_vK = \frac{\dd}{\dd t} [\tilde{\mathbf P} _t^{-1}(K(\gamma(t)))]| _{t=0}$$
 
 它与 $\gamma$ 选取无关、会保持张量场类型、与[缩并](@/posts/general_relativity_1.md)交换，且是作用在张量场代数上的**导子**，即：
 
@@ -102,7 +102,7 @@ $$D_v(K_1 \otimes K_2) = D_v(K_1) \otimes K_2 + K_1 \otimes D_v(K_2)$$
 
 这可以通过取 $\gamma$ 的一组平行向量场的基（及其 $1$-形式对偶基）证明。
 
-我们可以直接看 $\nabla K$ 为 $(r, s+1)$-型张量，称为**协变微分**。对函数（即 $(0, 0)$-型张量）$f$ 即有 $\nabla f = \mathrm df$，对对称的联络我们称 $\nabla^2 f$ 是 $f$ 的 Hessian.
+我们可以直接看 $\nabla K$ 为 $(r, s+1)$-型张量，称为**协变微分**。对函数（即 $(0, 0)$-型张量）$f$ 即有 $\nabla f = \dd f$，对对称的联络我们称 $\nabla^2 f$ 是 $f$ 的 Hessian.
 
 通过用缩并定义迹，可以定义 **Laplace-Beltrami 算子/二阶微分算子**：
 
@@ -169,7 +169,7 @@ $$\mathrm{Ric}(X, Y) = \sum_{i=1}^n R(e_i, X, e_i, Y)$$
 
 $$\nabla_{\dot \gamma} \braket{\dot \gamma, \dot \gamma} = 2\braket{\nabla_{\dot \gamma} \dot \gamma, \dot \gamma} = 0$$
 
-也就是 $\lVert\dot \gamma\rVert$ 为常值。故弧长函数 $L$ 是线性的。
+也就是 $\norm{\dot \gamma}$ 为常值。故弧长函数 $L$ 是线性的。
 
 {% <theorem title="引理"> %}
 对 $p_0 \in M$，存在其一个邻域 $U$ 及 $\varepsilon > 0$，使得对任意 $p$ 及长度小于 $\varepsilon$ 的切向量 $v \in T_p M$，有唯一的测地线 $\gamma_v: (-2, 2) \to M$ 满足 $\gamma_v(0) = p, \dot \gamma_v(0) = v$.
@@ -229,13 +229,13 @@ $$W_t = \frac{\partial \alpha}{\partial u}(0, t)$$
 {% <definition title="临界道路"> %}
 称道路 $\omega$ 是 $F: \Omega \to \R$ 的临界道路，如果对所有变分 $\bar \alpha$，
 
-$$\left.\frac{\mathrm d(F(\bar \alpha(u)))}{\mathrm du}\right|_{u=0} = 0$$
+$$\left.\frac{\dd (F(\bar \alpha(u)))}{\dd u}\right|_{u=0} = 0$$
 {% </definition> %}
 
 ### 能量
 对 $\omega \in \Omega$ 我们定义其**能量**：
 
-$$E_a^b(\omega) = \int_a^b \lVert\dot \omega\rVert^2 \mathrm dt$$
+$$E_a^b(\omega) = \int_a^b \norm{\dot \omega}^2 \dd t$$
 
 由 Cauchy-Schwarz 易见：
 
@@ -246,7 +246,7 @@ $$(L_a^b)^2 \leq (b-a) E_a^b$$
 为了方便陈述接下来的定理，我们令 $W_t$ 是变分向量场，令 $V_t = \dot \omega$ 是速度，$A_t = \ddot \omega = \nabla_{\dot \omega} \dot \omega$ 是加速度，$\Delta_t V = V_{t+} - V_{t-}$ 是在坏点处的跳跃，则：
 
 {% <theorem title="第一变分公式"> %}
-$$\frac 1 2 \left.\frac{\mathrm dE(\bar \alpha(u))}{\mathrm du}\right|_{u=0} = - \sum_t \braket{W_t, \Delta_t V} - \int_0^1 \braket{W_t, A_t} \mathrm dt$$
+$$\frac 1 2 \left.\frac{\dd E(\bar \alpha(u))}{\dd u}\right|_{u=0} = - \sum_t \braket{W_t, \Delta_t V} - \int_0^1 \braket{W_t, A_t} \dd t$$
 {% </theorem> %}
 
 计算即可。
@@ -261,7 +261,7 @@ $$E_{\ast\ast}(W_1, W_2) = \left.\frac{\partial^2 E(\bar \alpha(u_1, u_2))}{\par
 以下定理说明它是良定、对称、双线性的：
 
 {% <theorem title="第二变分公式"> %}
-$$\frac 1 2 E_{\ast\ast}(W_1, W_2) = - \sum_t \braket{W_2(t), \Delta_t \dot W_1} - \int_0^1 \braket{W_2, \ddot W_1 + R(\dot \gamma, W_1) \dot \gamma} \mathrm dt$$
+$$\frac 1 2 E_{\ast\ast}(W_1, W_2) = - \sum_t \braket{W_2(t), \Delta_t \dot W_1} - \int_0^1 \braket{W_2, \ddot W_1 + R(\dot \gamma, W_1) \dot \gamma} \dd t$$
 {% </theorem> %}
 
 一个推论是，若 $\gamma$ 是 $p$ 到 $q$ 的最短测地线，则 $E_{\ast\ast}$ 是半正定的。
@@ -277,10 +277,10 @@ $$\ddot J + R(\dot \gamma, J) \dot \gamma = 0$$
 可以作分解 $J = J^\perp + (at + b) \dot \gamma$，其中 $\braket{J^\perp, \dot \gamma} = 0$.
 {% </theorem> %}
 
-$$\frac{\mathrm d^2}{\mathrm dt^2} \braket{J, \dot \gamma} = \frac{\mathrm d}{\mathrm dt} \braket{\dot J, \dot \gamma} = \braket{\ddot J, \dot \gamma} = \braket{- R_{\dot \gamma J} \dot \gamma, \dot \gamma} = 0$$
+$$\frac{\dd^2}{\dd t^2} \braket{J, \dot \gamma} = \frac{\dd}{\dd t} \braket{\dot J, \dot \gamma} = \braket{\ddot J, \dot \gamma} = \braket{- R_{\dot \gamma J} \dot \gamma, \dot \gamma} = 0$$
 
 {% <definition title="共轭"> %}
-称 $p = \gamma(a), q = \gamma(b)$ 沿着 $\gamma$ 共轭，如果存在沿着 $\gamma$ 的非零 Jacobi 场 $J$ 在 $t = a, b$ 处消没。$p$ 和 $q$ 作为共轭的重数（$q = \exp_p(v)$ 时的 $\dim \ker \mathrm d(\exp_p) _v$）等于所有这样的 Jacobi 场构成线性空间的维数。
+称 $p = \gamma(a), q = \gamma(b)$ 沿着 $\gamma$ 共轭，如果存在沿着 $\gamma$ 的非零 Jacobi 场 $J$ 在 $t = a, b$ 处消没。$p$ 和 $q$ 作为共轭的重数（$q = \exp_p(v)$ 时的 $\dim \ker \dd (\exp_p) _v$）等于所有这样的 Jacobi 场构成线性空间的维数。
 {% </definition> %}
 
 我们来考虑 Hessian 的零空间，即满足对任意 $W_2$ 有 $E_{\ast\ast}(W_1, W_2) = 0$ 的 $W_1$.
@@ -339,7 +339,7 @@ $$T_\gamma \Omega = T_\gamma \Omega(t_0, \dots, t_k) \oplus T'$$
 ### $\Omega^c$ 的有限维逼近
 现在为 $\Omega$ 赋予拓扑。对 Riemann 度规诱导的 $M$ 上的度量 $\rho$，设 $\omega, \omega'$ 的弧长 $s(t), s'(t)$ 我们定义：
 
-$$d(\omega, \omega') = \max_{0 \leq t \leq 1} \rho(\omega(t), \omega'(t)) + \sqrt{\int_0^1 (\dot s - \dot s')^2 \mathrm dt}$$
+$$d(\omega, \omega') = \max_{0 \leq t \leq 1} \rho(\omega(t), \omega'(t)) + \sqrt{\int_0^1 (\dot s - \dot s')^2 \dd t}$$
 
 这里加上第二项是为了使得能量函数在这个度量下连续。
 
@@ -368,7 +368,7 @@ $$d^\ast(\omega, \omega') = \max_t \rho(\omega(t), \omega'(t))$$
 
 另一方面我们前文研究的是 $p$ 到 $q$ 的分段光滑函数构成的空间 $\Omega$，度量：
 
-$$d(\omega, \omega') = d^\ast(\omega, \omega') + \sqrt{\int_0^1 (\dot s - \dot s')^2 \mathrm dt}$$
+$$d(\omega, \omega') = d^\ast(\omega, \omega') + \sqrt{\int_0^1 (\dot s - \dot s')^2 \dd t}$$
 
 由于 $d \geq d^\ast$，自然的映射 $i: \Omega \to \Omega^\ast$ 是连续的。
 
@@ -428,7 +428,7 @@ $$z = - \sqrt{1 - x^2 - y^2} + \operatorname{sech}^{-1} \sqrt{x^2 + y^2} \quad (
 
 $$\braket{\ddot J, J} = - \braket{R(V, J)V, J} \geq 0$$
 
-从而 $\mathrm d / \mathrm dt \braket{\dot J, J} \geq 0$，故如果在端点处消没，则 $J$ 会整个消没。
+从而 $\dd / \dd t \braket{\dot J, J} \geq 0$，故如果在端点处消没，则 $J$ 会整个消没。
 
 {% <theorem title="Cartan 的定理"> %}
 若 $M$ 单连通、完备、恒有非正截面曲率，则任两点间有唯一的测地线。更进一步 $M$ 与 $\R^n$ 微分同胚。
