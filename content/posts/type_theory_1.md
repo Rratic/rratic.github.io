@@ -123,11 +123,11 @@ $$
 
 现在我们可以定义多态的（polymorphic）函数。这是说先传入一个参数表示类型，然后作用于这个类型的元素。例如：
 
-$$\mathrm{id}: \prod_{(A: \mathcal{U})} A \to A$$
+$$\id: \prod_{(A: \mathcal{U})} A \to A$$
 
-$$\mathrm{id} :\equiv \lambda (A: \mathcal{U}).\ \lambda (x: A).\ x$$
+$$\id :\equiv \lambda (A: \mathcal{U}).\ \lambda (x: A).\ x$$
 
-定义也可简写为 $\mathrm{id}_A(x) :\equiv x$，由于可以阅读上下文推断类型，直接写为 $\mathrm{id}(x)$ 是无歧义的。
+定义也可简写为 $\id_A(x) :\equiv x$，由于可以阅读上下文推断类型，直接写为 $\id(x)$ 是无歧义的。
 
 一个更不那么平凡的例子是：
 
@@ -363,7 +363,7 @@ $$\left(\prod_{P: A \to \mathcal{U}_i} P(a) \to P(b)\right): \mathcal{U} _{i+1}$
 
 由于这个逻辑（构造主义逻辑）是与证明有关（proof-relevant）的（例如说，如果有一个 $A + B$ 的实例，那么我们知道它来自于 $A$ 还是 $B$）。按照定义可以验证 $\N \iff \mathbf{1}$ 是正确的。这只是告诉我们当看成纯命题时，它们表达的命题是相同（这里是“真”命题）。当 $A \iff B$ 时我们称它们**逻辑相等**。
 
-我们把“命题作为类型”反过来，任何类型可以看作命题，并以给出一个元素的方式证明。当我们给出一个元素时，称 $A$ 被居留；反之，给出 $\neg A$ 的一个元素时称 $A$ 不被居留。$\mathbf{0}$ 不被居留，因为 $\mathrm{id}_{\mathbf{0}}: \neg \mathbf{0}$. [^consistent]
+我们把“命题作为类型”反过来，任何类型可以看作命题，并以给出一个元素的方式证明。当我们给出一个元素时，称 $A$ 被居留；反之，给出 $\neg A$ 的一个元素时称 $A$ 不被居留。$\mathbf{0}$ 不被居留，因为 $\id_{\mathbf{0}}: \neg \mathbf{0}$. [^consistent]
 
 ## 相等类型
 ### refl
@@ -387,7 +387,7 @@ $$f: \prod_{(x, y: A)} \prod_{(p: x =_A y)} C(x) \to C(y)$$
 
 满足：
 
-$$f(x, x, \mathrm{refl}_x) :\equiv \mathrm{id} _{C(x)}$$
+$$f(x, x, \mathrm{refl}_x) :\equiv \id _{C(x)}$$
 
 ### 路径归纳 {#path-induction}
 相等类型的归纳原则被称为 J 原理或路径归纳（path induction）：

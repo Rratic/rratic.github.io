@@ -106,7 +106,7 @@ $$T^\ast M = \bigsqcup_{p\in M} T_p^\ast M$$
 
 我们说底空间 $B$ 上的**向量丛**[^fibre-bundle]是连续映射 $\pi: E \to B$，对任意 $b \in B$ 有邻域 $U$，自然数 $n$ 及称为**局部平凡化**的微分同胚 $h: U \times \R^n \to \pi^{-1}(U)$，使得 $h(b, \cdot)$ 是 $\R^n$ 与纤维 $\pi^{-1}(b)$ 作为向量空间的同构，且 $\pi \circ h = \operatorname{pr}_1$.
 
-在此基础上，一个 $s: B \to E$ 是**截面**，如果 $\pi \circ s = \mathrm{id}_B$. 我们用 $\Gamma(E)$ 表示所有光滑截面的集合。
+在此基础上，一个 $s: B \to E$ 是**截面**，如果 $\pi \circ s = \id_B$. 我们用 $\Gamma(E)$ 表示所有光滑截面的集合。
 
 因此我们说对光滑的 $F: M \to \R$，整个 $\dd F$ 实际上是余切丛的一个截面。一般的 $\dd F$ 则是向量丛 $\hom(TM, F^\ast TN)$ 的截面。
 
@@ -160,7 +160,7 @@ $$(\operatorname{Sym} \alpha)(v_1, \dots, v_k) = \frac{1}{k!}\sum_{\sigma\in S_k
 
 一个协变 $k$-张量 $\alpha$ 被称为是**交错/反对称**的，如果 $\alpha(\cdots v_i\cdots v_j \cdots) = -\alpha(\cdots v_j\cdots v_i \cdots)$，其全体称为 $\Lambda^k(V^\ast)$；我们有一个投射 $\mathrm{Alt}: T^k(V^\ast) \to \Lambda^k(V^\ast)$，它是：
 
-$$(\operatorname{Alt} \alpha)(v_1, \dots, v_k) = \frac{1}{k!}\sum_{\sigma\in S_k} (\operatorname{sgn} \sigma) \alpha(v_{\sigma(1)}, \dots, v_{\sigma(k)})$$
+$$(\operatorname{Alt} \alpha)(v_1, \dots, v_k) = \frac{1}{k!}\sum_{\sigma\in S_k} (\sgn \sigma) \alpha(v_{\sigma(1)}, \dots, v_{\sigma(k)})$$
 
 实际上我们可以找到 $\Lambda^k(V^\ast)$ 的一组基。对 $I = (i_1, \dots, i_k)$，我们定义 $\varepsilon^I$ 是指：
 

@@ -172,8 +172,8 @@ $$f = c_0 + \sum_{j=1}^n (c_j - c_0) (x_j^2 + y_j^2)$$
 
 $$
 \begin{aligned}
-f: G_k(\R^n) & \to \R \cr
-    V & \mapsto \mathrm{tr}(AP_V)
+f: G_k(\R^n) & \longrightarrow \R \cr
+    V & \longmapsto \tr(AP_V)
 \end{aligned}
 $$
 

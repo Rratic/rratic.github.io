@@ -283,12 +283,12 @@ $$┌ \varphi ┐ \coloneqq \overline{\\# \varphi}$$
 
 对一个自由变元的公式 $\varphi$ 可以考虑其对角化句子 $\varphi(┌ \varphi ┐)$.
 
-定义关系 $\mathrm{diag}(m, n)$ 当且仅当 $n = \\# \varphi$ 时 $m = \\# (\varphi(┌ \varphi ┐))$.
+定义关系 $\diag(m, n)$ 当且仅当 $n = \\# \varphi$ 时 $m = \\# (\varphi(┌ \varphi ┐))$.
 
 {% <theorem title="事实"> %}
 存在 PA 中的公式 $\mathrm{Diag}(x, y)$ 使得对任意自然数 $m, n$ 有：
-- 若 $\mathrm{diag}(m, n)$ 成立，则 $\text{PA} \vdash \mathrm{Diag}(\bar{m}, \bar{n}) \wedge \exists! x \mathrm{Diag}(x, \bar{n})$
-- 若 $\mathrm{diag}(m, n)$ 不成立，则 $\text{PA} \vdash \neg \mathrm{Diag}(\bar{m}, \bar{n})$
+- 若 $\diag(m, n)$ 成立，则 $\text{PA} \vdash \mathrm{Diag}(\bar{m}, \bar{n}) \wedge \exists! x \mathrm{Diag}(x, \bar{n})$
+- 若 $\diag(m, n)$ 不成立，则 $\text{PA} \vdash \neg \mathrm{Diag}(\bar{m}, \bar{n})$
 {% </theorem> %}
 
 证明复杂略去。

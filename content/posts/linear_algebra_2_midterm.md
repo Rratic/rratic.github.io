@@ -29,7 +29,7 @@ $$
 ### 特征值
 对 $T \in L(V)$ 考察：
 
-$$V_c = \ker (c \cdot \mathrm{id}_V - T)$$
+$$V_c = \ker (c \cdot \id_V - T)$$
 
 它不是零空间时称 $c$ 是**特征值**，该空间是关于 $c$ 的**特征子空间**，其中非零向量是（关于 $c$ 的）**特征向量**。称 $T$ 的所有特征值构成集合 $\sigma(T)$ 为**谱集**。
 
@@ -445,12 +445,12 @@ $$\alpha_i \mapsto g_if_i^{-1}\alpha_i$$
 $$A \sim \begin{pmatrix} \omega \cr & \omega^2 \end{pmatrix} \sim \begin{pmatrix} -\frac{1}{2} & -\frac{\sqrt{3}}{2} \cr \frac{\sqrt{3}}{2} & -\frac{1}{2} \end{pmatrix}$$
 
 {% <question title="2024 P4 (2)"> %}
-是否存在 $A, B \in \Complex^{9\times 9}$, 使得 $AB$ 相似于 $\operatorname{diag}(J_3(0), J_3(0), J_3(0))$, 且 $BA$ 相似于 $\operatorname{diag}(J_4(0), J_4(0), J_1(0))$.
+是否存在 $A, B \in \Complex^{9\times 9}$, 使得 $AB$ 相似于 $\diag(J_3(0), J_3(0), J_3(0))$, 且 $BA$ 相似于 $\diag(J_4(0), J_4(0), J_1(0))$.
 {% </question> %}
 
 设 $C = \begin{pmatrix} 0 & A \cr B & 0 \end{pmatrix}$ 则 $C^2 = \begin{pmatrix} AB & 0 \cr 0 & BA \end{pmatrix}$.
 
-我们用到 $J_n(0)$ 的 Jordan 标准型是 $\operatorname{diag}(J_{[n_i/2]}(0), J_{[(n_i+1)/2]}(0))$.
+我们用到 $J_n(0)$ 的 Jordan 标准型是 $\diag(J_{[n_i/2]}(0), J_{[(n_i+1)/2]}(0))$.
 
 注：实际上存在很精细的结论：[非零特征值 Jordan 块对应相同，零特征值 Jordan 块可配对使阶数差 ≤ 1](https://zhuanlan.zhihu.com/p/707641120)
 
@@ -462,9 +462,9 @@ $$A \sim \begin{pmatrix} \omega \cr & \omega^2 \end{pmatrix} \sim \begin{pmatrix
 	- 对任意 $j$ 存在 $i$ 使得 $R\beta_j \subseteq R\alpha_i$
 {% </question> %}
 
-(1) 不正确，这里问题出在 $\mathrm{SL}$ 上，我们让实矩阵 $Q$ 形如 $\operatorname{diag}(-1, 1)$ 给出 $A, B$ 关系，现在希望 $A$ 的中心化子行列式恒正，取 $\begin{pmatrix} 0 & 0 \cr 1 & 0 \end{pmatrix}$.
+(1) 不正确，这里问题出在 $\mathrm{SL}$ 上，我们让实矩阵 $Q$ 形如 $\diag(-1, 1)$ 给出 $A, B$ 关系，现在希望 $A$ 的中心化子行列式恒正，取 $\begin{pmatrix} 0 & 0 \cr 1 & 0 \end{pmatrix}$.
 
-(2) 不正确。考虑 $T = \operatorname{diag}(J_3(0), J_1(0)), W = \span \set{e_3, e_2 + e_4}$.
+(2) 不正确。考虑 $T = \diag(J_3(0), J_1(0)), W = \span \set{e_3, e_2 + e_4}$.
 
 {% <question title="2025 P3 (3)"> %}
 设 $n = 2025$, $A = J_n(1) \in \Complex^{n\times n}$. 设 $c$ 满足：存在 $\Complex^{n\times 1}$ 的“非 $L_A$ 不变”的 $L_{A^2+cA}$-不变子空间，求 $c$ 的所有可能值。

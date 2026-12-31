@@ -22,7 +22,7 @@ $$\mathrm{Gal}(K/F) \coloneqq \mathrm{Aut}_F(K)$$
 {% </theorem> %}
 
 {% <example> %}
-$\\#\mathrm{Gal}(\Q(\sqrt 2, \sqrt 3) / \Q) = 4$，具体来说它是 $\set{\mathrm{id}, \sigma, \tau, \sigma\tau}$，其中 $\sigma(\sqrt 2) = -\sqrt 2$，$\tau(\sqrt 3) = -\sqrt 3$.
+$\\#\mathrm{Gal}(\Q(\sqrt 2, \sqrt 3) / \Q) = 4$，具体来说它是 $\set{\id, \sigma, \tau, \sigma\tau}$，其中 $\sigma(\sqrt 2) = -\sqrt 2$，$\tau(\sqrt 3) = -\sqrt 3$.
 {% </example> %}
 
 从此例子可以发现，若 $H$ 是以同构作用在 $K$ 上的群，则以下 $K^H$ 是子域：

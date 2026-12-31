@@ -102,7 +102,7 @@ $$
 
 对一个 $\Delta^n \times I$，令 $\Delta^n \times \set{0} = [v_0, \dots, v_n]$，$\Delta^n \times \set{1} = [w_0, \dots, w_n]$. 对 $F: f \simeq g$ 定义 prism operator $P: C_n(X) \to C_{n+1}(Y)$ 如下：
 
-$$P(\sigma) = \sum_i (-1)^i F((\sigma \times \mathrm{id})([v_0, \dots, v_i, w_i, \dots w_n]))$$
+$$P(\sigma) = \sum_i (-1)^i F((\sigma \times \id)([v_0, \dots, v_i, w_i, \dots w_n]))$$
 
 算得 $\partial P = g_\sharp - f_\sharp - P\partial$，满足此条件称 $P$ 为**链同伦**。从而 $\alpha \in \ker \partial_n \implies g_\sharp(\alpha) - f_\sharp(\alpha) \in \im \partial_{n+1}$，知结论成立。
 
@@ -210,12 +210,12 @@ $$
 $$
 \begin{CD}
 	\cdots @>>> \mathrm{LC} _1(Y) @>\partial>> \mathrm{LC} _0(Y) @>\partial>> \mathrm{LC} _{-1}(Y) @>>> 0 \cr
-	@. @VSVV @VS=\mathrm{id}VV @VS=\mathrm{id}VV @. \cr
+	@. @VSVV @VS=\idVV @VS=\idVV @. \cr
 	\cdots @>>> \mathrm{LC} _1(Y) @>\partial>> \mathrm{LC} _0(Y) @>\partial>> \mathrm{LC} _{-1}(Y) @>>> 0
 \end{CD}
 $$
 
-我们归纳定义 $T$ 使得 $\partial T + T\partial = \mathrm{id} - S$，即 $T$ 是 $\mathrm{id}$ 与 $S$ 的链同伦：
+我们归纳定义 $T$ 使得 $\partial T + T\partial = \id - S$，即 $T$ 是 $\id$ 与 $S$ 的链同伦：
 
 $$
 \begin{aligned}

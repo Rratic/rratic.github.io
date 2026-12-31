@@ -267,7 +267,7 @@ $$S(\rho) = \sum_{i=0}^{n-1} \gamma_i \log_2 \frac{1}{\gamma_i} \tag{3.2.4}$$
 
 实际上我们有：
 
-$$S(\rho) = \min_U H(\operatorname{diag} U\rho U^\dagger) \tag{3.2.5}$$
+$$S(\rho) = \min_U H(\diag U\rho U^\dagger) \tag{3.2.5}$$
 
 ---
 

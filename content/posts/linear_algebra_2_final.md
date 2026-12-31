@@ -29,7 +29,7 @@ $F$-线性空间 $V$ 上的内积是一个函数 $\braket{\cdot, \cdot}: V \time
 
 取定了内积的线性空间称为内积空间，有限维实内积空间称为 Euclid 空间，复内积空间也称酉空间。
 
-$F^{n \times 1}$ 上的**标准内积**是 $\braket{\alpha, \beta} = \sum_{i=1}^n x_i \bar{y_i} = \alpha^\top \bar\beta = \beta^\ast \alpha$。$F^{m \times n}$ 上标准内积是 $\braket{A, B} = \mathrm{tr}(B^\ast A)$.
+$F^{n \times 1}$ 上的**标准内积**是 $\braket{\alpha, \beta} = \sum_{i=1}^n x_i \bar{y_i} = \alpha^\top \bar\beta = \beta^\ast \alpha$。$F^{m \times n}$ 上标准内积是 $\braket{A, B} = \tr(B^\ast A)$.
 
 这里 $A^\ast$ 指转置共轭。若 $A^\ast = A$，称 $A$ **Hermite**（$F = \R$ 时称 $A$ **对称**）。在此基础上若还对非零列向量 $\alpha$ 有 $\alpha^\ast A \alpha > 0$，称 $A$ **正定**。易见 $Q \in \mathrm{GL}_n(F)$ 时 $Q^\ast Q$ 正定。
 
@@ -315,7 +315,7 @@ $$\norm{U\alpha} = \norm{T (N^{-1} \alpha)} = \norm{N (N^{-1} \alpha)} = \norm \
 设 $V$ 有限维复内积空间，$S, T \in L(V)$ 正规，证明 $ST$ 正规的充要条件是 $TS$ 正规。
 {% </question> %}
 
-考虑 $S = UN$，有 $U, N$ 可交换。验证 $T, N$ 可交换：令 $R = TS^\ast S - S^\ast ST$ 有 $\mathrm{tr}(R^\ast R) = 0$，从而 $R = 0$.
+考虑 $S = UN$，有 $U, N$ 可交换。验证 $T, N$ 可交换：令 $R = TS^\ast S - S^\ast ST$ 有 $\tr(R^\ast R) = 0$，从而 $R = 0$.
 
 故有 $U^{-1}STU = NTU = TUN = TS$.
 
@@ -368,7 +368,7 @@ $$
 {% <theorem title="定理"> %}
 设 $V$ 有限维实内积空间，$T \in L(V)$ 正规，则存在标准正交基使得：
 
-$$[T]_{\mathcal{B}} = \mathrm{diag}(a_1, \dots, a_l, r_1 Q _{\theta _1}, \dots, r_m Q _{\theta _m})$$
+$$[T]_{\mathcal{B}} = \diag(a_1, \dots, a_l, r_1 Q _{\theta _1}, \dots, r_m Q _{\theta _m})$$
 {% </theorem> %}
 
 法一：
@@ -435,7 +435,7 @@ $$L_f(\alpha)(\beta) = R_f(\beta)(\alpha) = f(\alpha, \beta)$$
 - 对 $\operatorname{char} F \neq 2$ 及 $f \in S^2(V)$，存在有序基使 $[f]_{\mathcal{B}}$ 对角
 - 对 $f \in \Lambda^2(V)$ 存在有序基使 $[f]_{\mathcal{B}}$ 形如
 
-$$\mathrm{diag}\left(\begin{pmatrix} 0 & 1 \cr -1 & 0 \end{pmatrix} \cdots \begin{pmatrix} 0 & 1 \cr -1 & 0 \end{pmatrix}, 0, \dots, 0 \right)$$
+$$\diag\left(\begin{pmatrix} 0 & 1 \cr -1 & 0 \end{pmatrix} \cdots \begin{pmatrix} 0 & 1 \cr -1 & 0 \end{pmatrix}, 0, \dots, 0 \right)$$
 {% </theorem> %}
 
 我们定义 $W^\perp = \set{\beta \in V | f(\alpha, \beta) = 0, \forall \alpha \in W}$，则若 $f|_W$ 非退化就有 $V = W \oplus W^\perp$. 讨论即可。
@@ -444,14 +444,14 @@ $$\mathrm{diag}\left(\begin{pmatrix} 0 & 1 \cr -1 & 0 \end{pmatrix} \cdots \begi
 
 {% <theorem title="合同标准形"> %}
 对 $f$ 对称：
-- 若 $F$ 代数闭且特征非 $2$，则存在有序基使 $[f]_{\mathcal{B}} = \mathrm{diag}(I_r, 0, \dots, 0)$
-- 若 $F = \R$，则存在有序基使 $[f] _{\mathcal{B}} = \mathrm{diag}(I _{r_1}, -I _{r_2}, 0, \dots, 0)$
+- 若 $F$ 代数闭且特征非 $2$，则存在有序基使 $[f]_{\mathcal{B}} = \diag(I_r, 0, \dots, 0)$
+- 若 $F = \R$，则存在有序基使 $[f] _{\mathcal{B}} = \diag(I _{r_1}, -I _{r_2}, 0, \dots, 0)$
 {% </theorem> %}
 
 第二种情况的 $r_1, r_2$ 被 $f$ 决定，$r_1$ 为使 $f|_{W \times W}$ 正定的最大子空间维数。两者称为**正惯性指数**、**负惯性指数**，数对 $(r_1, r_2)$ 称为 $f$ 的符号。定理称 Sylvester 惯性定理。
 
 {% <question title="2025 P3 (2)"> %}
-考虑实线性空间 $\R^{3 \times 3}$ 上的对称双线性函数 $f(A, B) = \mathrm{tr}(AB)$，求 $f$ 的正惯性指数。
+考虑实线性空间 $\R^{3 \times 3}$ 上的对称双线性函数 $f(A, B) = \tr(AB)$，求 $f$ 的正惯性指数。
 {% </question> %}
 
 取 $\R^{3 \times 3} = S \oplus A$，其中 $S$ 是那些对称矩阵，$A$ 是那些反对称矩阵。有 $S$ 使 $f|_{S \times S}$ 正定，维数最大，故正惯性指数 $6$.
@@ -482,7 +482,7 @@ $$G_A = \set{M \in \mathrm{GL}_n(F) | M^\top AM = A}$$
 
 对 $f$ 对称非退化，记不定正交群/伪正交群：
 
-$$\mathrm{O}(p, q) = G_{\mathrm{diag}(I_p, -I_q)}$$
+$$\mathrm{O}(p, q) = G_{\diag(I_p, -I_q)}$$
 
 特别地，$\mathrm{O}(3, 1)$ 是 Lorentz 群。
 

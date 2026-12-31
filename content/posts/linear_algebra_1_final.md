@@ -55,7 +55,7 @@ $$\dim W_i = \dim V - 1, \quad \bigcap_{i=1}^m W_i = \set{0}, \quad \alpha_i \no
 
 考虑转置 $T^t$，我们回忆它是 $T^t(g) = g \circ T$，则对 $T(\alpha_i + \beta) = \alpha_j + \gamma$ 有 $(T^tf_j - f_i)(\alpha_i + \beta) = 0$，故有 $T^tf_j = f_i$.
 
-现在我们知道 $T^t(E) = E$，故存在某个 $(T^t|_E)^k = \mathrm{id}$.
+现在我们知道 $T^t(E) = E$，故存在某个 $(T^t|_E)^k = \id$.
 
 {% <question title="2020 P4"> %}
 $A \in \Z^{n\times n}$ 满足 $\abs{\det A} = 2$，证存在 $Z \in \Z^{n\times 1}$，使得对任意 $Y \in \Z^{n\times 1}$ 存在 $X \in \Z^{n\times 1}$ 使得 $AX - Y$ 为 $\mathbf{0}$ 或 $Z$.
@@ -359,7 +359,7 @@ $$\mathrm{GL} _n = \bigsqcup _{\sigma \in S _n} \mathcal{B} W _\sigma \mathcal{B
 
 对反对称矩阵 $A \in F^{2r\times 2r}$，Pfaffian 值定义为：
 
-$$\sum_{\sigma\in\Omega} \operatorname{sgn}(\sigma) a_{\sigma(1)\sigma(2)}a_{\sigma(3)\sigma(4)} \cdots a_{\sigma(2r-1)\sigma(2r)}$$
+$$\sum_{\sigma\in\Omega} \sgn(\sigma) a_{\sigma(1)\sigma(2)}a_{\sigma(3)\sigma(4)} \cdots a_{\sigma(2r-1)\sigma(2r)}$$
 
 ---
 

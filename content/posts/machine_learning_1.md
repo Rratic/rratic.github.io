@@ -90,7 +90,7 @@ $$
 &= \frac 1 {N^2} \sum_{i \neq j} \Exp[(z_i - \mu)(z_j - \mu)] + \frac 1 {N^2} \sum \Exp[(z_i - \mu)^2] \cr
 &= \frac 1 {N^2} \sum_{i \neq j} \Exp[z_i - \mu] \Exp[z_j - \mu] + \frac 1 {N^2} \sum \Exp[(z_i - \mu)^2] \cr
 &= \frac 1 {N^2} \sum \Exp[(z_i - \mu)^2] \cr
-&= \frac {\mathrm{Var}(z)} N
+&= \frac {\Var(z)} N
 \end{split}
 $$
 
@@ -208,7 +208,7 @@ $$\Delta = \lambda (\Sigma + \lambda)^{-1} \beta^\ast - (\Sigma + \lambda)^{-1} 
 $$
 \begin{split} \Exp \norm{\Delta}^2
 &= \lambda^2 \beta^\ast (\Sigma + \lambda)^{-2} \beta^\ast + \frac 1 {n^2} \Exp[\varepsilon^\top X (\Sigma + \lambda)^{-2} X^\top \varepsilon] \cr
-&= \lambda^2 \beta^\ast (\Sigma + \lambda)^{-2} \beta^\ast + \frac{\sigma^2}{n} \mathrm{tr}[(\Sigma + \lambda)^{-2} \Sigma]
+&= \lambda^2 \beta^\ast (\Sigma + \lambda)^{-2} \beta^\ast + \frac{\sigma^2}{n} \tr[(\Sigma + \lambda)^{-2} \Sigma]
 \end{split}
 $$
 

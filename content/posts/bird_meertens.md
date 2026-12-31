@@ -39,7 +39,7 @@ $$(f\cdot) \cdot (g\cdot) = ((f\cdot g)\cdot)$$
 
 我们将用 $\oplus, \otimes, \odot$ 等表示二元运算，并且：
 - 允许 sectioned $(a\oplus)\ b = (\oplus b)\ a = a \oplus b$
-- 用 $\mathrm{id}_\oplus$ 表示双边的单位元
+- 用 $\id_\oplus$ 表示双边的单位元
 
 记常值函数 $K\ a\ b = a$，这和 [SKI 演算](@/posts/lambda_calculus.md#combinator)的约定相同。
 
@@ -73,9 +73,9 @@ $$\oplus \scanr_e [a_1, \dots, a_n] = [a_1 \oplus (\cdots (a_n \oplus e)), \dots
 
 现在我们将这个算法优化成线性的。首先，Horner’s Rule 是指在分配律 $(a \oplus b) \otimes c = (a \otimes c) \oplus (b \otimes c)$ 成立时有：
 
-$$\oplus/ \cdot \otimes/\ast \cdot \operatorname{tails} = \odot \foldl _{\ \mathrm{id} _\otimes}$$
+$$\oplus/ \cdot \otimes/\ast \cdot \operatorname{tails} = \odot \foldl _{\ \id _\otimes}$$
 
-其中 $a \odot b = (a \otimes b) \oplus \mathrm{id} _\otimes$.
+其中 $a \odot b = (a \otimes b) \oplus \id _\otimes$.
 
 现在就可以进行推导：
 
@@ -99,7 +99,7 @@ $$
 
 ### 性质
 {% <theorem title="Promotion Lemma"> %}
-$h$ 是 $(\alpha, \oplus, \mathrm{id} _\oplus)$ 到 $(\beta, \otimes, \mathrm{id} _\otimes)$ 的同态当且仅当：
+$h$ 是 $(\alpha, \oplus, \id _\oplus)$ 到 $(\beta, \otimes, \id _\otimes)$ 的同态当且仅当：
 
 $$h \cdot \oplus/ = \otimes/ \cdot h\ast$$
 {% </theorem> %}
@@ -143,7 +143,7 @@ $$h\ v = h\ x \wedge h\ w = h\ y \implies h\ (v \cat w) = h\ (x \cat y)$$
 
 现在就可以定义 filter 如下：
 
-$$p\triangleleft = \cat/ \cdot (p \to [\mathrm{id}]^o, []^o)\ast$$
+$$p\triangleleft = \cat/ \cdot (p \to [\id]^o, []^o)\ast$$
 
 ---
 
@@ -163,7 +163,7 @@ $$
 & \mathrm{lsp} \cr
 = & \uparrow _{\\#}/ \cdot (\mathrm{all}\ p)\triangleleft \cdot \operatorname{segs} \cr
 = & \uparrow _{\\#}/ \cdot (\uparrow _{\\#}/ \cdot (\mathrm{all}\ p)\triangleleft \cdot \operatorname{tails})\ast \cdot \operatorname{inits} \cr
-= & \uparrow _{\\#}/ \cdot (\uparrow _{\\#}/ \cdot (\cat/ \cdot (p \to [\mathrm{id}]^o, K\ \omega)\ast) \ast \cdot \operatorname{tails})\ast \cdot \operatorname{inits} \cr
+= & \uparrow _{\\#}/ \cdot (\uparrow _{\\#}/ \cdot (\cat/ \cdot (p \to [\id]^o, K\ \omega)\ast) \ast \cdot \operatorname{tails})\ast \cdot \operatorname{inits} \cr
 = & \uparrow _{\\#}/ \cdot \odot \foldl _{\ []}\ast \cdot \operatorname{inits} \cr
 = & \uparrow _{\\#}/ \cdot \odot \scanl _{\ []}
 \end{align*}

@@ -191,7 +191,7 @@ $$\exp A = I + A + \frac 1 {2!} A^2 + \frac 1 {3!} A^3 + \cdots$$
 
 我们取一个特定的 Riemann 度规，可以证明它关于左、右平移不变：
 
-$$\braket{A, B} = \mathrm{tr}(AB^\ast) = \sum_{i,j} A_{ij} \overline{B_{ij}}$$
+$$\braket{A, B} = \tr(AB^\ast) = \sum_{i,j} A_{ij} \overline{B_{ij}}$$
 
 对于 $A \in \mathfrak g$，可以用 $T \in \mathrm U(n)$ 对角化成（$a_i$ 实数）：
 
@@ -215,7 +215,7 @@ $$
 
 对比可知 $\exp$ 是满的。
 
-我们可以用同样的方式处理 $\mathrm{SU}(n)$，即 $\mathrm{U}(n)$ 的行列式 $1$ 的子群。由 $\det(\exp A) = \ee^{\operatorname{tr} A}$ 知其李代数是那些 $A + A^\ast = 0, \operatorname{tr} A = 0$.
+我们可以用同样的方式处理 $\mathrm{SU}(n)$，即 $\mathrm{U}(n)$ 的行列式 $1$ 的子群。由 $\det(\exp A) = \ee^{\tr A}$ 知其李代数是那些 $A + A^\ast = 0, \tr A = 0$.
 
 为了应用 Morse 理论，我们考察从 $I$ 到 $-I$ 的测地线。考察何种 $A \in T_I \mathrm{U}(n)$ 使得 $\exp A = -I$，一定形如（$k_i$ 奇整数）：
 
@@ -227,7 +227,7 @@ TAT^{-1} = \begin{pmatrix}
 \end{pmatrix}
 $$
 
-其长度是 $\sqrt{\operatorname{tr} AA^\ast} = \pi \sqrt{k_1^2 + \cdots + k_n^2}$，故最短测地线需要 $k_i = \pm 1$. 此时 $A$ 由 $\set{v | Av = \ii \pi v}$ 与 $\set{v | Av = -\ii \pi v}$ 完全决定。又两者直和是 $\Complex^n$，故可以说 $A$ 被前者决定，即 $I$ 到 $-I$ 最短测地线空间对应到 $\Complex^n$ 全体子空间构成的空间。
+其长度是 $\sqrt{\tr AA^\ast} = \pi \sqrt{k_1^2 + \cdots + k_n^2}$，故最短测地线需要 $k_i = \pm 1$. 此时 $A$ 由 $\set{v | Av = \ii \pi v}$ 与 $\set{v | Av = -\ii \pi v}$ 完全决定。又两者直和是 $\Complex^n$，故可以说 $A$ 被前者决定，即 $I$ 到 $-I$ 最短测地线空间对应到 $\Complex^n$ 全体子空间构成的空间。
 
 但这个空间有不同维数的东西，不容易处理。转而考虑 $\mathrm{SU}(2m)$，迹零限制了我们考察的是全体 $m$ 维子空间。即 $G_m(\Complex^{2m})$. 又，可以计算知 $I$ 到 $-I$ 的非最短测地线指数 $\geq 2m + 2$，从而对 $i \leq 2m$：
 

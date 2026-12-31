@@ -106,7 +106,7 @@ $$D_v(K_1 \otimes K_2) = D_v(K_1) \otimes K_2 + K_1 \otimes D_v(K_2)$$
 
 通过用缩并定义迹，可以定义 **Laplace-Beltrami 算子/二阶微分算子**：
 
-$$\Delta f = \operatorname{tr} \nabla^2 f$$
+$$\Delta f = \tr \nabla^2 f$$
 
 ### 曲率张量
 我们定义**曲率算子**（并约定符号）是：

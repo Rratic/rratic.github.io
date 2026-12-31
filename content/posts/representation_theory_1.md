@@ -60,7 +60,7 @@ $$f(s) = f(tst^{-1}),\quad \forall s, t \in G$$
 
 一个重要的类函数是**特征标**。对一个群 $G$ 在有限维 $\Complex$-线性空间 $V$ 上的表示，定义特征标为：
 
-$$\chi_V(g) = \mathrm{tr}(\rho(g))$$
+$$\chi_V(g) = \tr(\rho(g))$$
 
 {% <theorem title="对偶空间的特征标"> %}
 $$\chi_{V^\ast}(g) = \overline{\chi_{V}(g)}$$
@@ -70,7 +70,7 @@ $$\chi_{V^\ast}(g) = \overline{\chi_{V}(g)}$$
 
 $$[f]^\top [\pi(g)]^\top [\rho(g)] [v] = [f]^\top [v]$$
 
-故 $[\pi(g)]^\top [\rho(g)] = I$，又由于 $g$ 有限，两个矩阵是幂零的，特征值是单位根，从而 $\mathrm{tr}([\pi(g)]) = \overline{\mathrm{tr}([\rho(g)])}$.
+故 $[\pi(g)]^\top [\rho(g)] = I$，又由于 $g$ 有限，两个矩阵是幂零的，特征值是单位根，从而 $\tr([\pi(g)]) = \overline{\tr([\rho(g)])}$.
 
 {% <theorem title="张量积的特征标"> %}
 对有限维的 $V, W$：
@@ -134,7 +134,7 @@ $$P = \frac 1 {|G|} \sum_{g \in G} \rho(g)$$
 
 $$\im P = \set{v \in V | \rho(g)v = v, \forall g}$$
 
-考虑 $V = \im P \oplus \ker P$ 有 $\mathrm{tr}(P) = \dim (\im P)$，现在代入 $\hom(W, V)$ 即可。
+考虑 $V = \im P \oplus \ker P$ 有 $\tr(P) = \dim (\im P)$，现在代入 $\hom(W, V)$ 即可。
 
 ---
 
@@ -157,7 +157,7 @@ $$
 \end{split}
 $$
 
-作为一个例子，考虑 $S^3$，有两个 $1$ 维表示分别是全部映到 $1$ 与映射到 $\mathrm{sgn}(g)$. 通过对正则表示分解 $V_{\mathrm{reg}} = \span\set{a + b + c} \oplus \span\set{a - b, b - c}$ 有一个二维表示将 $(1)$ 映到 $I$，将 $(1 \\; 2)$ 映到 $\begin{pmatrix} -1 & ~ \cr 1 & 1 \end{pmatrix}$，将 $(1 \\; 2 \\; 3)$ 映到 $\begin{pmatrix} ~ & 1 \cr -1 & -1 \end{pmatrix}$. 由定理知这些就是所有不同构的不可约复表示。
+作为一个例子，考虑 $S^3$，有两个 $1$ 维表示分别是全部映到 $1$ 与映射到 $\sgn(g)$. 通过对正则表示分解 $V_{\mathrm{reg}} = \span\set{a + b + c} \oplus \span\set{a - b, b - c}$ 有一个二维表示将 $(1)$ 映到 $I$，将 $(1 \\; 2)$ 映到 $\begin{pmatrix} -1 & ~ \cr 1 & 1 \end{pmatrix}$，将 $(1 \\; 2 \\; 3)$ 映到 $\begin{pmatrix} ~ & 1 \cr -1 & -1 \end{pmatrix}$. 由定理知这些就是所有不同构的不可约复表示。
 
 {% <theorem title="不可约表示与共轭等价类"> %}
 $$\\# \mathrm{Irr}(G) = \\# \set{[a] | a \sim gag^{-1}}$$
@@ -181,7 +181,7 @@ $$
 
 而满足这样的全体函数是 $1$ 维的，故 $P_f = \lambda I$，又：
 
-$$\mathrm{tr}(P_f) = \sum_{g \in G} f(g) \chi_V(g) = |G| \cdot \sum_{g \in G} \braket{f, \overline{\chi_V}} = 0$$
+$$\tr(P_f) = \sum_{g \in G} f(g) \chi_V(g) = |G| \cdot \sum_{g \in G} \braket{f, \overline{\chi_V}} = 0$$
 
 故 $P_f \equiv 0$，知 $f \equiv 0$，结论成立。
 
@@ -213,11 +213,11 @@ $$\dim V \mid \\#G$$
 
 $$T_i(v) = \sum_{h \in \mathrm{Ad}(g_i)} \rho(g)(v)$$
 
-由于 $V$ 不可约，由 Schur 引理 $T = \lambda_i \mathrm{id}_V$，其中：
+由于 $V$ 不可约，由 Schur 引理 $T = \lambda_i \id_V$，其中：
 
 $$
 \begin{split} \lambda_i
-&= \frac 1 {\dim V} \operatorname{tr} T_i \\\\
+&= \frac 1 {\dim V} \tr T_i \\\\
 &= \frac 1 {\dim V} \sum_{h \in \mathrm{Ad}(g_i)} \chi(h) \\\\
 &= \frac{|\mathrm{Ad}(g_i)|}{\dim V} \chi(g_i)
 \end{split}

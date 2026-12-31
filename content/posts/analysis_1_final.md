@@ -198,7 +198,7 @@ $$\int \frac 1 {\sqrt{1 + x^2}} \dd x = \int \frac 2 {\ee^t + \ee^{-t}} \dd \lef
 
 $$\int \sqrt{1 + x^2} \dd x = \frac 1 2 \left(x\sqrt{x^2 + 1} + \ln \left(x + \sqrt{1 + x^2}\right)\right) + C$$
 
-又，带绝对值的积分得到的可能是分段函数，如 $|\cos (x)|$，不能直接写成 $\sin (x) \mathrm{sgn}(\cos x) + C$，而是累加的。
+又，带绝对值的积分得到的可能是分段函数，如 $|\cos (x)|$，不能直接写成 $\sin (x) \sgn(\cos x) + C$，而是累加的。
 
 积分有大量的技巧……如下：
 

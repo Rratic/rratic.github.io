@@ -71,9 +71,9 @@ $$a_1a_1a_2a_2 \cdots a_ma_m \tag{P}$$
 
 设 $a, b$ 是 $X$ 上的两道路，如果 $a \simeq b \text{ rel } \set{0, 1}$，则称它们**定端同伦**。在此等价关系下 $X$ 所有道路的等价类称为 $X$ 的道路类。当起点、终点重合时称为基点。
 
-称 $f: X \to Y$ 是一个**同伦等价**，如果存在 $g: Y \to X$ 使得 $g \circ f \simeq \mathrm{id}_X, f \circ g \simeq \mathrm{id}_Y$. 此时称 $X$ 和 $Y$ 有相同的伦型 $X \simeq Y$. 这个关系比同胚弱（我们用 $X \cong Y$ 表示同胚）。
+称 $f: X \to Y$ 是一个**同伦等价**，如果存在 $g: Y \to X$ 使得 $g \circ f \simeq \id_X, f \circ g \simeq \id_Y$. 此时称 $X$ 和 $Y$ 有相同的伦型 $X \simeq Y$. 这个关系比同胚弱（我们用 $X \cong Y$ 表示同胚）。
 
-对 $A \subseteq X$ 及含入映射 $i: A \hookrightarrow X$，若存在 $r: X \to A$ 是收缩映射（$r \circ i = \mathrm{id}_A$），使得 $i \circ r \simeq \mathrm{id}_X$，则称 $A$ 是 $X$ 的**形变收缩核**。对应的 $H: \mathrm{id}_X \simeq i \circ r$ 称为一个形变收缩。如果 $H$ 还满足保持 $A$ 中的点不动，则称之为**强形变收缩**。注意这是同伦等价的特例。
+对 $A \subseteq X$ 及含入映射 $i: A \hookrightarrow X$，若存在 $r: X \to A$ 是收缩映射（$r \circ i = \id_A$），使得 $i \circ r \simeq \id_X$，则称 $A$ 是 $X$ 的**形变收缩核**。对应的 $H: \id_X \simeq i \circ r$ 称为一个形变收缩。如果 $H$ 还满足保持 $A$ 中的点不动，则称之为**强形变收缩**。注意这是同伦等价的特例。
 
 与单点空间同伦等价的称为**可缩空间**，此时其任一点都是形变收缩核。
 
@@ -131,7 +131,7 @@ $$\varphi(i' _\pi(\alpha) i'' _\pi(\alpha^{-1})) = (j') _\pi i' _\pi(\alpha) \cd
 
 再证 $\Phi$ 是单的。对 $U'$ 或 $U''$ 中基点 $w$ 的道路 $\gamma$ 可以唯一指定 $\pi$ 中的一个元素 $[\gamma]$. 这一指定满足 $[\gamma \psi] = [\gamma] [\psi]$ 及在 $U'$ 或 $U''$ 中 $\gamma, \psi$ 定端同伦则 $[\gamma] = [\psi]$. 我们考察 $\varphi(\omega) = 1, \omega = [\gamma_1] \cdots [\gamma_n]$.
 
-取 $\gamma$ 使得 $\gamma|_{[(i-1)/n, i/n]} = \gamma_i$，有 $\gamma$ 到 $\mathrm{id}_w$ 的同伦 $H: I \times I \to X$. 取 $m = kn$ 将 $I \times I$ 等分，使得每个小方块全在 $U'$ 中或全在 $U''$ 中，可分析知 $\omega = 1$.
+取 $\gamma$ 使得 $\gamma|_{[(i-1)/n, i/n]} = \gamma_i$，有 $\gamma$ 到 $\id_w$ 的同伦 $H: I \times I \to X$. 取 $m = kn$ 将 $I \times I$ 等分，使得每个小方块全在 $U'$ 中或全在 $U''$ 中，可分析知 $\omega = 1$.
 
 {% <note title="改进"> %}
 可以作改进：$U', U''$ 为闭集，$W$ 是它一个开邻域的强形变收缩核。
@@ -154,7 +154,7 @@ $D^n \to D^n$ 连续映射一定存在不动点。
 
 $$g(x) = \frac{x - f(x)}{|x - f(x)|}$$
 
-有 $\mathrm{id} _{S^{n-1}} \simeq g| _{S^{n-1}} = g \circ i$，而 $i: S^{n-1} \to D^n$ 是零伦的，矛盾。
+有 $\id _{S^{n-1}} \simeq g| _{S^{n-1}} = g \circ i$，而 $i: S^{n-1} \to D^n$ 是零伦的，矛盾。
 
 {% <theorem title="Jordan 曲线定理"> %}
 对 $\mathbb{E}^2$ 上一条 Jordan 曲线 $J$，有 $\mathbb{E}^2 \setminus J$ 有两个连通分支，且都以 $J$ 为边界。
@@ -198,7 +198,7 @@ p: \mathbb{E}^2 & \to \mathbb{E}^2 \setminus \mathbf{0} \cr
 \end{aligned}
 $$
 
-对于 $f: X \to X$ 同胚满足 $f^n = \mathrm{id}$ 且 $f^m (0 < m < n)$ 没有不动点，当 $X$ Hausdorff 时，容易证明 $p: X \to X/f$ 是叶数为 $n$ 的复叠。
+对于 $f: X \to X$ 同胚满足 $f^n = \id$ 且 $f^m (0 < m < n)$ 没有不动点，当 $X$ Hausdorff 时，容易证明 $p: X \to X/f$ 是叶数为 $n$ 的复叠。
 
 对复叠 $p: \tilde{X} \to X$，称 $\tilde{f}: Y \to \tilde{X}$ 是 $f: Y \to X$ 的**提升**，如果 $p \circ \tilde{f} = f$.
 

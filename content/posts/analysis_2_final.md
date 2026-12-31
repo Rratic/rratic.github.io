@@ -434,7 +434,7 @@ $$
 
 $$\grad^2 f \coloneqq \left(\frac{\partial^2 f}{\partial x_j \partial x_i}\right)_{n \times n}$$
 
-定义 Laplace 算子 $\Delta = \operatorname{tr} \grad^2$.
+定义 Laplace 算子 $\Delta = \tr \grad^2$.
 {% </definition> %}
 
 关于极值点、鞍点定义略去。当 $f$ 在 $x_0$ 处取到极小/大值，且在一个邻域内可微、一阶偏导可微，则其 Hesse 矩阵半正/负定。若在邻域内有二阶连续偏导数，且 $\grad f(x_0) = 0$，则 Hesse 矩阵在邻域内均半正/负定是 $x_0$ 为极小/大值点的充分条件（用 Taylor 公式）。

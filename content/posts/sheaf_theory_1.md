@@ -75,7 +75,7 @@ $$0 \to \mathcal F \xrightarrow{\iota} \mathcal G \xrightarrow{\pi} \mathcal H \
 ## 景
 实际上前面层的定义用到的 $\operatorname{Open}(X)$ 可以替换为更一般的范畴。在 $\operatorname{Open}(X)$ 中 $U_i \cap U_j$ 即纤维积 $U_i \times_U U_j$.
 
-设 $\mathcal C$ 是具有纤维积的小范畴。一个**景**（site）[^sites]是 $\mathcal C$ 与集合 $\mathrm{Cov}(\mathcal C)$，对每个对象 $U$ 指定若干态射族 $\set{U_i \to U}_{i \in I}$ 为覆盖族，并要求满足：
+设 $\mathcal C$ 是具有纤维积的小范畴。一个**景**（site）[^sites]是 $\mathcal C$ 与集合 $\Cov(\mathcal C)$，对每个对象 $U$ 指定若干态射族 $\set{U_i \to U}_{i \in I}$ 为覆盖族，并要求满足：
 - 同构是覆盖，即单个同构 $V \to U$ 组成的族是 $U$ 的覆盖
 - 覆盖可复合，即若 $\set{U_i \to U}$ 是覆盖，每个 $U_i$ 有覆盖 $\set{V _{ij} \to U  _i}$，则所有 $V _{ij} \to U$ 也组成覆盖
 - 若 $\set{U_i \to U}$ 是覆盖，则对任意 $V \to U$，$\set{U_i \times_U V \to V}$ 也是覆盖

@@ -160,7 +160,7 @@ $$W(v) = -\frac{\dd (\mathcal{G} \circ \gamma)}{\dd r}\Big|_{r=0}$$
 
 $$\begin{pmatrix} E & F \cr F & G \end{pmatrix}^{-1} \begin{pmatrix} L & M \cr M & N \end{pmatrix}$$
 
-可见 $H = \operatorname{tr} W / 2$，$K = \det W$，两个主曲率是其特征值，对应的特征线向为**主方向**。两个主方向是正交的。
+可见 $H = \tr W / 2$，$K = \det W$，两个主曲率是其特征值，对应的特征线向为**主方向**。两个主方向是正交的。
 
 称 $\kappa_1 = \kappa_2$ 的点为脐点，切向量处处为主方向的曲线为**曲率线**；法曲率处处为零的曲线称为渐近曲线；测地曲率处处为零的曲线称为测地线。
 

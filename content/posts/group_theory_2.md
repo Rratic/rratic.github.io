@@ -161,7 +161,7 @@ $$|G| = \frac{1}{12} |Z_3^8\times S_8 \times Z_2^{12}\times S_{12}| = 4325200327
 
 回忆[半直积](@/posts/group_theory_1.md)理论，可以进一步将整个魔方群写为：
 
-$$G\cong \set{(c, e) \in (Z_3^7 \rtimes S_8) \times (Z_2^{11} \rtimes S_{12}) | \mathrm{sgn}(\pi_c) = \mathrm{sgn}(\pi_e)}$$
+$$G\cong \set{(c, e) \in (Z_3^7 \rtimes S_8) \times (Z_2^{11} \rtimes S_{12}) | \sgn(\pi_c) = \sgn(\pi_e)}$$
 
 ### 换位子
 考察如何解魔方。

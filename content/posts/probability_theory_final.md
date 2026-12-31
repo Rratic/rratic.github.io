@@ -65,14 +65,14 @@ $$
 - $\Exp(f(X) \cdot Y|X) = f(X) \cdot \Exp(Y|X)$
 - 重期望公式 $\Exp Y = \Exp \Exp(Y|X)$
 
-类似定义条件方差 $\mathrm{Var}(Y|X) = \Exp(Y^2|X) - [\Exp(Y|X)]^2$，有全方差公式：
+类似定义条件方差 $\Var(Y|X) = \Exp(Y^2|X) - [\Exp(Y|X)]^2$，有全方差公式：
 
-$$\mathrm{Var}(Y) = \Exp(\mathrm{Var}(Y|X)) + \mathrm{Var}(\Exp(Y|X))$$
+$$\Var(Y) = \Exp(\Var(Y|X)) + \Var(\Exp(Y|X))$$
 
 ### 方差
-**方差**即二阶中心矩，记作 $\mathrm{Var}(X)$，其平方根记作 $\sigma_X$，称为**标准差**。我们有：
+**方差**即二阶中心矩，记作 $\Var(X)$，其平方根记作 $\sigma_X$，称为**标准差**。我们有：
 
-$$\mathrm{Var}(X) = \Exp X^2 - (\Exp X)^2$$
+$$\Var(X) = \Exp X^2 - (\Exp X)^2$$
 
 | 分布 | 期望 | 方差 |
 | :--: | :--: | :--: |
@@ -86,21 +86,21 @@ $$\mathrm{Var}(X) = \Exp X^2 - (\Exp X)^2$$
 
 设有 $n$ 个事件 $A_1, \dots, A_n$，$X_i = \mathbf 1_{A_i}$，$X = X_1 + \cdots + X_n$，设 $p_i = \Prob(A_i)$，$p_{ij} = \Prob(A_i A_j)$，则有：
 
-$$\mathrm{Var}(X) = \sum_{i=1}^n p_i(1 - p_i) + \sum_{i \neq j} (p_{ij} - p_ip_j)$$
+$$\Var(X) = \sum_{i=1}^n p_i(1 - p_i) + \sum_{i \neq j} (p_{ij} - p_ip_j)$$
 
 {% <example title="随机图三角形数目的方差"> %}
-考虑 Erdős–Rényi 随机图模型，即有 $n$ 个顶点，每对顶点独立地以概率 $p$ 连边，设三角形数目 $X$，则可以令 $A_i$ 是包含第 $i$ 个三角形，得到 $\mathrm{Var}(X)$ 是 $C_n^3 p^3(1 - p^3) + C_n^3 3(n - 3)p^5(1 - p)$.
+考虑 Erdős–Rényi 随机图模型，即有 $n$ 个顶点，每对顶点独立地以概率 $p$ 连边，设三角形数目 $X$，则可以令 $A_i$ 是包含第 $i$ 个三角形，得到 $\Var(X)$ 是 $C_n^3 p^3(1 - p^3) + C_n^3 3(n - 3)p^5(1 - p)$.
 {% </example> %}
 
 {% <theorem title="Chebyshev 不等式"> %}
 设 $\Exp X^2$ 有限，对 $\varepsilon > 0$ 有：
 
-$$\Prob(|X - \Exp X| \geq \varepsilon) \leq \frac{\mathrm{Var}(X)}{\varepsilon^2}$$
+$$\Prob(|X - \Exp X| \geq \varepsilon) \leq \frac{\Var(X)}{\varepsilon^2}$$
 {% </theorem> %}
 
 即 Markov 不等式的推论。其单边的形式是：
 
-$$\Prob(X - \Exp X \geq \varepsilon) \leq \frac{\mathrm{Var}(X)}{\mathrm{Var}(X) + \varepsilon^2}$$
+$$\Prob(X - \Exp X \geq \varepsilon) \leq \frac{\Var(X)}{\Var(X) + \varepsilon^2}$$
 
 ### 协方差
 {% <theorem title="Cauchy-Schwarz 不等式"> %}
@@ -124,10 +124,10 @@ $$a = \frac{|X|^p}{\Exp |X|^p}, \quad b = \frac{|Y|^q}{\Exp |Y|^q}$$
 由 Cauchy-Schwarz，对于 $\Exp X^2, \Exp Y^2$ 存在且有限，则如下 $X, Y$ 的**协方差**（也记作 $\sigma_{XY}$）存在且有限：
 
 $$
-\begin{split} \mathrm{Cov}(X, Y)
+\begin{split} \Cov(X, Y)
 &\coloneqq \Exp(X - \Exp X)(Y - \Exp Y) \\\\
 &= \Exp(XY) - (\Exp X)(\Exp Y) \\\\
-&= (\mathrm{Var}(X + Y) - \mathrm{Var}(X) - \mathrm{Var}(Y)) / 2
+&= (\Var(X + Y) - \Var(X) - \Var(Y)) / 2
 \end{split}
 $$
 
@@ -135,11 +135,11 @@ $$
 
 对 $n$ 个随机变量，还可以如下定义协方差矩阵 $\Sigma$，它是半正定的：
 
-$$\sigma_{ij} = \mathrm{Cov}(X_i, X_j)$$
+$$\sigma_{ij} = \Cov(X_i, X_j)$$
 
 若 $X, Y$ 的方差非零且有限，定义它们的相关系数是：
 
-$$\rho_{XY} \coloneqq \frac{\mathrm{Cov}(X, Y)}{\sqrt{\mathrm{Var}(X) \cdot \mathrm{Var}(Y)}}$$
+$$\rho_{XY} \coloneqq \frac{\Cov(X, Y)}{\sqrt{\Var(X) \cdot \Var(Y)}}$$
 
 可以考虑几何的看法，让 $L^2 \coloneqq \set{X | \Exp X^2 < \infty}$，赋予内积 $\braket{X, Y} \coloneqq \Exp XY$，就有距离是 $\sqrt{\Exp(X - Y)^2}$，期望为 $0$ 的随机变量内积即其协方差。
 
@@ -153,7 +153,7 @@ $$
 \begin{split} \Exp Z
 &= \Exp(f(X)g(X) + f(Y)g(Y) - f(X)g(Y) - f(Y)g(X)) \\\\
 &= 2 \Exp f(X)g(X) - 2(\Exp f(X))(\Exp g(X)) \\\\
-&= 2\mathrm{Cov}(f(X), g(X))
+&= 2\Cov(f(X), g(X))
 \end{split}
 $$
 
@@ -278,12 +278,12 @@ $$\lim_{n \to \infty} \Prob(|X_n - X| > \varepsilon) = 0$$
 $$
 \begin{split} \Prob(|S_n - \Exp S_n| / n > \varepsilon)
 &= \Prob(|S_n - \Exp S_n| > n\varepsilon) \\\\
-&\leq \frac{\mathrm{Var}(S_n)}{(n\varepsilon)^2} \\\\
+&\leq \frac{\Var(S_n)}{(n\varepsilon)^2} \\\\
 &\leq \frac C {n\varepsilon^2}
 \end{split}
 $$
 
-条件可以放宽到 $\mathrm{Var}(S_n) = o(n^2)$，此时得到 Markov 大数定律。
+条件可以放宽到 $\Var(S_n) = o(n^2)$，此时得到 Markov 大数定律。
 
 {% <theorem title="弱大数定律"> %}
 设 $X_i \stackrel {\text{iid}} \sim X$，$\lim_{x \to \infty} x\Prob(|X| > x) = 0$，则：
@@ -296,8 +296,8 @@ $$\frac 1 n S_n - \Exp(X \cdot \mathbf 1_{\\{|X| \leq n\\}}) \xrightarrow{P} 0$$
 $$\Prob(S_n \neq T_n) \leq \Prob\left(\bigcup_{i=1}^n \\{|X_i| > n\\}\right) \leq n\Prob(|X| > n) = o(1)$$
 
 $$
-\begin{split} \mathrm{Var}(T_n)
-&= n\mathrm{Var}(X \cdot \mathbf 1_{\\{|X| \leq n\\}}) \\\\
+\begin{split} \Var(T_n)
+&= n\Var(X \cdot \mathbf 1_{\\{|X| \leq n\\}}) \\\\
 &\leq n \Exp(X \cdot \mathbf 1_{\\{|X| \leq n\\}})^2 \\\\
 &= n \Exp(X^2 \cdot \mathbf 1_{\\{|X| \leq n\\}}) \\\\
 &\leq n\int_0^n 2x\Prob(|X| > x) \dd x \\\\
@@ -393,7 +393,7 @@ $\Prob(A_M) \leq \Prob(N_t \leq M) \leq \Prob(S_M > t)$，让 $t \to \infty$ 则
 称 $X_n$ **依分布收敛**于 $X$，记作 $X_n \xrightarrow{d} X$，如果 $X_n$ 的分布函数弱收敛到 $X$ 的分布函数，也就是特征函数 $f_n$ 逐点收敛到特征函数 $f$.
 {% </definition> %}
 
-当 $(S_n - \Exp S_n) / \sqrt{\mathrm{Var}(S_n)} \xrightarrow{d} Z \sim N(0, 1)$ 时，称中心极限定理成立。
+当 $(S_n - \Exp S_n) / \sqrt{\Var(S_n)} \xrightarrow{d} Z \sim N(0, 1)$ 时，称中心极限定理成立。
 
 {% <theorem title="中心极限定理"> %}
 $X_1, \dots$ 独立同分布，期望与方差存在且有限，方差非零，则中心极限定理成立。

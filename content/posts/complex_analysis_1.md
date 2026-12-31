@@ -189,13 +189,13 @@ $$f\begin{pmatrix} z_1 \cr z_2 \end{pmatrix} = \begin{pmatrix} a & b \cr c & d \
 
 ---
 
-讨论 Möbius 变换群时，一般看成 $\mathrm{PSL}(2, \Complex)$，即要求 $ad - bc = 1$；考虑其不动点，方程 $f(z) = z$ 对应判别式 $(\operatorname{tr} A)^2 - 4$，于是可以将非恒等的 Möbius 变换分为四类：
+讨论 Möbius 变换群时，一般看成 $\mathrm{PSL}(2, \Complex)$，即要求 $ad - bc = 1$；考虑其不动点，方程 $f(z) = z$ 对应判别式 $(\tr A)^2 - 4$，于是可以将非恒等的 Möbius 变换分为四类：
 
 $$
 \begin{cases}
-	\text{parabolic} & (\operatorname{tr} A)^2 = 4 \\\\
-	\text{elliptic} & (\operatorname{tr} A)^2 \in [0, 4) \\\\
-	\text{hyperbolic} & (\operatorname{tr} A)^2 \in (4, +\infty) \\\\
+	\text{parabolic} & (\tr A)^2 = 4 \\\\
+	\text{elliptic} & (\tr A)^2 \in [0, 4) \\\\
+	\text{hyperbolic} & (\tr A)^2 \in (4, +\infty) \\\\
 	\text{loxodromic} & \text{otherwise}
 \end{cases}
 $$

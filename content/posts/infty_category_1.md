@@ -100,7 +100,7 @@ $$\hom _{P(\Delta)}(\Delta^n, \underline{\hom}(X, Z)) = \hom _{P(\Delta)}(\Delta
 
 现在定义态射如何复合。只需定义 $\circ_n: (\underline{\hom}(Y, Z))_n \times (\underline{\hom}(X, Y))_n \to (\underline{\hom}(X, Z))_n$. 由引理，只需对 $\alpha: \Delta^n \times Y \to Z$ 及 $\beta: \Delta^n \times X \to Y$ 找到 $\gamma: \Delta^n \times X \to Z$，这是通过：
 
-$$\Delta^n \times X \xrightarrow{(\mathrm{diag}, \mathrm{id}_X)} \Delta^n \times \Delta^n \times X \xrightarrow{\mathrm{id} \times \beta} \Delta^n \times Y \xrightarrow{\alpha} Z$$
+$$\Delta^n \times X \xrightarrow{(\diag, \id_X)} \Delta^n \times \Delta^n \times X \xrightarrow{\id \times \beta} \Delta^n \times Y \xrightarrow{\alpha} Z$$
 
 如此得到的单纯范畴是 $\mathbf{sSet}$，它是充实自身的，即：
 
@@ -163,7 +163,7 @@ $f \in \hom_{\mathbf{Top}}(X, Y)$ 是一个 Serre fibration，如果对所有形
 $$
 \begin{CD}
 	D^n @>>> X \cr
-	@VV(\mathrm{id}, 0)V @VVfV \cr
+	@VV(\id, 0)V @VVfV \cr
 	D^n \times I @>>> Y
 \end{CD}
 $$
@@ -213,7 +213,7 @@ $$I^n = \Delta^{\set{0, 1}} \cup \cdots \cup \Delta^{\set{n-1, n}}$$
 {% <definition title="同伦"> %}
 对 $X \in \mathbf{sSet}$，称 $f, g \in X_1$ 同伦 $f \simeq g$，如果存在 $\sigma: \Delta^2 \to X$ 使得：
 
-$$\sigma| _{\Delta^{\set{0, 1}}} = f, \sigma| _{\Delta^{\set{0, 2}}} = g, \sigma| _{\Delta^{\set{1, 2}}} = \mathrm{id} _y$$
+$$\sigma| _{\Delta^{\set{0, 1}}} = f, \sigma| _{\Delta^{\set{0, 2}}} = g, \sigma| _{\Delta^{\set{1, 2}}} = \id _y$$
 
 其中令 $x = d_1 f, y = d_0 f$，将 $f, g$ 看成 $x$ 到 $y$ 的箭头。
 {% </definition> %}

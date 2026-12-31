@@ -11,13 +11,13 @@ categories = ["数学"]
 
 定义矩阵 $A$ 的 $1$-范数是 $\max_j \sum |a_{ij}|$，对于 $n \times 1$ 维，这就是向量的 $1$-范数。矩阵 $A$ 的 $2$-范数是最大奇异值，也就是 $\sqrt{\lambda_{\text{max}} (A^\top A)}$，对于 $n \times 1$ 维，这就是向量的 $2$-范数（即默认的范数）。
 
-定义矩阵 $A$ 的 Frobenius 范数是 $\sqrt{\mathrm{tr}(A^\top A)}$，对于方阵这就是特征值的平方和的平方根；对于 $n \times 1$ 维，这和 $2$-范数是一致的。
+定义矩阵 $A$ 的 Frobenius 范数是 $\sqrt{\tr(A^\top A)}$，对于方阵这就是特征值的平方和的平方根；对于 $n \times 1$ 维，这和 $2$-范数是一致的。
 
 对于 $A, B \in F^{n \times m}$，定义其 **Hadamard 积** $A \odot B$ 是指逐点的乘积。
 
 定义向量化算子 $\mathrm{vec}$ 将 $n \times m$ 的矩阵转成 $nm \times 1$ 的矩阵，则有：
 
-$$\mathrm{vec}(A \odot B) = \mathrm{diag}(\mathrm{vec}(A)) \cdot \mathrm{vec}(B)$$
+$$\mathrm{vec}(A \odot B) = \diag(\mathrm{vec}(A)) \cdot \mathrm{vec}(B)$$
 
 对于 $A \in F^{n \times m}$ 与 $B \in F^{s \times t}$，定义是 **Kronecker 积** $A \otimes B$ 是 $ns \times mt$ 维的：
 
@@ -51,7 +51,7 @@ $$\grad_\beta (XY) = (\grad_\beta X)(Y \otimes I_n) + (\grad_\beta Y)(I_p \otime
 
 对 $X \in \R^{n \times m}$，函数 $f$ 逐点作用，有：
 
-$$\grad_\beta f(X) = (\grad_\beta X) \cdot \mathrm{diag}(\mathrm{vec}(f'(X)))$$
+$$\grad_\beta f(X) = (\grad_\beta X) \cdot \diag(\mathrm{vec}(f'(X)))$$
 
 ---
 

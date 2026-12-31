@@ -366,4 +366,4 @@ with torch.no_grad():
 class torch.nn.BatchNorm1d(num_features, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True, device=None, dtype=None, *, bias=True)
 ```
 
-$$y = \frac{x - \Exp[x]}{\sqrt{\mathrm{Var}[x] + \epsilon}} \ast \gamma + \beta$$
+$$y = \frac{x - \Exp[x]}{\sqrt{\Var[x] + \epsilon}} \ast \gamma + \beta$$

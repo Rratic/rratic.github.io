@@ -86,7 +86,7 @@ $$1 = \varepsilon_1 + \cdots + \varepsilon_n$$
 
 $$H_i \to G \to K_j \to G \to H_i$$
 
-固定 $i$，若所有 $\varphi_{ij}$ 幂零，则 $\sum_j \varphi_{ij}$ 幂零，但这个和是 $\mathrm{id} _ {H _ i}$，故至少一个 $\varphi_{ij}$ 是同构。
+固定 $i$，若所有 $\varphi_{ij}$ 幂零，则 $\sum_j \varphi_{ij}$ 幂零，但这个和是 $\id _ {H _ i}$，故至少一个 $\varphi_{ij}$ 是同构。
 
 不妨重排使得 $\varphi_{11}$ 是同构。有 $[H_1, K_1] = 1$，从而作为子群 $H_1 = K_1$，然后就可以考虑 $G / H_1, G / K_1$，归纳。
 

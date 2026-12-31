@@ -73,7 +73,7 @@ $$\deg f = \sum_i \deg f|_{x_i}$$
 另一种方法是不断对 $z \mapsto z^k$ 作悬挂：
 
 {% <example title="悬挂映射的度"> %}
-悬挂 $SX$ 是指 $X \times [0, 1]$ 的顶、底缩成一个点得到的东西，$f \times \mathrm{id}_I$ 诱导 $Sf$；可以将 $f: S^n \to S^n$ 的悬挂看成 $Sf: S^{n+1} \to S^{n+1}$，此时有：
+悬挂 $SX$ 是指 $X \times [0, 1]$ 的顶、底缩成一个点得到的东西，$f \times \id_I$ 诱导 $Sf$；可以将 $f: S^n \to S^n$ 的悬挂看成 $Sf: S^{n+1} \to S^{n+1}$，此时有：
 
 $$\deg Sf = \deg f$$
 

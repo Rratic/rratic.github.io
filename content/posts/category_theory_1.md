@@ -19,13 +19,13 @@ tags = ["范畴论"]
 本文用虚线箭头表示唯一。
 
 ## 映射
-容易想见，我们说 $f: X \to Y$ 是**同构**，如果存在 $g: Y \to X$ 使得 $f \circ g = \mathrm{id}_Y$ 且 $g \circ f = \mathrm{id}_X$，对于 $\mathcal U$-小的范畴（且选择公理成立），我们可以从每个等价类选取一个对象，保留态射，得到的称为范畴的**骨架**（skeleton）。
+容易想见，我们说 $f: X \to Y$ 是**同构**，如果存在 $g: Y \to X$ 使得 $f \circ g = \id_Y$ 且 $g \circ f = \id_X$，对于 $\mathcal U$-小的范畴（且选择公理成立），我们可以从每个等价类选取一个对象，保留态射，得到的称为范畴的**骨架**（skeleton）。
 
 我们称 $f: X \to Y$ 是**单态射**（monomorphism）$f: X \hookrightarrow Y$，如果左消去律成立。即对任意 $g, h: T \to X$ 有 $f \circ g = f \circ h$ 蕴含 $g = h$，或者说 $f^\ast: \hom(T, X) \to \hom(T, Y)$ 总是单。右消去律成立的 $f: X \twoheadrightarrow Y$ 为**满态射**（epimorphism）。
 
 若范畴中某个对象满足 $\mathbf 1$：对任意对象 $X$ 存在唯一箭头 $\mathbf 1 \to X$，则称它为**始对象**（initial object）；其对偶即**终对象**（terminal object）；既是始对象又是终对象的称为**零对象**（null object），记作 $\mathbf 0$，易见 $\mathbf 0 \to X$ 单而 $X \to \mathbf 0$ 满。
 
-考虑一对单态射 $f_1: S_1 \hookrightarrow X, f_2: S_2 \hookrightarrow X$，若存在 $g: S_1 \to S_2$ 使图表交换，则记 $(S_1, f_1) \subseteq (S_2, f_2)$，若 $S_1 \subseteq S_2$ 且 $S_2 \subseteq S_1$ 则称它们等价。这样的等价类称为 $X$ 的**子对象**（subobject），构成偏序，$\mathrm{id}_X$ 给出极大元。其对偶即**商对象**（quotient object）。
+考虑一对单态射 $f_1: S_1 \hookrightarrow X, f_2: S_2 \hookrightarrow X$，若存在 $g: S_1 \to S_2$ 使图表交换，则记 $(S_1, f_1) \subseteq (S_2, f_2)$，若 $S_1 \subseteq S_2$ 且 $S_2 \subseteq S_1$ 则称它们等价。这样的等价类称为 $X$ 的**子对象**（subobject），构成偏序，$\id_X$ 给出极大元。其对偶即**商对象**（quotient object）。
 
 ## 积与余积
 代数结构的积以笛卡尔积为基础。对两个集合 $A$，$B$，我们熟知 $A\times B = \set{(a, b) | a\in A, b\in B}$，其中 $(a, b)$ 在集合论上严格地被定义为 $\set{\set{a}, \set{a, b}}$，读者可验证我们确实可以从 $(a, b)$ 中提取出 $a$ 与 $b$ 来。
@@ -59,7 +59,7 @@ $$
 $$
 \begin{tikzcd}
 	A \arrow[rd, "i _A" description, dashed]
-	\arrow[rrd, "\mathrm{id} _A", bend left=20]
+	\arrow[rrd, "\id _A", bend left=20]
 	\arrow[rdd, "O _{AB}"', bend right=20]
 	&& \\\\
 	& A \times B \arrow[r, "\pi_1"'] \arrow[d, "\pi_2"] & A \\\\

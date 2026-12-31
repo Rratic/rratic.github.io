@@ -138,7 +138,7 @@ $$\prod_{A: \mathcal{U}} \mathrm{isProp}(A) \to (A + \neg A)$$
 ### 泛等公理
 我们可以定义函数 $f: A \to B$ 是**等价**，对应于视作空间时的同伦等价。使用类型论的方法定义为（$f \sim g$ 是 $\prod_{(x: A)} f(x) = g(x)$）：
 
-$$\mathrm{isEquiv}(f) \coloneqq \left(\sum _{(g: B \to A)} (f \circ g \sim \mathrm{id} _B)\right) \times \left(\sum _{(h: B \to A)} (h \circ f \sim \mathrm{id} _A)\right)$$
+$$\mathrm{isEquiv}(f) \coloneqq \left(\sum _{(g: B \to A)} (f \circ g \sim \id _B)\right) \times \left(\sum _{(h: B \to A)} (h \circ f \sim \id _A)\right)$$
 
 我们定义 $X \simeq Y$ 为 $\sum_{f: X \to Y} \mathrm{isEquiv}(f)$. 显然有 $(X = Y) \to (X \simeq Y)$，Voevodsky 的**泛等公理**说的是，这个函数本身是一个等价，立即的推论是：
 

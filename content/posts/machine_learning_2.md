@@ -164,7 +164,7 @@ $$K_h(\mathbf x) = h^{-d} K\left(\frac {\mathbf x} h\right)$$
 
 现在来估计误差，使用 variance-bias 分解（$\Exp[Z^2] = (\Exp Z)^2 + \Exp[(Z - \Exp Z)^2]$），设 $\rho_h(\mathbf x) = \Exp_S[\hat \rho_h(\mathbf x)]$：
 
-$$\Exp_S[(\hat \rho_h(\mathbf x) - \rho^\ast(\mathbf x))^2] = (\underbrace{\mathbb \rho_h(\mathbf x) - \rho^\ast(\mathbf x))^2}_{\text{bias}} + \mathrm{Var}(\hat \rho_h(\mathbf x))$$
+$$\Exp_S[(\hat \rho_h(\mathbf x) - \rho^\ast(\mathbf x))^2] = \underbrace{(\mathbb \rho_h(\mathbf x) - \rho^\ast(\mathbf x))^2}_{\text{bias}} + \Var(\hat \rho_h(\mathbf x))$$
 
 则由如下推导（使用积分为 $1$ 与对称性）知 $\text{bias} \eqsim h^4$：
 
