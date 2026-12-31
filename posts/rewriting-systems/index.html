@@ -1,0 +1,346 @@
+<!doctype html>
+<html class="not-ready lg:text-base overflow-y-scroll scroll-pt-14 scheme-light dark:scheme-dark" lang="zh">
+
+<head prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="generator" content="Zola v0.23.6" />
+  <title>重写系统及 λ 演算的合流性 | 错行</title>
+  <meta property="og:site_name" content="错行" />
+  <meta property="og:title" content="重写系统及 λ 演算的合流性" />
+  <meta property="og:url" content="https://rratic.top/posts/rewriting-systems/" />
+  <link rel="canonical" href="https://rratic.top/posts/rewriting-systems/" />
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2025-03-23T00:00:00+00:00" />
+  <meta property="article:modified_time" content="2026-12-30T00:00:00+00:00" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="msvalidate.01" content="9BE559916FDB06A7A09EA17370F0ED09" />
+<link rel="icon" type="image/svg+xml" href="https://rratic.top/favicon.svg" />
+<link rel="stylesheet" href="https://rratic.top/style/shared.css?h=2dac71ecd418f5165c3d" />
+
+  <link rel="stylesheet" href="https://rratic.top/giallo-light.css?h=396eaa20499714fdb600" media="(prefers-color-scheme: light)" />
+  <link rel="stylesheet" href="https://rratic.top/giallo-dark.css?h=536598ee42e9e9a795bc" media="(prefers-color-scheme: dark)" />
+  <link rel="stylesheet" href="https://rratic.top/main.min.css?h=b541a0c002554175ad82" />
+  <link rel="stylesheet" href="https://rratic.top/icons.css?h=7dd5ab449fa840fc01e2" />
+  <link rel="stylesheet" href="https://rratic.top/admonition.css?h=78eb69fa9d4a0eea7f15" />
+  <style>:root{--bg: white; --header: #e6f4ff;} :root.dark{--bg: #424242; --header: #333333;}</style>
+  <meta name="theme-color" data-light="#e6f4ff" data-dark="#333333" content="#e6f4ff" />
+  <script src="https://rratic.top/js/zola-theme.min.js?h=3ec183057d71fe947ecd"></script>
+  
+<script src="/scripts/sync_highlight.js"></script>
+<script src="/scripts/maths.js"></script>
+</head>
+
+<body class="text-black duration-100 ease-out dark:text-white">
+  <!-- Header -->
+<header class="header fixed top-0 z-40 mx-auto min-h-13 w-full">
+  <div class="mx-auto w-full max-w-4xl p-2.5 lg:flex lg:justify-between">
+    <div class="flex justify-between">
+      <div class="flex items-center min-h-8 overflow-hidden">
+        <a title="转到主页 [Alt + !]" accesskey="!"
+          href="https://rratic.top/"
+          class="text-2xl font-semibold truncate">错行</a>
+        <button type="button" title="切换颜色方案 [Alt + $]" accesskey="$"
+          onclick="window.zolaTheme.color.toggle();"
+          class="btn-dark ml-4 h-6 w-6 shrink-0 cursor-pointer text-[0px]
+            bg-center bg-no-repeat bg-cover [background-image:var(--icons-btn-dark,url(icons/btn-dark.svg))]
+            dark:[background-image:var(--icons-btn-light,url(icons/btn-light.svg))] dark:invert"
+        ></button>
+      </div>
+      <div title="导航 [Alt + `+`]" role="button" accesskey="+" tabindex="0"
+        class="btn-menu relative z-50 flex h-8 w-8 shrink-0 cursor-pointer select-none flex-col items-center justify-center gap-2.5 lg:hidden"
+        onclick="window.zolaTheme.menu.toggleHeader();"
+        onkeydown="(event.keyCode == 13 || event.keyCode == 32) ? event.preventDefault() || window.zolaTheme.menu.toggleHeader() : true;"
+      ></div>
+    </div>
+    <nav class="flex w-full items-center lg:w-auto">
+      
+<menu
+  class="nav-wrapper flex w-full flex-col py-2 lg:w-auto lg:flex-row lg:self-center lg:py-0">
+  <li>
+    <a
+      class="primary-link block py-2 text-center text-lg font-medium lg:px-3 lg:py-0"
+      href="https://rratic.top/archive/"
+    >归档</a>
+  </li>
+  <li>
+    <a
+      class="primary-link block py-2 text-center text-lg font-medium lg:px-3 lg:py-0"
+      href="https://rratic.top/tags/"
+    >标签</a>
+  </li>
+  <li>
+    <a
+      class="primary-link block py-2 text-center text-lg font-medium lg:px-3 lg:py-0"
+      href="https://rratic.top/_meta/friend-links/"
+    >友链</a>
+  </li>
+</menu>
+
+      <!-- header_nav inject -->
+
+    </nav>
+  </div>
+</header>
+
+  <main class="prose prose-neutral dark:prose-invert prose-pre:rounded-lg prose-img:rounded-lg
+    relative mx-auto min-h-[calc(100vh-4rem)] max-w-3xl px-4 pt-28 lg:pt-32 pb-12 wrap-break-word">
+    <!-- body_start inject -->
+
+    
+<article>
+  <!-- page_start inject -->
+
+  <header class="mb-16">
+    <h1 class="my-0! pb-3">重写系统及 λ 演算的合流性</h1>
+    <div class="text-sm antialiased opacity-80"><time
+      datetime="2025-03-23T00:00:00+00:00">2025-03-23</time><span
+        class="middot"></span><time
+    datetime="PT0H9M0S">9&nbsp;分钟</time><span
+      class="middot"></span><span>Rratic</span>
+</div>
+  </header>
+  
+  
+<nav class="block-bg prose-a:secondary-link mb-12 rounded-lg p-2 text-lg">
+  <details>
+    <summary class="select-none py-0.5 lg:py-1 pl-3.5" title="[Alt + =]" accesskey="=">
+      <span class="cursor-pointer ml-0.5">目录</span>
+    </summary>
+    <ul class="ps-8">
+      <li class="ps-0.5">
+        <a class="no-underline hover:underline" href="#zhong-xie-xi-tong">重写系统</a>
+        <ul>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#ding-yi">定义</a>
+          </li>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#zheng-gui-xing">正规性</a>
+          </li>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#he-liu-xing">合流性</a>
+          </li>
+        </ul>
+      </li>
+      <li class="ps-0.5">
+        <a class="no-underline hover:underline" href="#he-liu-xing-de-pan-ju">合流性的判据</a>
+        <ul>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#ju-bu-he-liu-xing">局部合流性</a>
+          </li>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#ling-xing-xing-zhi">菱形性质</a>
+          </li>
+        </ul>
+      </li>
+      <li class="ps-0.5">
+        <a class="no-underline hover:underline" href="#l-yan-suan-de-he-liu-xing">λ 演算的合流性</a>
+        <ul>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#bing-xing-gui-yue">并行归约</a>
+          </li>
+          <li class="ps-0.5">
+            <a class="no-underline hover:underline" href="#wan-quan-zhan-kai-yu-san-jiao-xing-zhi">完全展开与三角性质</a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </details>
+</nav>
+  <!-- Content -->
+  <section><h2 id="zhong-xie-xi-tong">重写系统</h2>
+<h3 id="ding-yi">定义</h3>
+<p>一般地，称集合 $E$ 连同其上的二元关系 $(\to) \subseteq E \times E$ 为一个<strong>抽象重写系统</strong>（abstract rewriting system）。当 $a \to b$ 时，称 $a$ 经一步归约得到 $b$，这里 $E$ 可能是字符串、算术表达式、程序等。</p>
+<p>例如，考虑字符串，设由 $a, b$ 两个字母构成，记空串为 $\varepsilon$，假设删除操作有两条重写规则 $aa \to \varepsilon$ 与 $bb \to \varepsilon$，这里所谓重写，就是在串中找出规则左边的子串，把它换成右边的串。那么 $abbaab$ 出发，有以下两种删法：</p>
+<p>$$
+\begin{tikzcd}
+abbaab \arrow[r] \arrow[d] &amp; aaab \arrow[d] \\
+abbb \arrow[r] &amp; ab
+\end{tikzcd}
+$$</p>
+<p>把每个字符串画成一个点，每种可能的删除操作画成一条有向边，就得到了一个有向图。为了讨论的方便，我们再定义 $\stackrel \ast \to$ 是 $\to$ 的自反传递闭包，即从 $a$ 出发，可经有限步归约得到 $b$（允许零步）；定义 $\stackrel \ast \leftrightarrow$ 是 $\to$ 生成的等价关系，即从 $a$ 出发，允许逆着箭头走，可经有限步得到 $b$，此时称 $a, b$ <strong>可转换</strong>（convertible）。</p>
+<h3 id="zheng-gui-xing">正规性</h3>
+<p>若不存在 $b$ 使得 $a \to b$，就称 $a$ 是<strong>正规形式</strong>（normal form）或既约形式。当 $a \stackrel \ast \to n$ 且 $n$ 是正规形式时，就称 $n$ 是 $a$ 的一个正规形式。</p>
+<p>我们可以讨论 $a$ 是否有足够好的性质，即：</p>
+<ul>
+<li>若 $a$ 有正规形式，称 $a$ 是<strong>弱正规</strong>的（weakly normalizing）</li>
+<li>若从 $a$ 出发不存在无穷归约序列，称 $a$ 是<strong>强正规</strong>的（strongly normalizing）</li>
+</ul>
+<p>若每个元素都具有相应的性质，就称整个系统是弱正规或强正规的，也称弱停机或强停机。强正规又称终止性。如之前例子中，删去一对字母使字符串的长度减少 $2$，因此是终止的。</p>
+<h3 id="he-liu-xing">合流性</h3>
+<p>我们往往还希望结果是唯一的。若对任意 $a \stackrel \ast \to b, c$，总存在 $d$ 使得 $b, c \stackrel \ast \to d$，就称重写系统是<strong>合流</strong>的（confluent）。这可以推出每个元素至多有一个正规形式。</p>
+<p>$$
+\begin{tikzcd}
+a \arrow[r, "\ast"] \arrow[d, "\ast"'] &amp; b \arrow[d, "\ast"] \\
+c \arrow[r, "\ast"'] &amp; d
+\end{tikzcd}
+$$</p>
+<p>合流性等价于所谓 Church–Rosser 性质，即，对任意 $a \stackrel \ast \leftrightarrow b$，存在 $d$ 使得 $a, b \stackrel \ast \to d$；事实上，可以称有公共归约结果的两个元素<strong>可汇合</strong>，这个关系自反、对称，并且在合流的系统中是传递的。</p>
+<h2 id="he-liu-xing-de-pan-ju">合流性的判据</h2>
+<h3 id="ju-bu-he-liu-xing">局部合流性</h3>
+<p>如果对于 $a \to b, c$，总有 $b, c$ 可汇合，称系统具有<strong>局部合流性</strong>（local confluence）。<sup class="footnote-reference"><a href="#newman">1</a></sup></p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-theorem);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/theorem.svg)">theorem</div>
+    <span><strong>Newman 引理</strong></span>
+  </div>
+  <div class="pl-4"><p>若一个重写系统是终止的，则它合流当且仅当它局部合流。</p>
+</div>
+</div>
+<p>只需证明充分性。由终止性，每个元素至少有一个正规形式，只需证明其唯一性。</p>
+<p>对 $a$ 使用良基归纳法，即假设从 $a$ 出发走一步所能到达的每个元素都有唯一的正规形式。由终止性，沿箭头走不会产生无穷序列，这种归纳是可行的。</p>
+<p>若 $a$ 本身是正规形式，结论显然。否则，设从 $a$ 出发有以下（第一行）两条通往正规形式的路径。</p>
+<p>$$
+\begin{tikzcd}
+n_1 &amp; \arrow[l, "\ast"'] b &amp; \arrow[l] a \arrow[r] &amp; c \arrow[r, "\ast"] &amp; n_2 \\
+&amp;&amp; \arrow[from=ul, dashed, "\ast"'] d \arrow[from=ur, dashed, "\ast"] \arrow[d, dashed, "\ast"] \\
+&amp;&amp; \arrow[from=uull, equal] n \arrow[from=uurr, equal]
+\end{tikzcd}
+$$</p>
+<p>由局部合流性，取 $d$ 为 $b, c$ 合流之处，再取 $d$ 的一个正规形式 $n$，那么 $n_1, n$ 都是 $b$ 的正规形式，它们相等，同理 $n_2, n$ 相等，即得所证。</p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-note);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/note.svg)">note</div>
+    <span><strong>注</strong></span>
+  </div>
+  <div class="pl-4"><p>如果去掉 Newman 引理中的终止性条件，那么有如下反例：</p>
+<p>$$p \gets a \rightleftarrows b \to q$$</p>
+</div>
+</div>
+<h3 id="ling-xing-xing-zhi">菱形性质</h3>
+<p>为了让系统具有合流性，另一种办法是限制汇合所用的步数。若对任意 $a \to b, c$，总存在 $d$ 使得 $b, c \to d$，就称关系 $\to$ 具有<strong>菱形性质</strong>（diamond property）。</p>
+<p>此时，从局部到整体只需拼接有限个菱形。把从 $a$ 出发的 $n$ 步和 $m$ 步归约分别写在矩形的上边和左边。由左上角开始，逐个填满 $mn$ 个方格，右下角即所求的公共归约结果。</p>
+<p>$$
+\begin{tikzcd}
+a \arrow[r] \arrow[d] &amp; b_1 \arrow[r] \arrow[d] &amp;
+b_2 \arrow[r] \arrow[d] &amp; \cdots \arrow[r] &amp; b \arrow[d] \\
+c_1 \arrow[r] \arrow[d] &amp; d_{11} \arrow[r] \arrow[d] &amp;
+d_{12} \arrow[r] \arrow[d] &amp; \cdots \arrow[r] &amp; d_{1n} \arrow[d] \\
+\vdots \arrow[d] &amp; \vdots \arrow[d] &amp; \vdots \arrow[d] &amp;&amp; \vdots \arrow[d] \\
+c \arrow[r] &amp; d_{m1} \arrow[r] &amp; d_{m2} \arrow[r] &amp; \cdots \arrow[r] &amp; d
+\end{tikzcd}
+$$</p>
+<h2 id="l-yan-suan-de-he-liu-xing">λ 演算的合流性</h2>
+<p>考虑<a href="https://rratic.top/posts/lambda-calculus/">无类型 λ 演算</a>中，我们将 $\alpha$-等价的表达式视为相同，允许 $\beta$-归约在任意位置进行，适当作<a href="https://rratic.top/posts/lambda-calculus/#substitution">捕获规避替换</a>，得到一个重写系统。</p>
+<p>我们希望证明以下结论，但无法达成 Newman 引理的条件：</p>
+<div class="my-4 flex flex-col rounded-lg bg-(--admonition-bg)" style="--admonition-bg: var(--admonition-theorem);">
+  <div class="flex items-center rounded-t-lg bg-(--admonition-bg) p-1">
+    <div class="mx-2 h-4 w-4 text-[0px] [background:var(--url)_center_center_no-repeat] dark:invert" style="--url: url(icons/theorem.svg)">theorem</div>
+    <span><strong>Church–Rosser 定理</strong></span>
+  </div>
+  <div class="pl-4"><p>无类型 λ 演算的 $\beta$-归约是合流的。特别地，若两个表达式可以通过 $\beta$-归约及其逆操作互相转换，它们就有公共的 $\beta$-归约结果。</p>
+</div>
+</div>
+<h3 id="bing-xing-gui-yue">并行归约</h3>
+<p>考虑证明存在某种菱形性质，但一步 $\beta$-归约没有菱形性质。为此，归纳定义<strong>并行归约</strong>（parallel reduction）$\Rightarrow$ 如下：</p>
+<ul>
+<li>$x \Rightarrow x$</li>
+<li>若 $M \Rightarrow M'$，则 $\lambda x.\ M \Rightarrow \lambda x.\ M'$</li>
+<li>若 $M \Rightarrow M'$ 且 $N \Rightarrow N'$，则 $M\ N \Rightarrow M'\ N'$</li>
+<li>若 $M \Rightarrow M'$ 且 $N \Rightarrow N'$，则 $(\lambda x.\ M)\ N \Rightarrow M'[N'/x]$</li>
+</ul>
+<p>由前三条规则知 $M \Rightarrow M$ 成立，因而可以只选一处作 $\beta$-归约，其余部分都保持不变。反过来，每一步并行归约也可以拆成有限步 $\beta$-归约，最后一条规则只需先分别归约 $M, N$，再代入即可。于是有以下包含关系：</p>
+<p>$$(\to_\beta) \subseteq (\Rightarrow) \subseteq (\to_\beta^\ast)$$</p>
+<p>两边取自反传递闭包就得到 $(\Rightarrow^\ast) = (\to_\beta^\ast)$，现在只需证明并行归约具有菱形性质。</p>
+<h3 id="wan-quan-zhan-kai-yu-san-jiao-xing-zhi">完全展开与三角性质</h3>
+<p>要使 $M \Rightarrow P$ 与 $M \Rightarrow Q$ 两个分支汇合，只需看起点 $M$。把 $M$ 中原有的可归约式全部归约一遍，所得的 $M^\star$ 称为 $M$ 的完全展开（complete development）<sup class="footnote-reference"><a href="#takahashi">2</a></sup>，递归定义如下（其中最后一行要求 $M$ 不是函数声明）：</p>
+<p>$$
+\begin{aligned}
+x^\star &amp;= x \\
+(\lambda x.\ M)^\star &amp;= \lambda x.\ M^\star \\
+((\lambda x.\ M)\ N)^\star &amp;= M^\star[N^\star/x] \\
+(M\ N)^\star &amp;= M^\star\ N^\star
+\end{aligned}
+$$</p>
+<p>先证明并行归约与替换相容。无论 $x$ 在 $M$ 中自由出现多少次，代入的各份 $N$ 都可以同时归约到 $N'$。具体地，若 $M \Rightarrow M'$ 且 $N \Rightarrow N'$，则有以下归约：</p>
+<p>$$M[N/x] \Rightarrow M'[N'/x]$$</p>
+<p>对 $M \Rightarrow M'$ 的推导归纳。变量为 $x$ 时，结论即 $N \Rightarrow N'$，其余变量保持不变。函数声明与通常的函数应用直接用归纳假设。对于最后一条规则，设 $M = (\lambda y.\ A)\ B$，$M' = A'[B'/y]$，其中 $A \Rightarrow A'$ 且 $B \Rightarrow B'$。先重命名使 $y$ 不同于 $x$ 且在 $N, N'$ 中均不自由出现，由归纳假设及最后一条规则得到下式。</p>
+<p>$$
+\begin{aligned}
+&amp; ((\lambda y.\ A)\ B)[N/x] \\
+= {} &amp; (\lambda y.\ A[N/x])\ (B[N/x]) \\
+\Rightarrow {} &amp; A'[N'/x][B'[N'/x]/y] \\
+= {} &amp; A'[B'/y][N'/x]
+\end{aligned}
+$$</p>
+<p>最后一个等号可对 $A'$ 的结构归纳验证。注意左边用来替换 $y$ 的是已经做过替换的 $B'[N'/x]$，而先代入的 $N'$ 中没有自由的 $y$，故它不会受第二次替换的影响。</p>
+<p>现在证明三角性质（$M \Rightarrow P$，则 $P \Rightarrow M^\star$），这通过对 $M$ 的结构归纳完成。变量与函数声明的情形显然。若 $M = A\ B$ 且 $A$ 不是函数声明，则 $P = A'\ B'$，由归纳假设和第三条规则有 $A'\ B' \Rightarrow A^\star\ B^\star$，这对 $A'$ 是函数声明也适用。</p>
+<p>剩下 $M = (\lambda x.\ A)\ B$ 的情形。设 $A \Rightarrow A'$ 且 $B \Rightarrow B'$，由归纳假设有 $A' \Rightarrow A^\star$ 与 $B' \Rightarrow B^\star$，此时有两种可能。若 $P = (\lambda x.\ A')\ B'$，由第四条规则得 $P \Rightarrow A^\star[B^\star/x]$；若 $P = A'[B'/x]$，由并行归约与替换的相容性同样得到 $P \Rightarrow A^\star[B^\star/x]$，两种情形的右端都是 $M^\star$，因此从 $M$ 出发作任意两次不同的单步并行归约，所得结果都能再经一步并行归约到 $M^\star$，这就证明了 $\Rightarrow$ 的菱形性质。</p>
+<p>从而，$\Rightarrow$ 是合流的，由两个关系的自反传递闭包相同，$\beta$-归约也是合流的。<sup class="footnote-reference"><a href="#other-proofs">3</a></sup></p>
+<hr />
+<div class="footnote-definition" id="newman"><sup class="footnote-definition-label">1</sup>
+<p>M. H. A. Newman, “On Theories with a Combinatorial Definition of ‘Equivalence’,” <em>Annals of Mathematics</em> 43, no. 2 (1942): 223–243.</p>
+</div>
+<div class="footnote-definition" id="takahashi"><sup class="footnote-definition-label">2</sup>
+<p>Masako Takahashi, “Parallel Reductions in λ-Calculus,” <em>Information and Computation</em> 118, no. 1 (1995): 120–127, <a rel="external" href="https://doi.org/10.1006/inco.1995.1057">https://doi.org/10.1006/inco.1995.1057</a>.</p>
+</div>
+<div class="footnote-definition" id="other-proofs"><sup class="footnote-definition-label">3</sup>
+<p>Dexter Kozen 在 <a rel="external" href="https://www.cs.cornell.edu/~kozen/Papers/ChurchRosser.pdf">Church–Rosser Made Easy</a> 中提供了更多证法的综述，并讨论了加入 $\eta$-归约的情形。</p>
+</div>
+</section>
+  <hr />
+  
+<footer class="mt-12 flex flex-col" tabindex="-1" accesskey="_">
+  <div class="mb-2 flex flex-wrap">
+    <span class="block-bg mr-1.5 mb-1.5 rounded-lg px-5 py-1.5">分类</span>
+        
+    <a
+      class="block-bg block-hover mr-1.5 mb-1.5 rounded-lg px-5 py-1.5 no-underline"
+      href="https://rratic.top/categories/基石/">基石</a>
+        
+  </div>
+</footer>
+
+  
+<div class="giscus mt-12"></div>
+<script
+  src="https://giscus.app/client.js"
+  data-repo="Rratic/rratic.github.io"
+  data-repo-id="MDEwOlJlcG9zaXRvcnkzMzAxOTc5OTQ="
+  data-category="General"
+  data-category-id="DIC_kwDOE65r6s4CoFkL"
+  data-mapping="og:title"
+  data-strict="1"
+  data-reactions-enabled="1"
+  data-emit-metadata="0"
+  data-input-position="top"
+  data-theme="preferred_color_scheme"
+  data-lang="zh-CN"
+  data-loading="lazy"
+  crossorigin="anonymous"
+  async
+></script>
+
+  <!-- page_end inject -->
+
+</article>
+
+  </main>
+  <footer class="mx-auto flex lg:mt-5 max-w-3xl flex-wrap items-center px-4 py-3 text-sm opacity-60">
+    <div class="mr-auto basis-full lg:basis-1/2">
+      © 2025–2026 Rratic | <a rel="external" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+    </div>
+    <div class="flex basis-full lg:basis-1/2 lg:justify-end">
+      
+  <span class="mr-6 lg:ml-6">
+    <a class="link" href="https://www.getzola.org/" target="_blank">基于 Zola 制作</a>
+  </span>
+  <a class="link" href="https://www.getzola.org/themes/linkita/" target="_blank">&#9998; Linkita</a>
+
+    </div>
+  <!-- footer inject -->
+
+  </footer>
+  
+  <link rel="stylesheet" href="https://rratic.top/katex/katex.min.css?h=00e0b094171b07f58422" />
+  <script defer src="https://rratic.top/katex/katex.min.js?h=fa140498b8cfc8302cbe"></script>
+  <script defer src="https://rratic.top/katex/contrib/auto-render.min.js?h=e5372d199bcdae8b4de7"></script>
+  <script>document.addEventListener("DOMContentLoaded", window.zolaTheme.katex.init);</script>
+  
+
+  
+<script src="https://cdn.jsdelivr.net/npm/tikzcd-katex@0.5.0/dist/tikzcd-katex.min.js"></script>
+</body>
+
+</html>
